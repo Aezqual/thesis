@@ -1,0 +1,18 @@
+{
+    "python.defaultInterpreterPath": "/home/student/miniconda3/envs/thesis/bin/python",
+    "python.condaPath": "/home/student/miniconda3/bin/conda",
+    "python.terminal.activateEnvironment": true,
+    "python-envs.defaultEnvManager": "ms-python.python:conda",
+    "python-envs.terminal.autoActivationType": "command",
+    "jupyter.notebookFileRoot": "${workspaceFolder}",
+    "files.watcherExclude": {
+        "**/data/**": true,
+        "**/outputs/**": true,
+        "**/wandb/**": true
+    },
+    "python.analysis.exclude": [
+        "**/data",
+        "**/outputs",
+        "**/wandb"
+    ]
+}
