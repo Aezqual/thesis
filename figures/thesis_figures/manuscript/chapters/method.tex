@@ -1,0 +1,13 @@
+\chapter{Method}
+\label{chap:method}
+
+% Placeholder text: replace with the thesis text. It only names what the figure shows.
+Figure~\ref{fig:F0}\label{mention:fig:F0} shows the architecture of PairHGT: the input encoders, the stack of layers and the readout in panel (a), and one layer with its pair channel in panel (b).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics{F0_pairhgt_architecture.pdf}
+\caption[Architecture of PairHGT]{Architecture of PairHGT, drawn from the model code of the confirmatory notebook and the frozen configuration in \texttt{prereg.json}. (a) Input encoders and readout. Atoms: the OGB AtomEncoder (364 dimensions) concatenated with a linear encoding (20 dimensions) of the batch-normalised return probabilities of random walks of 1 to 16 steps (RWSE). Bonds: the OGB BondEncoder (384). Atom pairs: every pair $(i, j)$ of a molecule gets an embedding (16 dimensions) of its shortest-path distance (0 to 7 bonds, or more than 7 or not connected: 9 buckets), plus a 16-dimensional bond embedding if $i$ and $j$ are bonded. After 5 layers the atom vectors are averaged and a linear layer gives the 128 task logits (sigmoid; binary cross-entropy over the labelled entries). (b) One layer. Gray: the GPS layer of the baseline, with a local GatedGCN branch on the bonds and a global multi-head attention branch over all atoms (4 heads of width $d_h = 96$), each followed by batch normalisation (BN), and a feed-forward network (FFN) on their sum. Blue: the pair channel, which GPS + EMA does not have. It adds the pair bias $b_{ij} = W_b\,\mathrm{LN}(p_{ij})$ to the attention score of each head before the softmax, and multiplies each attention weight $\alpha_{ij}$, after the softmax and the attention dropout, by the value gate $\gamma_{ij} = \sigma(W_g\,\mathrm{LN}(p_{ij}))$, which starts at $\sigma(2) = 0.88$ and is not renormalised. The scores $s_{ij}$ of the 4 heads are written back into the pair vector ($W_s$), followed by a pair feed-forward network ($\mathrm{FFN}_p$); both steps are residual with dropout 0.1, and padded cells stay 0. Markers as in the result figures: the arm Gate only (green diamond) has no pair bias; the arm Gate fixed at 1 (orange triangle) has no value gate. Dropout 0.2 on the node path and 0.5 on the attention weights; LN: layer normalisation. Parameters: 9,744,860 (GPS + EMA), 9,751,972 (PairHGT) and 9,751,632 (each ablation); the counts implied by the drawn dimensions equal these (\texttt{architecture/verification.md}).}
+\label{fig:F0}
+\end{figure}
+

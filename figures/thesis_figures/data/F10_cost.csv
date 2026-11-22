@@ -1,0 +1,19 @@
+series,name,test_ap,sd,params,x_position,train_min,validation_min,total_min,total_min_seed_min,total_min_seed_max
+literature,GraphGPS,0.2907,0.0028,9700000,,,,,,
+literature,PDF,0.3031,,3800000,,,,,,
+literature,PAS,0.3012,,5600000,,,,,,
+literature,GINE+bot,0.2994,,5500000,,,,,,
+literature,CRaWl,0.2986,,6100000,,,,,,
+literature,GatedGCN+,0.2981,,6000000,,,,,,
+this study,GPS + EMA (raw),0.2904267309,0.003181351584,9744860,-0.17,,,,,
+this study,GPS + EMA (ema),0.2979624164,0.002303055177,9744860,0.17,,,,,
+this study,Gate only (raw),0.2924492448,0.001151491689,9751632,0.83,,,,,
+this study,Gate only (ema),0.3007379962,0.001495823552,9751632,1.17,,,,,
+this study,Gate fixed at 1 (raw),0.2931794685,0.002497719835,9751632,1.83,,,,,
+this study,Gate fixed at 1 (ema),0.3003853861,0.006328340456,9751632,2.17,,,,,
+this study,PairHGT (raw),0.2963466647,0.001407834022,9751972,2.83,,,,,
+this study,PairHGT (ema),0.3061133814,0.003389658531,9751972,3.17,,,,,
+minutes per epoch,GPS + EMA,,,,,2.678574237,0.2632570291,2.941831266,2.933200111,2.958872936
+minutes per epoch,Gate only,,,,,4.01119939,0.471145823,4.482345213,4.476135703,4.488713479
+minutes per epoch,Gate fixed at 1,,,,,3.984506068,0.4700697621,4.45457583,4.452623103,4.457607663
+minutes per epoch,PairHGT,,,,,4.586763779,0.5607366327,5.147500411,5.14070739,5.152470332

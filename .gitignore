@@ -5,3 +5,10 @@ outputs/checkpoints/
 .ipynb_checkpoints/
 __pycache__/
 wandb/
+# molbench notebook work dirs (data caches, downloads, checkpoints)
+outputs/molbench_*/
+outputs/archive/
+outputs/screen_pcba*/
+*.pid
+# the figure package keeps its plotted numbers in a folder named data/ (the rule data/ above would skip it)
+!figures/thesis_figures/data/

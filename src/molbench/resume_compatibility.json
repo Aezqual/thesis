@@ -1,0 +1,8 @@
+{
+  "from_source_sha256": [
+    "26e4e58517378e7e0eeceb7f35367c7f0e6375b7758ed03bbd76cd3b9d9a387e"
+  ],
+  "reason": "V7.1 fixes final-evaluation recovery and identical-checkpoint selection during restore. Training code, model code, configurations, dependencies and checkpoint schemas are unchanged.",
+  "schema": "molbench-resume-compatibility-v2",
+  "to_source_sha256": "2b7cc474fbd0c33dfcc755cf0797086a62cea06b7142d4b1b419c3914c98c0a3"
+}

@@ -1,0 +1,178 @@
+% F0: PairHGT architecture (thesis figure). Editable source; compile with
+%     tectonic F0_pairhgt_architecture.tex        (or pdflatex / lualatex)
+% Drawn from the model code of the molpcba notebook ConfirmatoryPhase-Arm-PairHGT.ipynb (classes GPSTAModel,
+% PairGPSLayer, GatedGCNLayer, GPSLayer) and the frozen configuration in prereg.json: 5 layers, width 384, 4 heads,
+% pair width 16, shortest-path buckets 0..7 and >7, value gate and pair bias on, no triplet aggregation.
+% Colours: Okabe-Ito blue (#0072B2) marks the pair channel, which the GPS baseline does not have; gray = GPS.
+% Final size: about 15.4 cm wide (fits a 16 cm text width at 100%); text 8 pt, labels 7 pt, as in the plots.
+\documentclass[border=2pt]{standalone}
+\usepackage{newtxtext,newtxmath}   % Times-like text and math, as in the plotted figures
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,backgrounds,fit,shapes.geometric}
+\definecolor{oiblue}{HTML}{0072B2}
+\definecolor{oiorange}{HTML}{E69F00}   % arm "Gate fixed at 1" in the plots (triangle)
+\definecolor{oigreen}{HTML}{009E73}    % arm "Gate only" in the plots (diamond)
+\definecolor{ink}{HTML}{262626}
+\definecolor{boxgray}{HTML}{F1F1F1}
+\colorlet{pairfill}{oiblue!9}
+\colorlet{pairband}{oiblue!4}
+\tikzset{
+  >={Stealth[length=3.4pt,width=2.8pt]},
+  every node/.style={font=\fontsize{8}{9.4}\selectfont, text=ink},
+  blk/.style={draw=ink!80, fill=boxgray, rounded corners=1.2pt, line width=0.45pt, minimum height=0.56cm,
+              inner xsep=2.5pt, inner ysep=1.5pt, align=center},
+  pblk/.style={blk, draw=oiblue, fill=pairfill},
+  op/.style={draw=ink!80, circle, inner sep=0pt, minimum size=0.34cm, fill=white, line width=0.45pt,
+             font=\fontsize{8}{8}\selectfont},
+  pop/.style={op, draw=oiblue, text=oiblue},
+  flow/.style={->, line width=0.5pt, draw=ink!85},
+  pflow/.style={->, line width=0.5pt, draw=oiblue},
+  line/.style={line width=0.5pt, draw=ink!85},
+  pline/.style={line width=0.5pt, draw=oiblue},
+  lab/.style={font=\fontsize{7}{8}\selectfont, text=ink!75},
+  plab/.style={font=\fontsize{7}{8}\selectfont, text=oiblue},
+  dim/.style={font=\fontsize{6.5}{7.5}\selectfont, text=ink!60},
+  halo/.style={preaction={draw=white, line width=2.6pt, -}},
+  dot/.style={circle, fill=ink!85, inner sep=0pt, minimum size=2.4pt},
+  pdot/.style={circle, fill=oiblue, inner sep=0pt, minimum size=2.4pt},
+  ptitle/.style={anchor=west, font=\fontsize{8}{9.4}\selectfont},
+}
+\newcommand{\sub}[1]{{\fontsize{7}{8}\selectfont #1}}   % second line of a box: details in 7 pt
+% markers of the two ablation arms, as in the plots
+\newcommand{\mkgateonly}{\tikz[baseline=-0.6ex]\node[diamond, fill=oigreen, inner sep=0pt, minimum size=4.6pt]{};}
+\newcommand{\mkgatefixed}{\tikz[baseline=-0.6ex]\node[regular polygon, regular polygon sides=3, fill=oiorange, inner sep=0pt, minimum size=5.6pt]{};}
+\begin{document}
+\begin{tikzpicture}
+% =====================================================================================================  (a) overview
+\def\ya{9.55}\def\yr{8.90}\def\yx{9.22}\def\yb{8.20}\def\yd{7.45}\def\yc{6.72}\def\yp{7.085}
+\node[ptitle] at (-0.12,10.25) {\textbf{(a)}\enspace PairHGT: input encoders, 5 layers, readout};
+% inputs
+\node[anchor=east] (ia) at (1.95,\ya) {atom features (9)};
+\node[anchor=east] (ir) at (1.95,\yr) {RWSE (16 steps)};
+\node[anchor=east] (ib) at (1.95,\yb) {bond features (3)};
+\node[anchor=east, text=oiblue, align=right] (id) at (1.95,\yd) {shortest-path\\[-1pt]distance \sub{(0--7, ${>}7$)}};
+\node[anchor=east, text=oiblue] (ic) at (1.95,\yc) {bond features (3)};
+% encoders
+\node[blk, minimum width=2.15cm] (ea) at (3.35,\ya) {AtomEncoder $\to$ 364};
+\node[blk, minimum width=2.15cm] (er) at (3.35,\yr) {BN, linear $\to$ 20};
+\node[blk, minimum width=2.15cm] (eb) at (3.35,\yb) {BondEncoder $\to$ 384};
+\node[pblk, minimum width=2.15cm] (ed) at (3.35,\yd) {embedding $\to$ 16};
+\node[pblk, minimum width=2.15cm] (ec) at (3.35,\yc) {BondEncoder $\to$ 16};
+\foreach \i/\e in {ia/ea, ir/er, ib/eb} \draw[flow] (\i.east) -- (\e.west);
+\foreach \i/\e in {id/ed, ic/ec} \draw[pflow] (\i.east) -- (\e.west);
+\node[op] (cat) at (4.95,\yx) {$\Vert$};
+\draw[flow] (ea.east) -| (cat.north);
+\draw[flow] (er.east) -| (cat.south);
+\node[pop] (padd) at (4.95,\yp) {$+$};
+\draw[pflow] (ed.east) -| (padd.north);
+\draw[pflow] (ec.east) -| (padd.south);
+\node[plab, anchor=north west] at (4.52,\yc-0.18) {bonded pairs only};
+% stack of layers
+\node[blk, minimum width=2.0cm, minimum height=3.05cm] (stack) at (7.15,8.30) {};
+\node[align=center] at (7.15,8.30) {PairHGT layer\\[1pt](panel b)\\[3pt]{\fontsize{9}{10}\selectfont$\times\,5$}};
+\draw[flow] (cat.east) -- node[above, lab, pos=0.45] {$x^{(0)}_i$} (stack.west |- 0,\yx);
+\draw[flow] (eb.east) -- node[above, lab, pos=0.78] {$e^{(0)}_{ij}$} (stack.west |- 0,\yb);
+\draw[pflow] (padd.east) -- node[above, plab, pos=0.45] {$p^{(0)}_{ij}$} (stack.west |- 0,\yp);
+% readout
+\node[blk, minimum width=1.35cm] (pool) at (9.6,\yx) {mean pooling\\[-1pt]\sub{over atoms}};
+\node[blk, minimum width=1.4cm] (head) at (11.52,\yx) {linear\\[-1pt]\sub{384 $\to$ 128}};
+\node[anchor=west, align=left] (out) at (12.6,\yx) {128 task logits\\[-1pt]{\fontsize{7}{8}\selectfont\color{ink!75}sigmoid, masked BCE}};
+\draw[flow] (stack.east |- 0,\yx) -- node[above, lab] {$x^{(5)}_i$} (pool.west);
+\draw[flow] (pool) -- (head);
+\draw[flow] (head) -- (out);
+\node[dim, anchor=west, align=left] at (8.35,\yp) {$x$: one vector per atom $i$; $e$: per bond;\\$p$: per atom pair $(i,j)$ of a molecule (dense $n\times n$)};
+% =====================================================================================================  (b) one layer
+\def\ye{4.85}\def\yl{4.05}\def\yX{3.22}\def\yA{2.30}\def\yW{1.12}\def\yN{0.32}\def\yS{-0.48}\def\yP{-1.28}\def\yF{-2.08}
+\node[ptitle] at (-0.12,5.55) {\textbf{(b)}\enspace One PairHGT layer $\ell$ (4 heads, $d_h = 96$)};
+% pair-channel band (behind)
+\begin{scope}[on background layer]
+  \node[fill=pairband, draw=oiblue!45, dash pattern=on 2pt off 1.2pt, line width=0.4pt, rounded corners=2.5pt,
+        fit={(0.85,-2.50) (13.95,1.52)}, inner sep=0pt] (band) {};
+\end{scope}
+\node[plab, anchor=south east] at (13.89,-2.47) {pair channel (PairHGT only)};
+% stream inputs
+\node[anchor=east] (ein) at (0.32,\ye) {$e^{(\ell)}_{ij}$};
+\node[anchor=east] (xin) at (0.32,\yX) {$x^{(\ell)}_i$};
+\node[anchor=east, text=oiblue] (pin) at (0.32,\yP) {$p^{(\ell)}_{ij}$};
+\node[dim, anchor=north east] at (0.32,\ye-0.17) {384};
+\node[dim, anchor=north east] at (0.32,\yX-0.17) {384};
+\node[dim, anchor=north east, text=oiblue!80] at (0.32,\yP-0.17) {16};
+% ---- local branch (GatedGCN on the bonds)
+\node[blk, minimum width=1.75cm] (gcn) at (2.85,\yl) {GatedGCN};
+\node[blk, minimum width=0.6cm] (bnl) at (4.55,\yl) {BN};
+\node[dot] (split) at (0.62,\yX) {};
+\draw[line] (xin.east) -- (split);
+\draw[flow] (split) |- (gcn.west);
+\draw[flow] (gcn) -- (bnl);
+\node[lab, anchor=south] at (7.4,\yl) {local branch: bonds only};
+% edge stream through GatedGCN
+\draw[flow] (ein.east) -- (2.35,\ye) -- (2.35,\yl+0.28);
+\draw[flow] (3.35,\yl+0.28) -- (3.35,\ye) -- (14.1,\ye) node[right] {$e^{(\ell+1)}_{ij}$};
+% ---- global attention branch
+\node[blk, minimum width=0.8cm] (qkv) at (1.35,\yA) {$q,k,v$};
+\node[blk, minimum width=1.25cm] (sc) at (2.82,\yA) {$q_i^{\top}k_j/\sqrt{d_h}$};
+\node[pop] (addb) at (3.92,\yA) {$+$};
+\node[blk, minimum width=1.2cm] (smx) at (5.45,\yA) {softmax$_j$,\\[-1pt]\sub{dropout}};
+\node[pop] (mulg) at (6.62,\yA) {$\times$};
+\node[blk, minimum width=1.3cm] (agg) at (7.74,\yA) {$\sum_j(\cdot)\,v_j$,\\[-1pt]\sub{$W_O$, dropout}};
+\node[op] (addr) at (8.86,\yA) {$+$};
+\node[blk, minimum width=0.6cm] (bna) at (9.58,\yA) {BN};
+\draw[flow] (split) |- (qkv.west);
+\draw[flow] (qkv) -- (sc);
+\draw[flow] (sc) -- (addb);
+\draw[flow] (addb) -- node[above, lab, pos=0.30] {$s_{ij}$} (smx);
+\draw[flow] (smx) -- node[above, lab] {$\alpha_{ij}$} (mulg);
+\draw[flow] (mulg) -- (agg);
+\draw[flow] (agg) -- (addr);
+\draw[flow] (addr) -- (bna);
+\node[lab, anchor=north] at (1.85,\yA-0.36) {global branch: all atom pairs};
+% residual of the attention branch
+\draw[flow] (split) -- (8.86,\yX) -- (addr.north);
+% ---- merge, feed-forward, output
+\node[op] (sum) at (10.35,\yX) {$+$};
+\node[blk, minimum width=1.35cm] (ffn) at (11.605,\yX) {FFN\\[-1pt]\sub{384--768--384}};
+\node[op] (addf) at (12.86,\yX) {$+$};
+\node[blk, minimum width=0.6cm] (bnf) at (13.55,\yX) {BN};
+\draw[flow] (bnl.east) -- (10.35,\yl) -- (sum.north);
+\draw[flow] (bna.east) -- (10.35,\yA) -- (sum.south);
+\draw[flow] (sum) -- (ffn);
+\draw[flow] (ffn) -- (addf);
+\draw[flow] (addf) -- (bnf);
+\draw[flow] (bnf.east) -- (14.1,\yX) node[right] {$x^{(\ell+1)}_i$};
+\node[dot] (fby) at ($(sum.east)+(0.12,0)$) {};
+\draw[flow] (fby) -- ++(0,0.62) -| (addf.north);
+% ---- pair channel: bias and value gate from LN(p)
+\node[pblk, minimum width=0.6cm] (ln) at (1.35,\yN) {LN};
+\node[pdot] (psplit) at (1.35,\yP) {};
+\draw[pflow] (psplit) -- (ln.south);
+\node[pblk, minimum width=0.7cm] (wb) at (3.92,\yW) {$W_b$};
+\node[pblk, minimum width=1.15cm] (wg) at (6.62,\yW) {$\sigma(W_g\,\cdot)$};
+\draw[pline] (ln.east) -- (6.62,\yN);
+\node[pdot] at (3.92,\yN) {};
+\draw[pflow] (3.92,\yN) -- (wb.south);
+\draw[pflow] (6.62,\yN) -- (wg.south);
+\draw[pflow] (wb.north) -- node[right, plab, pos=0.45] {$b_{ij}$} (addb.south);
+\draw[pflow] (wg.north) -- node[right, plab, pos=0.45] {$\gamma_{ij}$} (mulg.south);
+\node[plab, anchor=east, align=right] at (wb.west) {pair bias\\[-1pt]{\color{ink!70}\mkgateonly\ \sub{removed in Gate only}}};
+\node[plab, anchor=west, align=left] at (wg.east) {value gate\\[-1pt]{\color{ink!70}\mkgatefixed\ \sub{$\gamma_{ij} = 1$ in Gate fixed at 1}}};
+% ---- score write-back
+\node[pdot] (tap) at (4.55,\yA) {};
+\node[pblk, minimum width=1.25cm] (ws) at (4.55,\yS) {$W_s$, dropout};
+\draw[pflow, halo] (tap) -- (ws.north);
+\node[plab, anchor=west] at (4.61,-0.02) {score write-back};
+\node[pop] (addp) at (4.55,\yP) {$+$};
+\draw[pflow] (ws.south) -- (addp.north);
+\draw[pline] (pin.east) -- (psplit);
+\draw[pflow] (psplit) -- (addp.west);
+% ---- pair feed-forward with residual, padded cells kept at zero
+\node[pdot] (fsplit) at (5.3,\yP) {};
+\node[pblk, minimum width=2.2cm] (pffn) at (6.85,\yF) {LN, FFN$_p$, dropout\\[-1pt]\sub{16--32--16}};
+\node[pop] (addq) at (8.86,\yP) {$+$};
+\draw[pline] (addp.east) -- (fsplit);
+\draw[pflow] (fsplit) -- (addq.west);
+\draw[pflow] (fsplit) |- (pffn.west);
+\draw[pflow] (pffn.east) -| (addq.south);
+\draw[pflow] (addq.east) -- (14.1,\yP) node[right, text=oiblue] {$p^{(\ell+1)}_{ij}$};
+\node[plab, anchor=south] at (11.4,\yP) {padded cells set to 0};
+\end{tikzpicture}
+\end{document}

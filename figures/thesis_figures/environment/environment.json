@@ -1,0 +1,1120 @@
+{
+ "written": "2026-11-19 17:09:13",
+ "this_machine": {
+  "hardware": {
+   "cpu": {
+    "model": "12th Gen Intel(R) Core(TM) i7-12700",
+    "physical_cores": 12,
+    "logical_cores": 20,
+    "max_mhz": "4900.0000",
+    "min_mhz": "800.0000",
+    "base_clock_note": "base clock as stated in the model name, if any; lscpu gives the max and min frequency"
+   },
+   "ram": {
+    "total_gb": 14.8,
+    "swap_gb": 4.0
+   },
+   "gpus": [
+    {
+     "index": "0",
+     "name": "NVIDIA RTX A4000",
+     "memory_total": "16376 MiB",
+     "compute_capability": "8.6",
+     "driver": "595.99.02",
+     "power_limit": "120.00 W",
+     "power_default_limit": "140.00 W",
+     "power_max_limit": "140.00 W",
+     "fan_speed_now": "80 %",
+     "persistence_mode": "Enabled",
+     "pcie_gen_max": "4",
+     "pcie_width_max": "16"
+    }
+   ],
+   "disk_of_base_folder": {
+    "filesystem": "ext4",
+    "total_gb": 197,
+    "free_gb": 104,
+    "type": "SSD (non-rotational)",
+    "transport": "nvme",
+    "model": "SK hynix BC901 HFS512GEJ9X108N"
+   }
+  },
+  "system": {
+   "os": "Ubuntu 26.04.1 LTS",
+   "kernel": "7.0.0-42-generic",
+   "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.43",
+   "machine": "x86_64"
+  },
+  "software": {
+   "python": "3.11.17",
+   "python_kind": "conda environment",
+   "python_executable": "<home>/miniconda3/envs/thesis/bin/python",
+   "env_name": "thesis",
+   "torch": "2.11.0+cu128",
+   "torch_cuda_runtime": "12.8",
+   "cudnn": "9.19.0",
+   "cuda_available": true,
+   "cuda_check": "NVML based (no CUDA context created)",
+   "cuda_visible_devices": "(not set)",
+   "torch_tf32_note": "the notebook sets torch.backends.cuda.matmul.allow_tf32 = True and cudnn.allow_tf32 = True on the GPU",
+   "torch_geometric": "2.8.0.post1",
+   "ogb": "1.3.6",
+   "rdkit": "2026.9.1",
+   "numpy": "2.4.6",
+   "scipy": "1.17.1",
+   "scikit_learn": "1.9.1",
+   "pandas": "3.0.6",
+   "matplotlib": "3.11.2",
+   "tqdm": "4.70.1"
+  }
+ },
+ "runs_made_on_this_machine": true,
+ "evidence": [
+  "GPU in the run records ['NVIDIA RTX A4000']; here ['NVIDIA RTX A4000']",
+  "platform in the run records ['Linux-7.0.0-42-generic-x86_64-with-glibc2.43']; here Linux-7.0.0-42-generic-x86_64-with-glibc2.43",
+  "torch in the run records ['2.11.0+cu128']; here 2.11.0+cu128",
+  "checkpoint paths recorded in `final` lie under this base folder: True"
+ ],
+ "run_records": {
+  "runs": [
+   {
+    "arm": "GPS_ema",
+    "seed": 101,
+    "env": {
+     "gpu": "NVIDIA RTX A4000",
+     "torch": "2.11.0+cu128",
+     "cuda_build": "12.8",
+     "pyg": "2.8.0.post1",
+     "ogb": "1.3.6",
+     "python": "3.11.17",
+     "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.43",
+     "is_kaggle": false,
+     "num_workers": 2
+    },
+    "resumes": [],
+    "notebook_version": "pairhgt-confirmatory-v2.0",
+    "protocol": "v2_test_once",
+    "config_hash": "03eeeb0655c2d504",
+    "exec_settings": {
+     "pair_cell_budget": 1000000,
+     "num_workers": 2,
+     "gpu_mem_fraction": 0.92
+    },
+    "ema_decay": 0.9995,
+    "params": 9744860,
+    "epochs": 100,
+    "gpu_hours": 4.93037911037604,
+    "max_temp_c": 92,
+    "median_temp_c": 91.0,
+    "first_checkpoint": "<home>/thesis/outputs/pairhgt/checkpoints/gps_conf_GPS_ema_ep100_molpcba/seed101/best.pt",
+    "test_evaluated_at": "2026-11-10 18:33:50",
+    "updated": "2026-11-10 18:33:15"
+   },
+   {
+    "arm": "GPS_ema",
+    "seed": 202,
+    "env": {
+     "gpu": "NVIDIA RTX A4000",
+     "torch": "2.11.0+cu128",
+     "cuda_build": "12.8",
+     "pyg": "2.8.0.post1",
+     "ogb": "1.3.6",
+     "python": "3.11.17",
+     "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.43",
+     "is_kaggle": false,
+     "num_workers": 2
+    },
+    "resumes": [],
+    "notebook_version": "pairhgt-confirmatory-v2.0",
+    "protocol": "v2_test_once",
+    "config_hash": "03eeeb0655c2d504",
+    "exec_settings": {
+     "pair_cell_budget": 1000000,
+     "num_workers": 2,
+     "gpu_mem_fraction": 0.92
+    },
+    "ema_decay": 0.9995,
+    "params": 9744860,
+    "epochs": 100,
+    "gpu_hours": 4.899080967903137,
+    "max_temp_c": 89,
+    "median_temp_c": 89.0,
+    "first_checkpoint": "<home>/thesis/outputs/pairhgt/checkpoints/gps_conf_GPS_ema_ep100_molpcba/seed202/best.pt",
+    "test_evaluated_at": "2026-11-11 05:18:50",
+    "updated": "2026-11-11 05:18:17"
+   },
+   {
+    "arm": "GPS_ema",
+    "seed": 323,
+    "env": {
+     "gpu": "NVIDIA RTX A4000",
+     "torch": "2.11.0+cu128",
+     "cuda_build": "12.8",
+     "pyg": "2.8.0.post1",
+     "ogb": "1.3.6",
+     "python": "3.11.17",
+     "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.43",
+     "is_kaggle": false,
+     "num_workers": 2
+    },
+    "resumes": [],
+    "notebook_version": "pairhgt-confirmatory-v2.0",
+    "protocol": "v2_test_once",
+    "config_hash": "03eeeb0655c2d504",
+    "exec_settings": {
+     "pair_cell_budget": 1000000,
+     "num_workers": 2,
+     "gpu_mem_fraction": 0.92
+    },
+    "ema_decay": 0.9995,
+    "params": 9744860,
+    "epochs": 100,
+    "gpu_hours": 4.900501955482695,
+    "max_temp_c": 89,
+    "median_temp_c": 89.0,
+    "first_checkpoint": "<home>/thesis/outputs/pairhgt/checkpoints/gps_conf_GPS_ema_ep100_molpcba/seed323/best.pt",
+    "test_evaluated_at": "2026-11-11 23:53:49",
+    "updated": "2026-11-11 23:53:16"
+   },
+   {
+    "arm": "GPS_ema",
+    "seed": 432,
+    "env": {
+     "gpu": "NVIDIA RTX A4000",
+     "torch": "2.11.0+cu128",
+     "cuda_build": "12.8",
+     "pyg": "2.8.0.post1",
+     "ogb": "1.3.6",
+     "python": "3.11.17",
+     "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.43",
+     "is_kaggle": false,
+     "num_workers": 2
+    },
+    "resumes": [],
+    "notebook_version": "pairhgt-confirmatory-v2.0",
+    "protocol": "v2_test_once",
+    "config_hash": "03eeeb0655c2d504",
+    "exec_settings": {
+     "pair_cell_budget": 1000000,
+     "num_workers": 2,
+     "gpu_mem_fraction": 0.92
+    },
+    "ema_decay": 0.9995,
+    "params": 9744860,
+    "epochs": 100,
+    "gpu_hours": 4.8892689178387325,
+    "max_temp_c": 89,
+    "median_temp_c": 87.0,
+    "first_checkpoint": "<home>/thesis/outputs/pairhgt/checkpoints/gps_conf_GPS_ema_ep100_molpcba/seed432/best.pt",
+    "test_evaluated_at": "2026-11-12 19:25:11",
+    "updated": "2026-11-12 19:24:37"
+   },
+   {
+    "arm": "GPS_ema",
+    "seed": 543,
+    "env": {
+     "gpu": "NVIDIA RTX A4000",
+     "torch": "2.11.0+cu128",
+     "cuda_build": "12.8",
+     "pyg": "2.8.0.post1",
+     "ogb": "1.3.6",
+     "python": "3.11.17",
+     "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.43",
+     "is_kaggle": false,
+     "num_workers": 2
+    },
+    "resumes": [],
+    "notebook_version": "pairhgt-confirmatory-v2.0",
+    "protocol": "v2_test_once",
+    "config_hash": "03eeeb0655c2d504",
+    "exec_settings": {
+     "pair_cell_budget": 1000000,
+     "num_workers": 2,
+     "gpu_mem_fraction": 0.92
+    },
+    "ema_decay": 0.9995,
+    "params": 9744860,
+    "epochs": 100,
+    "gpu_hours": 4.901078307363722,
+    "max_temp_c": 89,
+    "median_temp_c": 89.0,
+    "first_checkpoint": "<home>/thesis/outputs/pairhgt/checkpoints/gps_conf_GPS_ema_ep100_molpcba/seed543/best.pt",
+    "test_evaluated_at": "2026-11-13 08:57:55",
+    "updated": "2026-11-13 08:57:22"
+   },
+   {
+    "arm": "PairHGT",
+    "seed": 101,
+    "env": {
+     "gpu": "NVIDIA RTX A4000",
+     "torch": "2.11.0+cu128",
+     "cuda_build": "12.8",
+     "pyg": "2.8.0.post1",
+     "ogb": "1.3.6",
+     "python": "3.11.17",
+     "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.43",
+     "is_kaggle": false,
+     "num_workers": 2
+    },
+    "resumes": [
+     {
+      "time": "2026-11-11 16:07:21",
+      "from_epoch": 67,
+      "gpu": "NVIDIA RTX A4000",
+      "torch": "2.11.0+cu128"
+     }
+    ],
+    "notebook_version": "pairhgt-confirmatory-v2.0",
+    "protocol": "v2_test_once",
+    "config_hash": "9171049c2c7acf57",
+    "exec_settings": {
+     "pair_cell_budget": 1000000,
+     "num_workers": 2,
+     "gpu_mem_fraction": 0.92
+    },
+    "ema_decay": 0.9995,
+    "params": 9751972,
+    "epochs": 100,
+    "gpu_hours": 8.634160189429918,
+    "max_temp_c": 89,
+    "median_temp_c": 89.0,
+    "first_checkpoint": "<home>/thesis/outputs/pairhgt/checkpoints/gps_conf_PairHGT_ep100_molpcba/seed101/best.pt",
+    "test_evaluated_at": "2026-11-11 18:58:16",
+    "updated": "2026-11-11 18:57:06"
+   },
+   {
+    "arm": "PairHGT",
+    "seed": 202,
+    "env": {
+     "gpu": "NVIDIA RTX A4000",
+     "torch": "2.11.0+cu128",
+     "cuda_build": "12.8",
+     "pyg": "2.8.0.post1",
+     "ogb": "1.3.6",
+     "python": "3.11.17",
+     "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.43",
+     "is_kaggle": false,
+     "num_workers": 2
+    },
+    "resumes": [
+     {
+      "time": "2026-11-12 05:44:53",
+      "from_epoch": 68,
+      "gpu": "NVIDIA RTX A4000",
+      "torch": "2.11.0+cu128"
+     }
+    ],
+    "notebook_version": "pairhgt-confirmatory-v2.0",
+    "protocol": "v2_test_once",
+    "config_hash": "9171049c2c7acf57",
+    "exec_settings": {
+     "pair_cell_budget": 1000000,
+     "num_workers": 2,
+     "gpu_mem_fraction": 0.92
+    },
+    "ema_decay": 0.9995,
+    "params": 9751972,
+    "epochs": 100,
+    "gpu_hours": 8.553395763039589,
+    "max_temp_c": 89,
+    "median_temp_c": 89.0,
+    "first_checkpoint": "<home>/thesis/outputs/pairhgt/checkpoints/gps_conf_PairHGT_ep100_molpcba/seed202/best.pt",
+    "test_evaluated_at": "2026-11-12 08:30:40",
+    "updated": "2026-11-12 08:29:31"
+   },
+   {
+    "arm": "PairHGT",
+    "seed": 323,
+    "env": {
+     "gpu": "NVIDIA RTX A4000",
+     "torch": "2.11.0+cu128",
+     "cuda_build": "12.8",
+     "pyg": "2.8.0.post1",
+     "ogb": "1.3.6",
+     "python": "3.11.17",
+     "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.43",
+     "is_kaggle": false,
+     "num_workers": 2
+    },
+    "resumes": [
+     {
+      "time": "2026-11-13 01:16:24",
+      "from_epoch": 68,
+      "gpu": "NVIDIA RTX A4000",
+      "torch": "2.11.0+cu128"
+     }
+    ],
+    "notebook_version": "pairhgt-confirmatory-v2.0",
+    "protocol": "v2_test_once",
+    "config_hash": "9171049c2c7acf57",
+    "exec_settings": {
+     "pair_cell_budget": 1000000,
+     "num_workers": 2,
+     "gpu_mem_fraction": 0.92
+    },
+    "ema_decay": 0.9995,
+    "params": 9751972,
+    "epochs": 100,
+    "gpu_hours": 8.574391568369336,
+    "max_temp_c": 89,
+    "median_temp_c": 89.0,
+    "first_checkpoint": "<home>/thesis/outputs/pairhgt/checkpoints/gps_conf_PairHGT_ep100_molpcba/seed323/best.pt",
+    "test_evaluated_at": "2026-11-13 04:02:16",
+    "updated": "2026-11-13 04:01:06"
+   },
+   {
+    "arm": "PairHGT",
+    "seed": 432,
+    "env": {
+     "gpu": "NVIDIA RTX A4000",
+     "torch": "2.11.0+cu128",
+     "cuda_build": "12.8",
+     "pyg": "2.8.0.post1",
+     "ogb": "1.3.6",
+     "python": "3.11.17",
+     "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.43",
+     "is_kaggle": false,
+     "num_workers": 2
+    },
+    "resumes": [
+     {
+      "time": "2026-11-13 20:49:52",
+      "from_epoch": 68,
+      "gpu": "NVIDIA RTX A4000",
+      "torch": "2.11.0+cu128"
+     }
+    ],
+    "notebook_version": "pairhgt-confirmatory-v2.0",
+    "protocol": "v2_test_once",
+    "config_hash": "9171049c2c7acf57",
+    "exec_settings": {
+     "pair_cell_budget": 1000000,
+     "num_workers": 2,
+     "gpu_mem_fraction": 0.92
+    },
+    "ema_decay": 0.9995,
+    "params": 9751972,
+    "epochs": 100,
+    "gpu_hours": 8.583119605249829,
+    "max_temp_c": 89,
+    "median_temp_c": 89.0,
+    "first_checkpoint": "<home>/thesis/outputs/pairhgt/checkpoints/gps_conf_PairHGT_ep100_molpcba/seed432/best.pt",
+    "test_evaluated_at": "2026-11-13 23:35:55",
+    "updated": "2026-11-13 23:34:46"
+   },
+   {
+    "arm": "PairHGT",
+    "seed": 543,
+    "env": {
+     "gpu": "NVIDIA RTX A4000",
+     "torch": "2.11.0+cu128",
+     "cuda_build": "12.8",
+     "pyg": "2.8.0.post1",
+     "ogb": "1.3.6",
+     "python": "3.11.17",
+     "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.43",
+     "is_kaggle": false,
+     "num_workers": 2
+    },
+    "resumes": [
+     {
+      "time": "2026-11-14 05:29:23",
+      "from_epoch": 68,
+      "gpu": "NVIDIA RTX A4000",
+      "torch": "2.11.0+cu128"
+     }
+    ],
+    "notebook_version": "pairhgt-confirmatory-v2.0",
+    "protocol": "v2_test_once",
+    "config_hash": "9171049c2c7acf57",
+    "exec_settings": {
+     "pair_cell_budget": 1000000,
+     "num_workers": 2,
+     "gpu_mem_fraction": 0.92
+    },
+    "ema_decay": 0.9995,
+    "params": 9751972,
+    "epochs": 100,
+    "gpu_hours": 8.585242765810754,
+    "max_temp_c": 89,
+    "median_temp_c": 89.0,
+    "first_checkpoint": "<home>/thesis/outputs/pairhgt/checkpoints/gps_conf_PairHGT_ep100_molpcba/seed543/best.pt",
+    "test_evaluated_at": "2026-11-14 08:15:22",
+    "updated": "2026-11-14 08:14:13"
+   },
+   {
+    "arm": "A_nogate_notrip",
+    "seed": 101,
+    "env": {
+     "gpu": "NVIDIA RTX A4000",
+     "torch": "2.11.0+cu128",
+     "cuda_build": "12.8",
+     "pyg": "2.8.0.post1",
+     "ogb": "1.3.6",
+     "python": "3.11.17",
+     "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.43",
+     "is_kaggle": false,
+     "num_workers": 2
+    },
+    "resumes": [
+     {
+      "time": "2026-11-14 19:08:25",
+      "from_epoch": 79,
+      "gpu": "NVIDIA RTX A4000",
+      "torch": "2.11.0+cu128"
+     }
+    ],
+    "notebook_version": "pairhgt-confirmatory-v2.0",
+    "protocol": "v2_test_once",
+    "config_hash": "f924dd96f7aefd19",
+    "exec_settings": {
+     "pair_cell_budget": 1000000,
+     "num_workers": 2,
+     "gpu_mem_fraction": 0.92
+    },
+    "ema_decay": 0.9995,
+    "params": 9751632,
+    "epochs": 100,
+    "gpu_hours": 7.42979571753078,
+    "max_temp_c": 89,
+    "median_temp_c": 89.0,
+    "first_checkpoint": "<home>/thesis/outputs/pairhgt/checkpoints/gps_conf_A_nogate_notrip_ep100_molpcba/seed101/best.pt",
+    "test_evaluated_at": "2026-11-14 20:43:01",
+    "updated": "2026-11-14 20:42:03"
+   },
+   {
+    "arm": "A_nogate_notrip",
+    "seed": 202,
+    "env": {
+     "gpu": "NVIDIA RTX A4000",
+     "torch": "2.11.0+cu128",
+     "cuda_build": "12.8",
+     "pyg": "2.8.0.post1",
+     "ogb": "1.3.6",
+     "python": "3.11.17",
+     "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.43",
+     "is_kaggle": false,
+     "num_workers": 2
+    },
+    "resumes": [
+     {
+      "time": "2026-11-15 16:06:29",
+      "from_epoch": 79,
+      "gpu": "NVIDIA RTX A4000",
+      "torch": "2.11.0+cu128"
+     }
+    ],
+    "notebook_version": "pairhgt-confirmatory-v2.0",
+    "protocol": "v2_test_once",
+    "config_hash": "f924dd96f7aefd19",
+    "exec_settings": {
+     "pair_cell_budget": 1000000,
+     "num_workers": 2,
+     "gpu_mem_fraction": 0.92
+    },
+    "ema_decay": 0.9995,
+    "params": 9751632,
+    "epochs": 100,
+    "gpu_hours": 7.424759009546704,
+    "max_temp_c": 89,
+    "median_temp_c": 89.0,
+    "first_checkpoint": "<home>/thesis/outputs/pairhgt/checkpoints/gps_conf_A_nogate_notrip_ep100_molpcba/seed202/best.pt",
+    "test_evaluated_at": "2026-11-15 17:41:02",
+    "updated": "2026-11-15 17:40:04"
+   },
+   {
+    "arm": "A_nogate_notrip",
+    "seed": 323,
+    "env": {
+     "gpu": "NVIDIA RTX A4000",
+     "torch": "2.11.0+cu128",
+     "cuda_build": "12.8",
+     "pyg": "2.8.0.post1",
+     "ogb": "1.3.6",
+     "python": "3.11.17",
+     "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.43",
+     "is_kaggle": false,
+     "num_workers": 2
+    },
+    "resumes": [
+     {
+      "time": "2026-11-16 10:52:01",
+      "from_epoch": 79,
+      "gpu": "NVIDIA RTX A4000",
+      "torch": "2.11.0+cu128"
+     }
+    ],
+    "notebook_version": "pairhgt-confirmatory-v2.0",
+    "protocol": "v2_test_once",
+    "config_hash": "f924dd96f7aefd19",
+    "exec_settings": {
+     "pair_cell_budget": 1000000,
+     "num_workers": 2,
+     "gpu_mem_fraction": 0.92
+    },
+    "ema_decay": 0.9995,
+    "params": 9751632,
+    "epochs": 100,
+    "gpu_hours": 7.4249697032239705,
+    "max_temp_c": 89,
+    "median_temp_c": 89.0,
+    "first_checkpoint": "<home>/thesis/outputs/pairhgt/checkpoints/gps_conf_A_nogate_notrip_ep100_molpcba/seed323/best.pt",
+    "test_evaluated_at": "2026-11-16 12:26:24",
+    "updated": "2026-11-16 12:25:26"
+   },
+   {
+    "arm": "A_nogate_notrip",
+    "seed": 432,
+    "env": {
+     "gpu": "NVIDIA RTX A4000",
+     "torch": "2.11.0+cu128",
+     "cuda_build": "12.8",
+     "pyg": "2.8.0.post1",
+     "ogb": "1.3.6",
+     "python": "3.11.17",
+     "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.43",
+     "is_kaggle": false,
+     "num_workers": 2
+    },
+    "resumes": [
+     {
+      "time": "2026-11-17 07:51:04",
+      "from_epoch": 79,
+      "gpu": "NVIDIA RTX A4000",
+      "torch": "2.11.0+cu128"
+     }
+    ],
+    "notebook_version": "pairhgt-confirmatory-v2.0",
+    "protocol": "v2_test_once",
+    "config_hash": "f924dd96f7aefd19",
+    "exec_settings": {
+     "pair_cell_budget": 1000000,
+     "num_workers": 2,
+     "gpu_mem_fraction": 0.92
+    },
+    "ema_decay": 0.9995,
+    "params": 9751632,
+    "epochs": 100,
+    "gpu_hours": 7.422588242822223,
+    "max_temp_c": 89,
+    "median_temp_c": 89.0,
+    "first_checkpoint": "<home>/thesis/outputs/pairhgt/checkpoints/gps_conf_A_nogate_notrip_ep100_molpcba/seed432/best.pt",
+    "test_evaluated_at": "2026-11-17 09:25:38",
+    "updated": "2026-11-17 09:24:40"
+   },
+   {
+    "arm": "A_nogate_notrip",
+    "seed": 543,
+    "env": {
+     "gpu": "NVIDIA RTX A4000",
+     "torch": "2.11.0+cu128",
+     "cuda_build": "12.8",
+     "pyg": "2.8.0.post1",
+     "ogb": "1.3.6",
+     "python": "3.11.17",
+     "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.43",
+     "is_kaggle": false,
+     "num_workers": 2
+    },
+    "resumes": [
+     {
+      "time": "2026-11-18 03:52:09",
+      "from_epoch": 79,
+      "gpu": "NVIDIA RTX A4000",
+      "torch": "2.11.0+cu128"
+     }
+    ],
+    "notebook_version": "pairhgt-confirmatory-v2.0",
+    "protocol": "v2_test_once",
+    "config_hash": "f924dd96f7aefd19",
+    "exec_settings": {
+     "pair_cell_budget": 1000000,
+     "num_workers": 2,
+     "gpu_mem_fraction": 0.92
+    },
+    "ema_decay": 0.9995,
+    "params": 9751632,
+    "epochs": 100,
+    "gpu_hours": 7.4210116855303445,
+    "max_temp_c": 89,
+    "median_temp_c": 89.0,
+    "first_checkpoint": "<home>/thesis/outputs/pairhgt/checkpoints/gps_conf_A_nogate_notrip_ep100_molpcba/seed543/best.pt",
+    "test_evaluated_at": "2026-11-18 05:26:45",
+    "updated": "2026-11-18 05:25:47"
+   },
+   {
+    "arm": "A_gateonly_nobias",
+    "seed": 101,
+    "env": {
+     "gpu": "NVIDIA RTX A4000",
+     "torch": "2.11.0+cu128",
+     "cuda_build": "12.8",
+     "pyg": "2.8.0.post1",
+     "ogb": "1.3.6",
+     "python": "3.11.17",
+     "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.43",
+     "is_kaggle": false,
+     "num_workers": 2
+    },
+    "resumes": [
+     {
+      "time": "2026-11-15 02:35:57",
+      "from_epoch": 78,
+      "gpu": "NVIDIA RTX A4000",
+      "torch": "2.11.0+cu128"
+     }
+    ],
+    "notebook_version": "pairhgt-confirmatory-v2.0",
+    "protocol": "v2_test_once",
+    "config_hash": "131dbd9447481a4c",
+    "exec_settings": {
+     "pair_cell_budget": 1000000,
+     "num_workers": 2,
+     "gpu_mem_fraction": 0.92
+    },
+    "ema_decay": 0.9995,
+    "params": 9751632,
+    "epochs": 100,
+    "gpu_hours": 7.445026798513201,
+    "max_temp_c": 89,
+    "median_temp_c": 88.0,
+    "first_checkpoint": "<home>/thesis/outputs/pairhgt/checkpoints/gps_conf_A_gateonly_nobias_ep100_molpcba/seed101/best.pt",
+    "test_evaluated_at": "2026-11-15 04:15:41",
+    "updated": "2026-11-15 04:14:43"
+   },
+   {
+    "arm": "A_gateonly_nobias",
+    "seed": 202,
+    "env": {
+     "gpu": "NVIDIA RTX A4000",
+     "torch": "2.11.0+cu128",
+     "cuda_build": "12.8",
+     "pyg": "2.8.0.post1",
+     "ogb": "1.3.6",
+     "python": "3.11.17",
+     "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.43",
+     "is_kaggle": false,
+     "num_workers": 2
+    },
+    "resumes": [
+     {
+      "time": "2026-11-15 23:34:29",
+      "from_epoch": 78,
+      "gpu": "NVIDIA RTX A4000",
+      "torch": "2.11.0+cu128"
+     }
+    ],
+    "notebook_version": "pairhgt-confirmatory-v2.0",
+    "protocol": "v2_test_once",
+    "config_hash": "131dbd9447481a4c",
+    "exec_settings": {
+     "pair_cell_budget": 1000000,
+     "num_workers": 2,
+     "gpu_mem_fraction": 0.92
+    },
+    "ema_decay": 0.9995,
+    "params": 9751632,
+    "epochs": 100,
+    "gpu_hours": 7.465137767328156,
+    "max_temp_c": 89,
+    "median_temp_c": 88.0,
+    "first_checkpoint": "<home>/thesis/outputs/pairhgt/checkpoints/gps_conf_A_gateonly_nobias_ep100_molpcba/seed202/best.pt",
+    "test_evaluated_at": "2026-11-16 01:14:17",
+    "updated": "2026-11-16 01:13:19"
+   },
+   {
+    "arm": "A_gateonly_nobias",
+    "seed": 323,
+    "env": {
+     "gpu": "NVIDIA RTX A4000",
+     "torch": "2.11.0+cu128",
+     "cuda_build": "12.8",
+     "pyg": "2.8.0.post1",
+     "ogb": "1.3.6",
+     "python": "3.11.17",
+     "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.43",
+     "is_kaggle": false,
+     "num_workers": 2
+    },
+    "resumes": [
+     {
+      "time": "2026-11-16 18:19:33",
+      "from_epoch": 78,
+      "gpu": "NVIDIA RTX A4000",
+      "torch": "2.11.0+cu128"
+     }
+    ],
+    "notebook_version": "pairhgt-confirmatory-v2.0",
+    "protocol": "v2_test_once",
+    "config_hash": "131dbd9447481a4c",
+    "exec_settings": {
+     "pair_cell_budget": 1000000,
+     "num_workers": 2,
+     "gpu_mem_fraction": 0.92
+    },
+    "ema_decay": 0.9995,
+    "params": 9751632,
+    "epochs": 100,
+    "gpu_hours": 7.466621287531323,
+    "max_temp_c": 89,
+    "median_temp_c": 89.0,
+    "first_checkpoint": "<home>/thesis/outputs/pairhgt/checkpoints/gps_conf_A_gateonly_nobias_ep100_molpcba/seed323/best.pt",
+    "test_evaluated_at": "2026-11-16 19:59:16",
+    "updated": "2026-11-16 19:58:18"
+   },
+   {
+    "arm": "A_gateonly_nobias",
+    "seed": 432,
+    "env": {
+     "gpu": "NVIDIA RTX A4000",
+     "torch": "2.11.0+cu128",
+     "cuda_build": "12.8",
+     "pyg": "2.8.0.post1",
+     "ogb": "1.3.6",
+     "python": "3.11.17",
+     "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.43",
+     "is_kaggle": false,
+     "num_workers": 2
+    },
+    "resumes": [
+     {
+      "time": "2026-11-17 15:18:36",
+      "from_epoch": 78,
+      "gpu": "NVIDIA RTX A4000",
+      "torch": "2.11.0+cu128"
+     }
+    ],
+    "notebook_version": "pairhgt-confirmatory-v2.0",
+    "protocol": "v2_test_once",
+    "config_hash": "131dbd9447481a4c",
+    "exec_settings": {
+     "pair_cell_budget": 1000000,
+     "num_workers": 2,
+     "gpu_mem_fraction": 0.92
+    },
+    "ema_decay": 0.9995,
+    "params": 9751632,
+    "epochs": 100,
+    "gpu_hours": 7.480099599493874,
+    "max_temp_c": 89,
+    "median_temp_c": 89.0,
+    "first_checkpoint": "<home>/thesis/outputs/pairhgt/checkpoints/gps_conf_A_gateonly_nobias_ep100_molpcba/seed432/best.pt",
+    "test_evaluated_at": "2026-11-17 16:58:08",
+    "updated": "2026-11-17 16:57:10"
+   },
+   {
+    "arm": "A_gateonly_nobias",
+    "seed": 543,
+    "env": {
+     "gpu": "NVIDIA RTX A4000",
+     "torch": "2.11.0+cu128",
+     "cuda_build": "12.8",
+     "pyg": "2.8.0.post1",
+     "ogb": "1.3.6",
+     "python": "3.11.17",
+     "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.43",
+     "is_kaggle": false,
+     "num_workers": 2
+    },
+    "resumes": [
+     {
+      "time": "2026-11-18 05:27:10",
+      "from_epoch": 78,
+      "gpu": "NVIDIA RTX A4000",
+      "torch": "2.11.0+cu128"
+     }
+    ],
+    "notebook_version": "pairhgt-confirmatory-v2.0",
+    "protocol": "v2_test_once",
+    "config_hash": "131dbd9447481a4c",
+    "exec_settings": {
+     "pair_cell_budget": 1000000,
+     "num_workers": 2,
+     "gpu_mem_fraction": 0.92
+    },
+    "ema_decay": 0.9995,
+    "params": 9751632,
+    "epochs": 100,
+    "gpu_hours": 7.478098139100605,
+    "max_temp_c": 89,
+    "median_temp_c": 89.0,
+    "first_checkpoint": "<home>/thesis/outputs/pairhgt/checkpoints/gps_conf_A_gateonly_nobias_ep100_molpcba/seed543/best.pt",
+    "test_evaluated_at": "2026-11-18 07:06:55",
+    "updated": "2026-11-18 07:05:57"
+   }
+  ],
+  "preregs": {
+   "GPS_ema": {
+    "schema": "pairhgt_prereg_v1",
+    "report_name": "GPS + EMA",
+    "legacy_arm_name": "GPS_ema",
+    "frozen": {
+     "notebook_version": "pairhgt-confirmatory-v2.0",
+     "protocol": "v2_test_once",
+     "arm": "GPS_ema",
+     "epochs": 100,
+     "ema_enabled": true,
+     "ema_decay": 0.9995,
+     "checkpoint_rule": "best validation AP (strict improvement, first epoch on ties); raw and EMA weights each use their own validation curve",
+     "report_metric": "test AP (macro AP over the 128 tasks) of the checkpoint chosen on validation AP",
+     "config": {
+      "dataset": "ogbg-molpcba",
+      "num_tasks": 128,
+      "rwse_steps": 16,
+      "rwse_dim": 20,
+      "layers": 5,
+      "n_heads": 4,
+      "dim_hidden": 384,
+      "dropout": 0.2,
+      "attn_dropout": 0.5,
+      "batch_size": 512,
+      "base_lr": 0.0005,
+      "weight_decay": 1e-05,
+      "clip_grad_norm": 1.0,
+      "max_epoch": 100,
+      "warmup_epochs": 5,
+      "variant": "gps",
+      "pair_channel": false,
+      "pair_dim": 16,
+      "triplet_heads": 4,
+      "triplet_layers": [],
+      "pair_dropout": 0.1,
+      "spd_max": 7,
+      "pair_cell_budget": 1000000,
+      "value_gate": false,
+      "pair_bias": false
+     }
+    },
+    "config_hash": "03eeeb0655c2d504",
+    "seeds": [
+     101,
+     202,
+     323,
+     432,
+     543
+    ],
+    "excluded_exploratory_seeds": [
+     28,
+     11,
+     87,
+     32,
+     43,
+     13
+    ],
+    "gpus_seen": [
+     "NVIDIA RTX A4000"
+    ],
+    "torch": "2.11.0+cu128",
+    "written": "2026-11-10 13:36:57",
+    "amendments": []
+   },
+   "PairHGT": {
+    "schema": "pairhgt_prereg_v1",
+    "report_name": "PairHGT",
+    "legacy_arm_name": "A_notrip",
+    "frozen": {
+     "notebook_version": "pairhgt-confirmatory-v2.0",
+     "protocol": "v2_test_once",
+     "arm": "PairHGT",
+     "epochs": 100,
+     "ema_enabled": true,
+     "ema_decay": 0.9995,
+     "checkpoint_rule": "best validation AP (strict improvement, first epoch on ties); raw and EMA weights each use their own validation curve",
+     "report_metric": "test AP (macro AP over the 128 tasks) of the checkpoint chosen on validation AP",
+     "config": {
+      "dataset": "ogbg-molpcba",
+      "num_tasks": 128,
+      "rwse_steps": 16,
+      "rwse_dim": 20,
+      "layers": 5,
+      "n_heads": 4,
+      "dim_hidden": 384,
+      "dropout": 0.2,
+      "attn_dropout": 0.5,
+      "batch_size": 512,
+      "base_lr": 0.0005,
+      "weight_decay": 1e-05,
+      "clip_grad_norm": 1.0,
+      "max_epoch": 100,
+      "warmup_epochs": 5,
+      "variant": "triag",
+      "pair_channel": true,
+      "pair_dim": 16,
+      "triplet_heads": 4,
+      "triplet_layers": [],
+      "pair_dropout": 0.1,
+      "spd_max": 7,
+      "pair_cell_budget": 1000000,
+      "value_gate": true,
+      "pair_bias": true
+     }
+    },
+    "config_hash": "9171049c2c7acf57",
+    "seeds": [
+     101,
+     202,
+     323,
+     432,
+     543
+    ],
+    "excluded_exploratory_seeds": [
+     28,
+     11,
+     87,
+     32,
+     43,
+     13
+    ],
+    "gpus_seen": [
+     "NVIDIA RTX A4000"
+    ],
+    "torch": "2.11.0+cu128",
+    "written": "2026-11-10 18:34:31",
+    "amendments": []
+   },
+   "A_nogate_notrip": {
+    "schema": "pairhgt_prereg_v1",
+    "report_name": "PairHGT, gate fixed at 1 (no gate)",
+    "legacy_arm_name": "A_nogate_notrip",
+    "frozen": {
+     "notebook_version": "pairhgt-confirmatory-v2.0",
+     "protocol": "v2_test_once",
+     "arm": "A_nogate_notrip",
+     "epochs": 100,
+     "ema_enabled": true,
+     "ema_decay": 0.9995,
+     "checkpoint_rule": "best validation AP (strict improvement, first epoch on ties); raw and EMA weights each use their own validation curve",
+     "report_metric": "test AP (macro AP over the 128 tasks) of the checkpoint chosen on validation AP",
+     "config": {
+      "dataset": "ogbg-molpcba",
+      "num_tasks": 128,
+      "rwse_steps": 16,
+      "rwse_dim": 20,
+      "layers": 5,
+      "n_heads": 4,
+      "dim_hidden": 384,
+      "dropout": 0.2,
+      "attn_dropout": 0.5,
+      "batch_size": 512,
+      "base_lr": 0.0005,
+      "weight_decay": 1e-05,
+      "clip_grad_norm": 1.0,
+      "max_epoch": 100,
+      "warmup_epochs": 5,
+      "variant": "triag",
+      "pair_channel": true,
+      "pair_dim": 16,
+      "triplet_heads": 4,
+      "triplet_layers": [],
+      "pair_dropout": 0.1,
+      "spd_max": 7,
+      "pair_cell_budget": 1000000,
+      "value_gate": false,
+      "pair_bias": true
+     }
+    },
+    "config_hash": "f924dd96f7aefd19",
+    "seeds": [
+     101,
+     202,
+     323,
+     432,
+     543
+    ],
+    "excluded_exploratory_seeds": [
+     28,
+     11,
+     87,
+     32,
+     43,
+     13
+    ],
+    "gpus_seen": [
+     "NVIDIA RTX A4000"
+    ],
+    "torch": "2.11.0+cu128",
+    "written": "2026-11-13 23:36:22",
+    "amendments": []
+   },
+   "A_gateonly_nobias": {
+    "schema": "pairhgt_prereg_v1",
+    "report_name": "PairHGT, gate only (no pair bias)",
+    "legacy_arm_name": "(new, no earlier run)",
+    "frozen": {
+     "notebook_version": "pairhgt-confirmatory-v2.0",
+     "protocol": "v2_test_once",
+     "arm": "A_gateonly_nobias",
+     "epochs": 100,
+     "ema_enabled": true,
+     "ema_decay": 0.9995,
+     "checkpoint_rule": "best validation AP (strict improvement, first epoch on ties); raw and EMA weights each use their own validation curve",
+     "report_metric": "test AP (macro AP over the 128 tasks) of the checkpoint chosen on validation AP",
+     "config": {
+      "dataset": "ogbg-molpcba",
+      "num_tasks": 128,
+      "rwse_steps": 16,
+      "rwse_dim": 20,
+      "layers": 5,
+      "n_heads": 4,
+      "dim_hidden": 384,
+      "dropout": 0.2,
+      "attn_dropout": 0.5,
+      "batch_size": 512,
+      "base_lr": 0.0005,
+      "weight_decay": 1e-05,
+      "clip_grad_norm": 1.0,
+      "max_epoch": 100,
+      "warmup_epochs": 5,
+      "variant": "triag",
+      "pair_channel": true,
+      "pair_dim": 16,
+      "triplet_heads": 4,
+      "triplet_layers": [],
+      "pair_dropout": 0.1,
+      "spd_max": 7,
+      "pair_cell_budget": 1000000,
+      "value_gate": true,
+      "pair_bias": false
+     }
+    },
+    "config_hash": "131dbd9447481a4c",
+    "seeds": [
+     101,
+     202,
+     323,
+     432,
+     543
+    ],
+    "excluded_exploratory_seeds": [
+     28,
+     11,
+     87,
+     32,
+     43,
+     13
+    ],
+    "gpus_seen": [
+     "NVIDIA RTX A4000"
+    ],
+    "torch": "2.11.0+cu128",
+    "written": "2026-11-14 13:19:54",
+    "amendments": []
+   }
+  },
+  "total_gpu_hours": 141.90872710148494
+ },
+ "data_split": {
+  "train": 350343,
+  "valid": 43793,
+  "test": 43793
+ },
+ "operating_conditions": [
+  "Power limit: 140.00 W (the board default) until about 2026-11-10 16:11, then 120 W for the rest of the study (set with `nvidia-smi -pl`, kept across reboots by a boot service). Only GPS + EMA seed 101 is affected: its epochs 1 to 52 ran at the default limit, epoch 53 spans the change, and epochs 54 to 100 ran at 120 W (epoch ends estimated from the prereg.json time and the recorded epoch durations). All other 19 runs ran at 120 W throughout.",
+  "GPU fan: automatic control until 2026-11-10 16:11, fixed at 90 % from 16:11 and at 80 % from 16:14 onwards (all runs except the first 53 epochs of GPS + EMA seed 101).",
+  "Duty-cycle cooler (pauses the training process for a share of each second when the GPU is hot; labrun/gpu_cooler.py): a first version (target 85 C) paused training in 4 logged minutes between 2026-11-10 15:50:58 and 2026-11-10 15:53:59 (4 % to 20 % of each minute), during epochs 46 and 47 of GPS + EMA seed 101 (about 183 s, 211 s; the median epoch of that run took 178 s); from 2026-11-10 16:22:01 the cooler (cap 92 C) ran for the rest of the study and never paused training (0 % in every logged minute).",
+  "Concurrent CPU job: a conformer build for another project (10 worker processes, lower CPU priority) ran from 2026-11-10 13:36:50 to 2026-11-10 22:18:50, during all of GPS + EMA seed 101 and the first part of PairHGT seed 101. It used the CPU only.",
+  "Scheduling: the runs were executed in 6-hour turns by a cron controller, one GPU job at a time (35 notebook turns, interleaved with 13 turns of another project's training). A run that did not finish in its turn was saved and resumed in a later turn from its last completed epoch (see `resumes`): 15 resumes over the 20 runs, none for GPS + EMA. No two GPU jobs ran at the same time, so the recorded epoch times are single-job times.",
+  "GPU temperature (highest per epoch, from `history.max_temp_c`): median of the run medians GPS + EMA 89 C, PairHGT 89 C, Gate fixed at 1 89 C, Gate only 89 C; highest single epoch GPS + EMA 92 C, PairHGT 89 C, Gate fixed at 1 89 C, Gate only 89 C."
+ ],
+ "privacy": "user name, host name and home path replaced by <user>, <host>, <home>; GPU serial numbers and UUIDs masked"
+}

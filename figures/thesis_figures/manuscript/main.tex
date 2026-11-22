@@ -1,0 +1,26 @@
+% Manuscript skeleton for the PairHGT molpcba figures (written by scripts/make_manuscript.py). Compile: tectonic main.tex
+\documentclass[11pt,a4paper,oneside]{report}
+\usepackage[a4paper,margin=2.5cm]{geometry}           % text width 16.0 cm, the width the figures are made for
+\usepackage{newtxtext,newtxmath}                      % Times, as in the figures
+\usepackage{graphicx}
+\usepackage{booktabs}                                 % the tables use \toprule, \midrule, \bottomrule
+\usepackage[font=small,labelfont=bf,skip=5pt]{caption}
+\captionsetup[table]{position=top}
+\usepackage[section]{placeins}                       % the floats of a section are placed before the next section starts
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../report/}{../appendix/}}
+\setcounter{topnumber}{2}\setcounter{totalnumber}{3}
+\renewcommand{\topfraction}{0.9}\renewcommand{\textfraction}{0.07}\renewcommand{\floatpagefraction}{0.75}
+\title{PairHGT on ogbg-molpcba: figures and tables}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\listoffigures
+\listoftables
+\setcounter{chapter}{2}                               % so that the chapters are numbered 3 (method) and 4 (results)
+\input{chapters/method}
+\input{chapters/results}
+\appendix
+\input{chapters/appendix}
+\end{document}

@@ -1,0 +1,2 @@
+## Phase 1: debug (verification checks 1 to 13 of the generalization prompt, the molpcba unit tests, memory and cost probe)
+CPU checks first (data, losses, metric against the official implementation, selection direction, shortest-path buckets against networkx, positional encoding, parameter counts, EMA decay), then the GPU checks (test once, bit-identical resume after a simulated power cut, learning sanity, worst-batch memory, cost probe). Any FAIL stops the notebook. When all checks pass, `prereg.json` is written for both arms.

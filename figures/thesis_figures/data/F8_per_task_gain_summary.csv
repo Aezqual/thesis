@@ -1,0 +1,2 @@
+tasks,mean_difference_over_tasks,macro_difference_ema_test,tasks_above_0,tasks_below_0,spearman_rho_gain_vs_positive_rate,spearman_p
+127,0.008150964946,0.008150964946,98,29,0.05378819835,0.5481038504

@@ -1,0 +1,302 @@
+{
+ "figure": "F0",
+ "source": "architecture/F0_pairhgt_architecture.tex",
+ "notebook": "ConfirmatoryPhase-Arm-PairHGT.ipynb",
+ "extracted_definitions_sha256": "c74c83fcf3bb7f578acf4f43a7a229b5bf982c71520b37a038b1924d7811fe60",
+ "ogb_atom_feature_dims": [
+  119,
+  5,
+  12,
+  12,
+  10,
+  6,
+  6,
+  2,
+  2
+ ],
+ "ogb_bond_feature_dims": [
+  5,
+  6,
+  2
+ ],
+ "recorded_params": {
+  "GPS_ema": [
+   9744860
+  ],
+  "PairHGT": [
+   9751972
+  ],
+  "A_nogate_notrip": [
+   9751632
+  ],
+  "A_gateonly_nobias": [
+   9751632
+  ]
+ },
+ "width_cm": 15.72,
+ "height_cm": 13.14,
+ "checks": [
+  {
+   "check": "config layers = 5 (drawn)",
+   "passed": true,
+   "detail": "prereg.json: 5"
+  },
+  {
+   "check": "config dim_hidden = 384 (drawn)",
+   "passed": true,
+   "detail": "prereg.json: 384"
+  },
+  {
+   "check": "config n_heads = 4 (drawn)",
+   "passed": true,
+   "detail": "prereg.json: 4"
+  },
+  {
+   "check": "config rwse_steps = 16 (drawn)",
+   "passed": true,
+   "detail": "prereg.json: 16"
+  },
+  {
+   "check": "config rwse_dim = 20 (drawn)",
+   "passed": true,
+   "detail": "prereg.json: 20"
+  },
+  {
+   "check": "config pair_dim = 16 (drawn)",
+   "passed": true,
+   "detail": "prereg.json: 16"
+  },
+  {
+   "check": "config spd_max = 7 (drawn)",
+   "passed": true,
+   "detail": "prereg.json: 7"
+  },
+  {
+   "check": "config num_tasks = 128 (drawn)",
+   "passed": true,
+   "detail": "prereg.json: 128"
+  },
+  {
+   "check": "config triplet_layers = [] (drawn)",
+   "passed": true,
+   "detail": "prereg.json: []"
+  },
+  {
+   "check": "config value_gate = True (drawn)",
+   "passed": true,
+   "detail": "prereg.json: True"
+  },
+  {
+   "check": "config pair_bias = True (drawn)",
+   "passed": true,
+   "detail": "prereg.json: True"
+  },
+  {
+   "check": "config pair_channel = True (drawn)",
+   "passed": true,
+   "detail": "prereg.json: True"
+  },
+  {
+   "check": "config of Gate fixed at 1: value_gate False, pair_bias True (as the markers say)",
+   "passed": true,
+   "detail": "False, True"
+  },
+  {
+   "check": "config of Gate only: value_gate True, pair_bias False (as the markers say)",
+   "passed": true,
+   "detail": "True, False"
+  },
+  {
+   "check": "config of GPS + EMA: value_gate False, pair_bias False (as the markers say)",
+   "passed": true,
+   "detail": "False, False"
+  },
+  {
+   "check": "code order in GPSTAModel.embed (panel a): 5 drawn steps in the drawn order",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "code order in GPSTAModel.init_pairs (panel a): 3 drawn steps in the drawn order",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "code order in PairGPSLayer.forward (panel b): 12 drawn steps in the drawn order",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "code order in PairGPSLayer.scores (panel b): 2 drawn steps in the drawn order",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "code order in PairGPSLayer.mix (panel b): 4 drawn steps in the drawn order",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "code order in GatedGCNLayer.forward (panel b): 1 drawn steps in the drawn order",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "code: AtomEncoder width = 384 - 20 = 364",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "code: BN on the 16 RWSE steps",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "code: linear 16 -> 20",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "code: spd_max + 2 buckets (0..7 and >7)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "code: linear 384 -> 128",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "code: FFN hidden width 2 x 384",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "code: FFN_p hidden width 2 x 16",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "code: W_s: 4 heads -> 16",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "code: W_b: 16 -> 4, absent in Gate only",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "code: W_g: 16 -> 4",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "code: gate starts at sigmoid(2) = 0.88",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "code: multi-head attention, 4 heads",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "parameters implied by the drawing, GPS + EMA: 9,744,860",
+   "passed": true,
+   "detail": "progress.json (5 seeds): [9744860]"
+  },
+  {
+   "check": "parameters implied by the drawing, PairHGT: 9,751,972",
+   "passed": true,
+   "detail": "progress.json (5 seeds): [9751972]"
+  },
+  {
+   "check": "parameters implied by the drawing, Gate fixed at 1: 9,751,632",
+   "passed": true,
+   "detail": "progress.json (5 seeds): [9751632]"
+  },
+  {
+   "check": "parameters implied by the drawing, Gate only: 9,751,632",
+   "passed": true,
+   "detail": "progress.json (5 seeds): [9751632]"
+  },
+  {
+   "check": "drawing shows AtomEncoder width: AtomEncoder $\\to$ 364",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "drawing shows RWSE encoder width: BN, linear $\\to$ 20",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "drawing shows RWSE steps: RWSE (16 steps)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "drawing shows bond width: BondEncoder $\\to$ 384",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "drawing shows pair width: embedding $\\to$ 16",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "drawing shows pair bond width: BondEncoder $\\to$ 16",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "drawing shows number of layers: $\\times\\,5$",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "drawing shows FFN widths: 384--768--384",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "drawing shows FFN_p widths: 16--32--16",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "drawing shows head: 384 $\\to$ 128",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "drawing shows tasks: 128 task logits",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "drawing shows heads: (4 heads, $d_h = 96$)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "drawing shows distance buckets: (0--7, ${>}7$)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "PDF width 15.72 cm <= 16.0 cm (fits the text width at 100%)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "all 8 fonts embedded in the PDF",
+   "passed": true,
+   "detail": ""
+  }
+ ],
+ "all_pass": true,
+ "written": "2026-11-22 14:59:49"
+}

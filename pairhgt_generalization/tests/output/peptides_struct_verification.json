@@ -1,0 +1,142 @@
+{
+ "dataset": "peptides_struct",
+ "code_cells_sha256_16": "5282b04c32df298b",
+ "source_log": "tests/output/logs/peptides_struct_final.log",
+ "checks": [
+  {
+   "id": "A1",
+   "name": "self-tests kept from the molpcba debug cell (IO, LR schedule, EMA)",
+   "passed": true,
+   "seconds": 0.1,
+   "device": "cpu",
+   "summary": "7/7 self-tests"
+  },
+  {
+   "id": "1",
+   "name": "data: split sizes, tasks, disjoint splits, node counts, labels / targets, feature dimensions",
+   "passed": true,
+   "seconds": 0.0,
+   "device": "cpu",
+   "summary": "splits 10873/2331/2331, 11 tasks, nodes mean 150.9 max 444, NaN rate 0.000; targets on train: |mean| <= 0.009, SD 0.997 to 1.011 (standardised: True; used as provided, not standardised again)"
+  },
+  {
+   "id": "2",
+   "name": "loss with missing targets (BCE) and L1 loss against hand-computed values",
+   "passed": true,
+   "seconds": 0.0,
+   "device": "cpu",
+   "summary": "BCE 0.70846 (hand 0.70846); L1 0.58333 (hand 0.58333); this dataset uses L1"
+  },
+  {
+   "id": "3",
+   "name": "metric equals the official implementation on 3 random inputs",
+   "passed": true,
+   "seconds": 0.0,
+   "device": "cpu",
+   "summary": "MAE: max difference 5.6e-17 on 3 random inputs vs sklearn mean_absolute_error (GraphGPS CustomLogger.regression) and numpy mean |y - p|"
+  },
+  {
+   "id": "4",
+   "name": "checkpoint selection follows the metric's direction",
+   "passed": true,
+   "seconds": 0.0,
+   "device": "cpu",
+   "summary": "curve [0.4, 0.31, 0.33, 0.31, 0.45, 0.45]: lowest at index 1, highest at index 4; this dataset: lower is better"
+  },
+  {
+   "id": "5",
+   "name": "shortest-path buckets equal networkx on 20 random and 5 real graphs; bucket edges as specified",
+   "passed": true,
+   "seconds": 0.2,
+   "device": "cpu",
+   "summary": "16 buckets, ranges [(25, 32), (33, 48), (49, 64)] + far/disconnected; mismatches random 0/20, real 0/5"
+  },
+  {
+   "id": "6",
+   "name": "positional encoding: LapPE eigen-equation and sign flips in training only (Peptides) / RWSE against the official routine (molhiv)",
+   "passed": true,
+   "seconds": 0.0,
+   "device": "cpu",
+   "summary": "max |Lv - lambda v| 8.4e-08, norm error 1.6e-07, sign flips in training only (10/10 training calls differ from eval)"
+  },
+  {
+   "id": "7",
+   "name": "parameter counts of both arms",
+   "passed": true,
+   "seconds": 0.0,
+   "device": "cpu",
+   "summary": "GPS 504,539 (published 504,459, +80 = +0.016%), PairHGT 510,411 (+5,872, +1.16%)"
+  },
+  {
+   "id": "8",
+   "name": "EMA decay from the real training loader",
+   "passed": true,
+   "seconds": 0.0,
+   "device": "cpu",
+   "summary": "85 steps/epoch, decay 0.995931; the molpcba value 0.9995 would give a half-life of 16.3 epochs here"
+  },
+  {
+   "id": "A2",
+   "name": "pair-channel unit tests kept from the molpcba debug cell (+ checkpointing equivalence)",
+   "passed": true,
+   "seconds": 6.5,
+   "device": "cuda",
+   "summary": "14/14 pair-channel tests; permutation 1.6e-14, batch independence 1.2e-14, checkpointing gradient difference 1.9e-16"
+  },
+  {
+   "id": "9",
+   "name": "test once: 0 test passes in a 2-epoch run on 256 graphs, exactly 2 in final_test (both arms)",
+   "passed": true,
+   "seconds": 19.6,
+   "device": "cuda",
+   "summary": "GPS_ema: test loader iterated 2 times, all in final_test; PairHGT: test loader iterated 2 times, all in final_test"
+  },
+  {
+   "id": "10",
+   "name": "save, restart and resume after a power cut 30 steps into an epoch gives bit-identical weights and history (both arms)",
+   "passed": true,
+   "seconds": 48.4,
+   "device": "cuda",
+   "summary": "deterministic kernels, math attention kernel; GPS_ema: max weight difference 0.0e+00; PairHGT: max weight difference 0.0e+00"
+  },
+  {
+   "id": "11",
+   "name": "learning sanity: training loss on 256 graphs over 20 epochs (both arms)",
+   "passed": false,
+   "seconds": 129.7,
+   "device": "cuda",
+   "summary": "GPS_ema: 0.5103 -> 0.3662 (28% lower); PairHGT: 0.4978 -> 0.3616 (27% lower)"
+  },
+  {
+   "id": "12",
+   "name": "memory: one forward and backward pass of the worst batch (both arms), pair cell budget and checkpointing chosen from it",
+   "passed": true,
+   "seconds": 18.3,
+   "device": "cuda",
+   "summary": "worst batch 128 graphs >= 385 nodes, 20.4 M pair cells; GPS peak 2.65 GiB; PairHGT choice: checkpointing True, budget 1,000,000 (adopted for this session)"
+  },
+  {
+   "id": "13",
+   "name": "cost probe: 200 training steps and one validation pass (raw + EMA), seconds per epoch and hours per seed (both arms)",
+   "passed": true,
+   "seconds": 349.0,
+   "device": "cuda",
+   "summary": "GPS_ema: 115 ms/step, 11 s/epoch, 0.62 h/seed; PairHGT: 1452 ms/step, 142 s/epoch, 7.87 h/seed; both arms x 5 seeds 42.5 h"
+  },
+  {
+   "id": "A3",
+   "name": "reporting cells",
+   "passed": true,
+   "seconds": 46.9,
+   "device": "cuda",
+   "summary": "11/11 reporting checks; molpcba EMA test from the summary {'n': 5, 'diff': 0.008150964945747474, 'lo': 0.003922202723215539, 'hi': 0.012379727168279408, 'in_favour': 5}"
+  }
+ ],
+ "accepted_exceptions": {
+  "11": "accepted as a documented exception by the user on 2026-11-22 (the rule and its 50% threshold are unchanged; the failure and the evidence are recorded)"
+ },
+ "prereg": {
+  "GPS_ema": "ec7c1c1b6f8fd449",
+  "PairHGT": "74ab09727852a3b6"
+ }
+}

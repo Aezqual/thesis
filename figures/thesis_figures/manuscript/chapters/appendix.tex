@@ -1,0 +1,33 @@
+\chapter{Additional figures}
+\label{chap:appendix}
+
+Figure~\ref{fig:F12a}\label{mention:fig:F12a} and Figure~\ref{fig:F12b}\label{mention:fig:F12b} show the validation curves of every seed; Figure~\ref{fig:F9b}\label{mention:fig:F9b} and Figure~\ref{fig:F9c}\label{mention:fig:F9c} the pair channel per head and its seed-to-seed SD.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics{F12a_validation_curves_per_seed_raw.pdf}
+\caption[Validation curves per seed, raw weights (appendix)]{Appendix. Validation AP per epoch for each seed separately (panels a to e: seeds 101, 202, 323, 432, 543) and all four arms; raw weights here, EMA weights in Figure~\ref{fig:F12b}. Markers: the epoch selected on that run's own validation curve (hollow: raw, filled: EMA). Same axes in every panel; the y axis starts at 0.16, so the first epochs lie below it, and so does this later stretch: gate fixed at 1, seed 101, EMA weights, epochs 18 to 20 (lowest 0.1141).}
+\label{fig:F12a}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics{F12b_validation_curves_per_seed_ema.pdf}
+\caption[Validation curves per seed, EMA weights (appendix)]{As Figure~\ref{fig:F12a}, with the EMA weights: validation AP per epoch for each seed and all four arms.}
+\label{fig:F12b}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics{F9b_pair_channel_per_head.pdf}
+\caption[Pair channel per head (appendix)]{Appendix to Figure~\ref{fig:F9}, exploratory analysis: the same maps per attention head (rows: heads 1 to 4; left column: mean value gate, 2 decimals; right column: mean attention bias, 1 decimal, full precision in \texttt{data/F9\_pair\_channel.csv}; one colour scale per column), mean over the 5 seeds, EMA weights, validation molecules only.}
+\label{fig:F9b}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics{F9c_pair_channel_seed_sd.pdf}
+\caption[Seed-to-seed SD of the pair channel (appendix)]{Appendix to Figure~\ref{fig:F9}, exploratory analysis: sample SD over the 5 seeds of the head-averaged maps of Figure~\ref{fig:F9}, (a) value gate and (b) attention bias.}
+\label{fig:F9c}
+\end{figure}
+

@@ -1,0 +1,4 @@
+metric,sd_paired,observed_mean_difference,detectable_difference_at_5_seeds,smallest_seeds_detecting_observed
+raw_val,0.001348000693,0.001109418382,0.002267333075,14
+raw_test,0.003067912847,0.005919933843,0.0051602201,5
+ema_test,0.003405721861,0.008150964946,0.005728413837,4

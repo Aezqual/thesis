@@ -1,0 +1,55 @@
+panel,metric,comparison,series,seed,difference,sd,ci95_lo,ci95_hi,t,p,seeds_positive
+a,raw_val,PairHGT minus GPS + EMA,seed,101,0.001259082092,,,,,,
+a,raw_val,PairHGT minus GPS + EMA,seed,202,0.00168843287,,,,,,
+a,raw_val,PairHGT minus GPS + EMA,seed,323,0.002139044807,,,,,,
+a,raw_val,PairHGT minus GPS + EMA,seed,432,0.001697375189,,,,,,
+a,raw_val,PairHGT minus GPS + EMA,seed,543,-0.001236843045,,,,,,
+a,raw_val,PairHGT minus GPS + EMA,mean,,0.001109418382,0.001348000693,-0.0005643455471,0.002783182312,1.840306858,0.1395487673,4
+a,raw_val,PairHGT minus Gate fixed at 1,seed,101,0.008313991295,,,,,,
+a,raw_val,PairHGT minus Gate fixed at 1,seed,202,0.003378928755,,,,,,
+a,raw_val,PairHGT minus Gate fixed at 1,seed,323,-0.005916850854,,,,,,
+a,raw_val,PairHGT minus Gate fixed at 1,seed,432,0.0009089271089,,,,,,
+a,raw_val,PairHGT minus Gate fixed at 1,seed,543,0.0008131959224,,,,,,
+a,raw_val,PairHGT minus Gate fixed at 1,mean,,0.001499638446,0.005142752025,-0.004885931596,0.007885208487,0.6520426203,0.5499440606,4
+a,raw_val,PairHGT minus Gate only,seed,101,0.007672582804,,,,,,
+a,raw_val,PairHGT minus Gate only,seed,202,0.00184558181,,,,,,
+a,raw_val,PairHGT minus Gate only,seed,323,0.001364673716,,,,,,
+a,raw_val,PairHGT minus Gate only,seed,432,0.001364964942,,,,,,
+a,raw_val,PairHGT minus Gate only,seed,543,0.001744191212,,,,,,
+a,raw_val,PairHGT minus Gate only,mean,,0.002798398897,0.002733458606,-0.0005956382447,0.006192436038,2.289191484,0.08393180401,5
+b,raw_test,PairHGT minus GPS + EMA,seed,101,0.004295063796,,,,,,
+b,raw_test,PairHGT minus GPS + EMA,seed,202,0.006679271319,,,,,,
+b,raw_test,PairHGT minus GPS + EMA,seed,323,0.001897922163,,,,,,
+b,raw_test,PairHGT minus GPS + EMA,seed,432,0.006587341912,,,,,,
+b,raw_test,PairHGT minus GPS + EMA,seed,543,0.01014007002,,,,,,
+b,raw_test,PairHGT minus GPS + EMA,mean,,0.005919933843,0.003067912847,0.002110616911,0.009729250774,4.314781793,0.01249875943,5
+b,raw_test,PairHGT minus Gate fixed at 1,seed,101,0.003338951755,,,,,,
+b,raw_test,PairHGT minus Gate fixed at 1,seed,202,0.002743867155,,,,,,
+b,raw_test,PairHGT minus Gate fixed at 1,seed,323,0.002909371401,,,,,,
+b,raw_test,PairHGT minus Gate fixed at 1,seed,432,0.001380554483,,,,,,
+b,raw_test,PairHGT minus Gate fixed at 1,seed,543,0.005463236096,,,,,,
+b,raw_test,PairHGT minus Gate fixed at 1,mean,,0.003167196178,0.001478095811,0.001331897823,0.005002494533,4.791344308,0.008703005277,5
+b,raw_test,PairHGT minus Gate only,seed,101,0.001550700324,,,,,,
+b,raw_test,PairHGT minus Gate only,seed,202,0.004935768091,,,,,,
+b,raw_test,PairHGT minus Gate only,seed,323,0.004970263884,,,,,,
+b,raw_test,PairHGT minus Gate only,seed,432,0.003909477813,,,,,,
+b,raw_test,PairHGT minus Gate only,seed,543,0.004120889256,,,,,,
+b,raw_test,PairHGT minus Gate only,mean,,0.003897419874,0.001395200514,0.002165049626,0.005629790122,6.246339282,0.003348579064,5
+c,ema_test,PairHGT minus GPS + EMA,seed,101,0.004762981704,,,,,,
+c,ema_test,PairHGT minus GPS + EMA,seed,202,0.01153822143,,,,,,
+c,ema_test,PairHGT minus GPS + EMA,seed,323,0.005588126675,,,,,,
+c,ema_test,PairHGT minus GPS + EMA,seed,432,0.01203944612,,,,,,
+c,ema_test,PairHGT minus GPS + EMA,seed,543,0.006826048799,,,,,,
+c,ema_test,PairHGT minus GPS + EMA,mean,,0.008150964946,0.003405721861,0.003922202723,0.01237972717,5.351614855,0.005879270406,5
+c,ema_test,PairHGT minus Gate fixed at 1,seed,101,0.0126767427,,,,,,
+c,ema_test,PairHGT minus Gate fixed at 1,seed,202,0.003564781224,,,,,,
+c,ema_test,PairHGT minus Gate fixed at 1,seed,323,0.0007433723922,,,,,,
+c,ema_test,PairHGT minus Gate fixed at 1,seed,432,0.004705059682,,,,,,
+c,ema_test,PairHGT minus Gate fixed at 1,seed,543,0.006950020635,,,,,,
+c,ema_test,PairHGT minus Gate fixed at 1,mean,,0.005727995327,0.00448193023,0.0001629439184,0.01129304674,2.857739025,0.04603443907,5
+c,ema_test,PairHGT minus Gate only,seed,101,0.002825001484,,,,,,
+c,ema_test,PairHGT minus Gate only,seed,202,0.005991152564,,,,,,
+c,ema_test,PairHGT minus Gate only,seed,323,0.005134646282,,,,,,
+c,ema_test,PairHGT minus Gate only,seed,432,0.008874783253,,,,,,
+c,ema_test,PairHGT minus Gate only,seed,543,0.004051342233,,,,,,
+c,ema_test,PairHGT minus Gate only,mean,,0.005375385163,0.002288037275,0.002534411653,0.008216358674,5.25329144,0.006283105374,5

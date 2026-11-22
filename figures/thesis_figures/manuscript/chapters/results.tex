@@ -1,0 +1,126 @@
+\chapter{Results on ogbg-molpcba}
+\label{chap:results}
+
+% Placeholder text: replace with the thesis text. Each paragraph only names what the figure or table it introduces shows.
+\section{Setup}
+Table~\ref{tab:setup}\label{mention:tab:setup} lists the hardware, the software and the frozen training settings of the 20 runs.
+
+\input{../environment/setup_table.tex}
+
+\section{Main comparison}
+Figure~\ref{fig:F1}\label{mention:fig:F1} shows the validation AP of GPS + EMA and PairHGT over the 100 epochs, for raw and EMA weights. Table~\ref{tab:t1_per_seed}\label{mention:tab:t1_per_seed} gives the per-seed results of all four arms and Table~\ref{tab:t2_mean_sd}\label{mention:tab:t2_mean_sd} their mean and SD. Figure~\ref{fig:F2}\label{mention:fig:F2} and Table~\ref{tab:t3_paired}\label{mention:tab:t3_paired} give the paired differences between PairHGT and each comparator.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics{F1_validation_curves.pdf}
+\caption[Validation curves]{Validation AP per epoch for GPS + EMA and PairHGT, (a) raw weights and (b) EMA weights. Lines: mean over the 5 seeds; shaded band in the colour of the arm: minimum to maximum over the 5 seeds. Markers: the epoch selected for each seed on its own validation curve (hollow: raw, filled: EMA). The y axis starts at 0.20; the first 9 epochs lie partly below it. Validation AP is the macro AP over the 128 tasks.}
+\label{fig:F1}
+\end{figure}
+
+\input{../tables/T1_per_seed_results.tex}
+
+\input{../tables/T2_mean_sd.tex}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics{F2_paired_differences.pdf}
+\caption[Paired differences]{Paired differences between PairHGT and each comparator over the 5 seeds: (a) raw validation AP, (b) raw test AP, (c) EMA test AP. Each row compares PairHGT with the arm named on the left (PairHGT minus that arm; positive favours PairHGT). Hollow markers: the 5 per-seed differences; filled marker: their mean; bar: 95\% t-interval (df 4). The vertical line marks 0. Against GPS + EMA the mean differences are $+$0.0011 (raw validation, 95\% t-interval $-$0.0006 to $+$0.0028), $+$0.0059 (raw test, $+$0.0021 to $+$0.0097) and $+$0.0082 (EMA test, $+$0.0039 to $+$0.0124). Test AP is the macro AP over the 127 test tasks with both classes; validation AP uses all 128 tasks.}
+\label{fig:F2}
+\end{figure}
+
+\input{../tables/T3_paired_differences.tex}
+
+\section{Ablation}
+Figure~\ref{fig:F3}\label{mention:fig:F3} shows the test AP of the four arms; Table~\ref{tab:t4_ablation_rule}\label{mention:tab:t4_ablation_rule} applies the pre-registered ablation rule to the validation AP.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics{F3_ablation_test_ap.pdf}
+\caption[Ablation: test AP of the four arms]{Test AP of the four arms, (a) raw weights and (b) EMA weights, each at the checkpoint selected on its own validation curve. Thin gray lines: one seed each, linking the same seed across arms. Markers: mean over the 5 seeds (hollow: raw, filled: EMA); bars: 95\% t-interval over the 5 seeds (df 4). Test AP is the macro AP over the 127 test tasks with both classes. The y axis does not start at 0.}
+\label{fig:F3}
+\end{figure}
+
+\input{../tables/T4_ablation_rule.tex}
+
+\section{Training dynamics and weight averaging}
+Figure~\ref{fig:F4}\label{mention:fig:F4} shows the training and validation loss and the learning rate; Figure~\ref{fig:F5}\label{mention:fig:F5} the effect of the weight average.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics{F4_training_dynamics.pdf}
+\caption[Training dynamics]{Training dynamics of GPS + EMA and PairHGT: (a) training loss, (b) validation loss (masked binary cross-entropy over the labelled entries, raw weights), (c) learning rate. Lines: mean over the 5 seeds; shaded band in the colour of the arm: minimum to maximum over the 5 seeds. The loss axes are cut to the range of epochs 3 to 100: epochs 1, 2 of the training loss (mean 0.698 and 0.337 for GPS + EMA) and epochs 1, 2 of the validation loss lie above it. The learning rate (one value per epoch) is the same in all 20 runs: linear warm-up from 5e-10 in epoch 1 to 0.0005 in epoch 6, then cosine decay to 1.4e-07 in epoch 100.}
+\label{fig:F4}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics{F5_ema_effect.pdf}
+\caption[Effect of the weight average (EMA)]{Effect of the weight average (EMA, decay 0.9995). (a) EMA minus raw validation AP per epoch, mean over the 5 seeds, for the four arms. (b) EMA minus raw test AP for each seed (hollow markers, each at the checkpoint selected on its own validation curve) and the mean over the 5 seeds (horizontal line): GPS + EMA $+$0.0075, gate only $+$0.0083, gate fixed at 1 $+$0.0072, PairHGT $+$0.0098. The horizontal line at 0 marks no difference.}
+\label{fig:F5}
+\end{figure}
+
+\section{Exploratory analyses}
+The analyses of this section were not pre-registered; one subsection per figure.
+
+\subsection{Ranking quality}
+Figure~\ref{fig:F6}\label{mention:fig:F6} shows the ROC and precision-recall curves on the test set.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics{F6_roc_pr.pdf}
+\caption[Ranking quality (exploratory)]{Exploratory analysis. Ranking quality on the test set, EMA weights, GPS + EMA and PairHGT: (a) ROC curve and (b) precision-recall curve over all labelled (molecule, task) entries pooled (micro); (c) ROC curve and (d) precision-recall curve averaged over the 127 test tasks with both classes (macro). Each seed's curve is evaluated on a common grid of 501 points (precision interpolated as the highest precision at equal or higher recall); lines: mean over the 5 seeds; shaded band in the colour of the arm: minimum to maximum over the 5 seeds. Legends: mean over the 5 seeds of ROC-AUC or AP; the macro AP is the official metric (mean of the per-task AP). Horizontal line in (b): fraction of positives among the labelled entries (0.0168); in (d): mean positive rate of the tasks. The diagonal in (a) and (c) is a random ranking.}
+\label{fig:F6}
+\end{figure}
+
+\FloatBarrier
+\subsection{Calibration}
+Figure~\ref{fig:F7}\label{mention:fig:F7} shows the calibration of the predicted probabilities.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics{F7_calibration.pdf}
+\caption[Calibration (exploratory)]{Exploratory analysis. Calibration on the test set, EMA weights, GPS + EMA and PairHGT; each labelled (molecule, task) entry is one binary prediction (sigmoid of the saved logit). (a) Reliability diagram on log axes: 15 equal-count bins of the predictions pooled over the 5 seeds; markers: mean predicted probability and observed fraction of positives per bin; vertical bars: minimum to maximum over the 5 seeds of the observed fraction in the same bins; the diagonal is perfect calibration. (b, c) Distribution of the predicted probability for true negatives and true positives, 50 equal-width bins, pooled over the 5 seeds, as a fraction of the entries of that class (log axis; empty bins are not drawn). The two arms differ by at most 8\% in any bin of (b) and (c), so their lines lie on top of each other at this scale (both are in \texttt{data/F7\_calibration.csv}). Mean over the 5 seeds (sample SD): expected calibration error with 15 equal-width bins 0.0049 (SD 0.0003) for GPS + EMA and 0.0048 (SD 0.0002) for PairHGT; with 15 equal-count bins 0.0045 (SD 0.0002) and 0.0044 (SD 0.0002); Brier score 0.01132 (SD 0.00004) and 0.01119 (SD 0.00005).}
+\label{fig:F7}
+\end{figure}
+
+\FloatBarrier
+\subsection{Gain per task}
+Figure~\ref{fig:F8}\label{mention:fig:F8} shows the difference in test AP per task.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics{F8_per_task_gain.pdf}
+\caption[Per-task gain (exploratory)]{Exploratory analysis. Per-task difference in test AP, PairHGT minus GPS + EMA, EMA weights, for the 127 test tasks with both classes (task PCBA-493208 has only one class in the test split). (a) Tasks sorted by the mean difference over the 5 seeds (markers); vertical lines: minimum to maximum of the 5 per-seed differences. 98 tasks lie above 0 and 29 below; the mean over tasks is $+$0.0082, which equals the macro difference. (b) The same mean difference against the fraction of positives of the task in the test split (log axis); Spearman rank correlation 0.05 (p = 0.55, descriptive). The horizontal line marks 0.}
+\label{fig:F8}
+\end{figure}
+
+\FloatBarrier
+\subsection{Pair channel}
+Figure~\ref{fig:F9}\label{mention:fig:F9} shows the value gate and the attention bias of the pair channel.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics{F9_pair_channel.pdf}
+\caption[Pair channel of PairHGT (exploratory)]{Exploratory analysis. Pair channel of PairHGT, EMA weights, validation molecules only. (a) Mean value gate $\sigma(W_g\,\mathrm{LN}(p_{ij}))$, which multiplies the attention weight of atom pair $(i, j)$ after the softmax (it is not renormalised). (b) Mean attention bias $W_b\,\mathrm{LN}(p_{ij})$, added to the attention score before the softmax; because the softmax of each query atom ignores a constant shift, only differences between the columns of a row matter, not the absolute level. Rows: layers 1 to 5; columns: shortest-path distance in bonds (0 is the atom with itself; $>$7 includes pairs in different fragments of the same molecule). Each cell: mean over all valid atom pairs, the 4 heads and the 5 seeds (gate with 2 decimals, bias with 1); padded atoms are excluded. The seed-to-seed SD is up to 0.24 for the gate and 1.69 for the bias (Figure~\ref{fig:F9c} and \texttt{data/F9\_pair\_channel.csv}); per-head maps are in Figure~\ref{fig:F9b}. The rebuilt models reproduce the recorded validation AP of each seed within 0.0000044 (verification check 5).}
+\label{fig:F9}
+\end{figure}
+
+\section{Cost and number of seeds}
+Figure~\ref{fig:F10}\label{mention:fig:F10} and Table~\ref{tab:t5_cost}\label{mention:tab:t5_cost} give the cost of the four arms; Figure~\ref{fig:F11}\label{mention:fig:F11} the smallest difference that a given number of seeds detects.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics{F10_cost.pdf}
+\caption[Cost]{Cost. (a) Test AP against the number of parameters. Left, log axis: gray crosses, published results with 10 seeds and no external data, as given in the task (GraphGPS, Rampasek et al., NeurIPS 2022, with its SD; the others from the OGB leaderboard, checked 1 Nov 2026), not re-run here; the gray band marks 9.74 to 9.75 million parameters, the size of all four arms of this study. Right, same y axis: the four arms of this study, which all have that size, mean over 5 seeds with bars of plus and minus one sample SD (hollow: raw weights, filled: EMA weights). The comparison is descriptive: different seed counts and training setups, no ranking or parity claim. (b) Minutes per epoch on the RTX A4000 (dark part of the bar: training; light part: validation of the raw and the EMA weights; bars in the colour of the arm), the median over the 100 epochs of each run, then the mean over the 5 seeds; error bars on the total: minimum to maximum over the 5 seeds; the number is the mean total.}
+\label{fig:F10}
+\end{figure}
+
+\input{../tables/T5_cost.tex}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics{F11_power.pdf}
+\caption[Seeds needed (planning)]{Planning. Smallest true mean difference that a two-sided paired t-test (alpha 0.05, df $n - 1$) detects with 80\% power, against the number of paired seeds $n$, for PairHGT minus GPS + EMA. Each curve uses the observed sample SD of the 5 paired differences of that metric (in the legend), taken as the true SD. Thin horizontal lines: the observed mean differences ($+$0.0011, $+$0.0059 and $+$0.0082). With 5 seeds the detectable difference is 0.0023 (raw validation), 0.0052 (raw test) and 0.0057 (EMA test). The vertical line marks the 5 seeds of this study. The power is computed with the noncentral t distribution.}
+\label{fig:F11}
+\end{figure}
+

@@ -1,0 +1,1009 @@
+{
+ "dataset": "peptides-func",
+ "arm_of_notebook": "PairHGT",
+ "written": "2026-11-22 13:02:22",
+ "checks": [
+  {
+   "id": "A1",
+   "name": "self-tests kept from the molpcba debug cell (IO, LR schedule, EMA)",
+   "device": "cpu",
+   "passed": true,
+   "seconds": 0.06,
+   "detail": {
+    "sub": {
+     "safe_torch_save keeps a .prev copy": true,
+     "corrupt checkpoint falls back to .prev": true,
+     "lr schedule: 1e-6 at epoch 0, peak after warm-up, near 0 at the end": true,
+     "EMA moves toward the live weights and BatchNorm statistics, and converges to them": true,
+     "EMA eval model carries the averaged state (separate copy)": true,
+     "EMA state saves and loads exactly": true,
+     "sample SD uses ddof = 1": true
+    },
+    "summary": "7/7 self-tests"
+   },
+   "error": null
+  },
+  {
+   "id": "1",
+   "name": "data: split sizes, tasks, disjoint splits, node counts, labels / targets, feature dimensions",
+   "device": "cpu",
+   "passed": true,
+   "seconds": 0.01,
+   "detail": {
+    "sub": {
+     "split sizes are the official ones": true,
+     "number of tasks": true,
+     "no graph index in two splits": true,
+     "the three splits cover the dataset": true,
+     "atom features fit the OGB atom encoder": true,
+     "bond features fit the OGB bond encoder": true,
+     "node count: mean about 150.9, max 444": true,
+     "every task has both classes in every split": true
+    },
+    "stats": {
+     "nodes": {
+      "mean": 150.94039266173158,
+      "median": 136.0,
+      "min": 8,
+      "max": 444,
+      "sd": 84.23524173267457
+     },
+     "edges_directed": {
+      "mean": 307.30440939813326,
+      "max": 928
+     },
+     "atom_feature_dims": [
+      119,
+      5,
+      12,
+      12,
+      10,
+      6,
+      6,
+      2,
+      2
+     ],
+     "bond_feature_dims": [
+      5,
+      6,
+      2
+     ],
+     "label_nan_rate": {
+      "train": 0.0,
+      "valid": 0.0,
+      "test": 0.0
+     },
+     "positive_rate_per_task": {
+      "train": [
+       0.0888,
+       0.0354,
+       0.0642,
+       0.0623,
+       0.6272,
+       0.1976,
+       0.1069,
+       0.1841,
+       0.02,
+       0.2598
+      ],
+      "valid": [
+       0.0888,
+       0.0339,
+       0.0644,
+       0.0626,
+       0.6281,
+       0.1978,
+       0.1073,
+       0.1858,
+       0.0184,
+       0.2613
+      ],
+      "test": [
+       0.0879,
+       0.0347,
+       0.0631,
+       0.0626,
+       0.6268,
+       0.2008,
+       0.1073,
+       0.1849,
+       0.0167,
+       0.2617
+      ]
+     },
+     "positives_per_task_train": [
+      966,
+      385,
+      698,
+      677,
+      6820,
+      2148,
+      1162,
+      2002,
+      217,
+      2825
+     ]
+    },
+    "summary": "splits 10873/2331/2331, 10 tasks, nodes mean 150.9 max 444, NaN rate 0.000; positive rate per task (train) [0.0888, 0.0354, 0.0642, 0.0623, 0.6272, 0.1976, 0.1069, 0.1841, 0.02, 0.2598]"
+   },
+   "error": null
+  },
+  {
+   "id": "2",
+   "name": "loss with missing targets (BCE) and L1 loss against hand-computed values",
+   "device": "cpu",
+   "passed": true,
+   "seconds": 0.01,
+   "detail": {
+    "sub": {
+     "BCE, one missing target per row: finite and equal to the mean over the 4 observed entries (hand-computed and official expression)": true,
+     "BCE gradient is finite and exactly zero on the missing entries": true,
+     "(why indexing is needed) a 0/1 mask on a per-entry loss gives NaN": true,
+     "a batch without observed targets gives a finite zero loss": true,
+     "L1 loss equals the hand-computed mean absolute error (and nn.L1Loss)": true
+    },
+    "loss_of_this_dataset": "BCE with logits over observed entries",
+    "summary": "BCE 0.70846 (hand 0.70846); L1 0.58333 (hand 0.58333); this dataset uses BCE"
+   },
+   "error": null
+  },
+  {
+   "id": "3",
+   "name": "metric equals the official implementation on 3 random inputs",
+   "device": "cpu",
+   "passed": true,
+   "seconds": 0.08,
+   "detail": {
+    "rows": [
+     {
+      "ours": 0.29487694549947163,
+      "official": 0.29487694549947163,
+      "second": 0.29487694549947163,
+      "max_diff": 0.0
+     },
+     {
+      "ours": 0.26637202349092265,
+      "official": 0.26637202349092265,
+      "second": 0.26637202349092265,
+      "max_diff": 0.0
+     },
+     {
+      "ours": 0.32270632347778394,
+      "official": 0.32270632347778394,
+      "second": 0.32270632347778394,
+      "max_diff": 0.0
+     }
+    ],
+    "references": [
+     "GraphGPS metrics_ogb.eval_ap (verbatim copy)",
+     "OGB Evaluator._eval_ap"
+    ],
+    "summary": "AP: max difference 0.0e+00 on 3 random inputs vs GraphGPS metrics_ogb.eval_ap (verbatim copy) and OGB Evaluator._eval_ap"
+   },
+   "error": null
+  },
+  {
+   "id": "4",
+   "name": "checkpoint selection follows the metric's direction",
+   "device": "cpu",
+   "passed": true,
+   "seconds": 0.0,
+   "detail": {
+    "sub": {
+     "MAE (lower is better) picks the lowest epoch, the first one on ties": true,
+     "AP / ROC-AUC (higher is better) picks the highest epoch, the first one on ties": true,
+     "NaN epochs are never selected": true,
+     "this dataset (AP) uses the highest value": true
+    },
+    "summary": "curve [0.4, 0.31, 0.33, 0.31, 0.45, 0.45]: lowest at index 1, highest at index 4; this dataset: higher is better"
+   },
+   "error": null
+  },
+  {
+   "id": "5",
+   "name": "shortest-path buckets equal networkx on 20 random and 5 real graphs; bucket edges as specified",
+   "device": "cpu",
+   "passed": true,
+   "seconds": 0.2,
+   "detail": {
+    "sub": {
+     "bucket edges are as specified (distances 0 to 300 and disconnected)": true,
+     "20 random graphs (paths, trees, disconnected graphs): model buckets equal networkx shortest paths": true,
+     "5 real graphs (incl. the largest, 444 nodes): model buckets equal networkx shortest paths": true,
+     "the cache holds one n x n block per graph": true
+    },
+    "mismatching_random": 0,
+    "mismatching_real": 0,
+    "real_graph_ids": [
+     5238,
+     8142,
+     4729,
+     7347,
+     9614
+    ],
+    "bucket_counts_real": [
+     883,
+     1826,
+     2474,
+     2706,
+     3114,
+     3440,
+     3688,
+     4058,
+     4240,
+     16994,
+     16540,
+     29680,
+     24660,
+     37408,
+     28550,
+     71270
+    ],
+    "share_far_first200": 0.08221361041069031,
+    "summary": "16 buckets, ranges [(25, 32), (33, 48), (49, 64)] + far/disconnected; mismatches random 0/20, real 0/5"
+   },
+   "error": null
+  },
+  {
+   "id": "6",
+   "name": "positional encoding: LapPE eigen-equation and sign flips in training only (Peptides) / RWSE against the official routine (molhiv)",
+   "device": "cpu",
+   "passed": true,
+   "seconds": 0.01,
+   "detail": {
+    "sub": {
+     "L v = lambda v within 1e-5 on 5 real graphs (largest, smallest, 3 random)": true,
+     "eigenvectors have unit L2 norm": true,
+     "graphs with fewer than 10 nodes are padded with NaN (smallest has 8 nodes)": true,
+     "eval mode: no sign flip (two calls identical, output finite with NaN padding)": true,
+     "training mode: one random sign per eigenvector (equals the eval output on sign-flipped eigenvectors)": true
+    },
+    "max_residual": 8.350565394721343e-08,
+    "max_norm_error": 1.5932534291884792e-07,
+    "train_calls_that_differ_from_eval": 10,
+    "graphs": [
+     5238,
+     3507,
+     8655,
+     8568,
+     6238
+    ],
+    "summary": "max |Lv - lambda v| 8.4e-08, norm error 1.6e-07, sign flips in training only (10/10 training calls differ from eval)"
+   },
+   "error": null
+  },
+  {
+   "id": "7",
+   "name": "parameter counts of both arms",
+   "device": "cpu",
+   "passed": true,
+   "seconds": 0.01,
+   "detail": {
+    "sub": {
+     "GPS within 0.1% of the published 504,362": true,
+     "the difference is one atom-embedding row of width 80 (OGB 1.3.6 'misc' chirality value)": true,
+     "GPS_ema equals the expected 504,442": true,
+     "PairHGT equals the expected 510,314": true
+    },
+    "counts": {
+     "GPS_ema": 504442,
+     "PairHGT": 510314
+    },
+    "gps_minus_published": 80,
+    "gps_rel_diff": 0.00015861623199210092,
+    "pairhgt_extra": 5872,
+    "pairhgt_extra_pct": 1.1640585042482585,
+    "summary": "GPS 504,442 (published 504,362, +80 = +0.016%), PairHGT 510,314 (+5,872, +1.16%)"
+   },
+   "error": null
+  },
+  {
+   "id": "8",
+   "name": "EMA decay from the real training loader",
+   "device": "cpu",
+   "passed": true,
+   "seconds": 0.0,
+   "detail": {
+    "sub": {
+     "steps per epoch of the real training loader = 85": true,
+     "EMA decay = 0.5 ** (1 / (2 * steps per epoch))": true,
+     "EMA decay rounds to 0.99593": true,
+     "half-life is 2 epochs": true,
+     "the EMA object uses this decay": true
+    },
+    "steps": 85,
+    "decay": 0.995930964693756,
+    "molpcba_decay_half_life_epochs": 16.305267748722446,
+    "summary": "85 steps/epoch, decay 0.995931; the molpcba value 0.9995 would give a half-life of 16.3 epochs here"
+   },
+   "error": null
+  },
+  {
+   "id": "A2",
+   "name": "pair-channel unit tests kept from the molpcba debug cell (+ checkpointing equivalence)",
+   "device": "cuda",
+   "passed": true,
+   "seconds": 6.27,
+   "detail": {
+    "sub": {
+     "every node is in exactly one chunk": true,
+     "every bond belongs to exactly one chunk": true,
+     "chunk round trip puts each value back on its node": true,
+     "chunks respect the pair-cell budget (or hold a single graph)": true,
+     "hand-made graph: 0-4 is 4 hops, 1-3 is 2 hops, diagonal 0, isolated node = far, symmetric": true,
+     "hand-written attention (no pair bias) equals nn.MultiheadAttention on real positions": true,
+     "permuting the node order does not change the output (float64, eval, 12 chunks)": true,
+     "batch independence (float64, eval): one batch equals two separate batches": true,
+     "labels never enter the forward pass": true,
+     "pair checkpointing gives the same loss and gradients (float64, training mode with dropout)": true,
+     "gradients reach the pair embedding, the attention bias and the value gate": true,
+     "value gate: a saturated gate (sigmoid = 1) equals the ungated attention": true,
+     "value gate at initialisation is sigmoid(2) = 0.88 (a near-identity multiplier, not a no-op)": true,
+     "plain GPS has the GPS arm's parameter count": true
+    },
+    "perm_diff64": 1.5987211554602254e-14,
+    "batch_indep": 1.4210854715202004e-14,
+    "labels": 1.3322676295501878e-14,
+    "ckpt_grad_diff": 1.1102230246251565e-16,
+    "chunks_real_batch": 6,
+    "summary": "14/14 pair-channel tests; permutation 1.6e-14, batch independence 1.4e-14, checkpointing gradient difference 1.1e-16"
+   },
+   "error": null
+  },
+  {
+   "id": "9",
+   "name": "test once: 0 test passes in a 2-epoch run on 256 graphs, exactly 2 in final_test (both arms)",
+   "device": "cuda",
+   "passed": true,
+   "seconds": 17.29,
+   "detail": {
+    "sub": {
+     "GPS_ema: 2-epoch run on 256 graphs finished, validation score finite": true,
+     "GPS_ema: 0 test passes during training": true,
+     "GPS_ema: test history is NaN before final_test": true,
+     "GPS_ema: best.pt, best_ema.pt, last.pt, progress.json, best_preds.npz written": true,
+     "GPS_ema: no test outputs exist before final_test": true,
+     "GPS_ema: final_test refuses a different configuration": true,
+     "GPS_ema: exactly 2 test passes in final_test (raw + EMA)": true,
+     "GPS_ema: a second final_test call does not evaluate test again": true,
+     "GPS_ema: progress.json: test filled only at the selected epoch": true,
+     "GPS_ema: saved outputs have shape (graphs, tasks)": true,
+     "GPS_ema: a restart after the end resumes and keeps the final result": true,
+     "GPS_ema: the identity check refuses a different configuration": true,
+     "PairHGT: 2-epoch run on 256 graphs finished, validation score finite": true,
+     "PairHGT: 0 test passes during training": true,
+     "PairHGT: test history is NaN before final_test": true,
+     "PairHGT: best.pt, best_ema.pt, last.pt, progress.json, best_preds.npz written": true,
+     "PairHGT: no test outputs exist before final_test": true,
+     "PairHGT: final_test refuses a different configuration": true,
+     "PairHGT: exactly 2 test passes in final_test (raw + EMA)": true,
+     "PairHGT: a second final_test call does not evaluate test again": true,
+     "PairHGT: progress.json: test filled only at the selected epoch": true,
+     "PairHGT: saved outputs have shape (graphs, tasks)": true,
+     "PairHGT: a restart after the end resumes and keeps the final result": true,
+     "PairHGT: the identity check refuses a different configuration": true
+    },
+    "per_arm": {
+     "GPS_ema": {
+      "test_iterations": 2,
+      "val_metric": 0.2556858804968239,
+      "test_metric": 0.25084923061470954
+     },
+     "PairHGT": {
+      "test_iterations": 2,
+      "val_metric": 0.26266821312549243,
+      "test_metric": 0.2714279993755576
+     }
+    },
+    "summary": "GPS_ema: test loader iterated 2 times, all in final_test; PairHGT: test loader iterated 2 times, all in final_test"
+   },
+   "error": null
+  },
+  {
+   "id": "10",
+   "name": "save, restart and resume after a power cut 30 steps into an epoch gives bit-identical weights and history (both arms)",
+   "device": "cuda",
+   "passed": true,
+   "seconds": 44.56,
+   "detail": {
+    "sub": {
+     "GPS_ema: the simulated power cut happened after 30 steps of epoch 2": true,
+     "GPS_ema: resumed run resumed from the end of epoch 1": true,
+     "GPS_ema: weights bit-identical to the uninterrupted run": true,
+     "GPS_ema: EMA state bit-identical": true,
+     "GPS_ema: optimizer state bit-identical": true,
+     "GPS_ema: history bit-identical (all keys except timing and temperature)": true,
+     "PairHGT: the simulated power cut happened after 30 steps of epoch 2": true,
+     "PairHGT: resumed run resumed from the end of epoch 1": true,
+     "PairHGT: weights bit-identical to the uninterrupted run": true,
+     "PairHGT: EMA state bit-identical": true,
+     "PairHGT: optimizer state bit-identical": true,
+     "PairHGT: history bit-identical (all keys except timing and temperature)": true
+    },
+    "per_arm": {
+     "GPS_ema": {
+      "max_weight_diff": 0.0,
+      "val": [
+       0.32377136390846983,
+       0.3199401619537724
+      ]
+     },
+     "PairHGT": {
+      "max_weight_diff": 0.0,
+      "val": [
+       0.32494722125220715,
+       0.33495393913929306
+      ]
+     }
+    },
+    "mode": "deterministic kernels",
+    "steps_per_epoch": 40,
+    "summary": "deterministic kernels, math attention kernel; GPS_ema: max weight difference 0.0e+00; PairHGT: max weight difference 0.0e+00"
+   },
+   "error": null
+  },
+  {
+   "id": "11",
+   "name": "learning sanity: training loss on 256 graphs over 20 epochs (both arms)",
+   "device": "cuda",
+   "passed": true,
+   "seconds": 123.9,
+   "detail": {
+    "sub": {
+     "GPS_ema: training loss falls by at least 50% (last / first <= 0.5)": true,
+     "PairHGT: training loss falls by at least 50% (last / first <= 0.5)": true
+    },
+    "per_arm": {
+     "GPS_ema": {
+      "first": 0.6403780821710825,
+      "last": 0.2506065294146538,
+      "ratio": 0.3913415158823348,
+      "curve": [
+       0.6403780821710825,
+       0.5885980501770973,
+       0.5484627960249782,
+       0.4872152330353856,
+       0.41463107615709305,
+       0.3492286056280136,
+       0.3204541215673089,
+       0.29974405420944095,
+       0.3019299255684018,
+       0.28317234478890896,
+       0.2867206335067749,
+       0.2684353734366596,
+       0.2656793761998415,
+       0.26092869928106666,
+       0.25341683556325734,
+       0.2568206638097763,
+       0.24520892091095448,
+       0.24853933067061007,
+       0.2512127107474953,
+       0.2506065294146538
+      ]
+     },
+     "PairHGT": {
+      "first": 0.6338550094515085,
+      "last": 0.25580925797112286,
+      "ratio": 0.40357692872456963,
+      "curve": [
+       0.6338550094515085,
+       0.5834595505148172,
+       0.545337057672441,
+       0.4863608255982399,
+       0.4140540352091193,
+       0.3539034342393279,
+       0.321858040522784,
+       0.3050720589235425,
+       0.3079812228679657,
+       0.2883046632632613,
+       0.2821419504471123,
+       0.2709381952881813,
+       0.27988732559606433,
+       0.27154009277001023,
+       0.25925645465031266,
+       0.248689369764179,
+       0.24753030901774764,
+       0.24631637334823608,
+       0.24677528953179717,
+       0.25580925797112286
+      ]
+     }
+    },
+    "setup": "256 training graphs, 20 epochs, batch 8 (32 steps per epoch, 640 steps), AdamW at a constant learning rate of 1e-3, recipe dropout and weight decay",
+    "summary": "GPS_ema: 0.6404 -> 0.2506 (61% lower); PairHGT: 0.6339 -> 0.2558 (60% lower)"
+   },
+   "error": null
+  },
+  {
+   "id": "12",
+   "name": "memory: one forward and backward pass of the worst batch (both arms), pair cell budget and checkpointing chosen from it",
+   "device": "cuda",
+   "passed": true,
+   "seconds": 18.42,
+   "detail": {
+    "sub": {
+     "GPS + EMA fits the worst batch with at least 15% of GPU memory free": true,
+     "PairHGT fits the worst batch with at least 15% free in at least one setting": true,
+     "the settings cell uses the measured choice": true
+    },
+    "worst_batch": {
+     "graphs": 128,
+     "nodes": 51103,
+     "min_size": 385,
+     "pair_cells": 20424037
+    },
+    "total_gib": 15.59344482421875,
+    "results": {
+     "GPS_ema": {
+      "ok": true,
+      "peak_alloc_gib": 2.5170087814331055,
+      "peak_reserved_gib": 2.654296875,
+      "step_s": 0.17076349258422852,
+      "free_share": 0.8297812378905838,
+      "fits_15pct_free": true
+     },
+     "PairHGT ckpt=False budget=1,000,000": {
+      "ok": false,
+      "peak_alloc_gib": null,
+      "peak_reserved_gib": null,
+      "step_s": null,
+      "free_share": null,
+      "fits_15pct_free": false
+     },
+     "PairHGT ckpt=True budget=1,000,000": {
+      "ok": true,
+      "peak_alloc_gib": 8.52630615234375,
+      "peak_reserved_gib": 9.177734375,
+      "step_s": 5.601269960403442,
+      "free_share": 0.4114363773714885,
+      "fits_15pct_free": true
+     },
+     "PairHGT ckpt=True budget=2,000,000": {
+      "ok": true,
+      "peak_alloc_gib": 8.771474361419678,
+      "peak_reserved_gib": 9.3359375,
+      "step_s": 5.5143723487854,
+      "free_share": 0.40129088823913917,
+      "fits_15pct_free": true
+     },
+     "PairHGT ckpt=True budget=4,000,000": {
+      "ok": true,
+      "peak_alloc_gib": 9.60228681564331,
+      "peak_reserved_gib": 11.0234375,
+      "step_s": 5.586615562438965,
+      "free_share": 0.2930723374940798,
+      "fits_15pct_free": true
+     }
+    },
+    "choice": [
+     true,
+     2000000
+    ],
+    "adopted": true,
+    "summary": "worst batch 128 graphs >= 385 nodes, 20.4 M pair cells; GPS peak 2.65 GiB; PairHGT choice: checkpointing True, budget 2,000,000 (adopted for this session)"
+   },
+   "error": null
+  },
+  {
+   "id": "13",
+   "name": "cost probe: 200 training steps and one validation pass (raw + EMA), seconds per epoch and hours per seed (both arms)",
+   "device": "cuda",
+   "passed": true,
+   "seconds": 404.26,
+   "detail": {
+    "per_arm": {
+     "GPS_ema": {
+      "step_s": 0.11351865530014038,
+      "train_s_per_epoch": 9.649085700511932,
+      "val_raw_s": 0.6999342441558838,
+      "val_ema_s": 0.6393246650695801,
+      "s_per_epoch": 10.988344609737396,
+      "hours_per_seed": 0.6104635894298553,
+      "hours_5_seeds": 3.0523179471492767,
+      "peak_reserved_gib": 6.693359375,
+      "pair_checkpoint": null,
+      "pair_cell_budget": null
+     },
+     "PairHGT": {
+      "step_s": 1.700390462875366,
+      "train_s_per_epoch": 144.5331893444061,
+      "val_raw_s": 11.086085081100464,
+      "val_ema_s": 10.721763372421265,
+      "s_per_epoch": 166.34103779792784,
+      "hours_per_seed": 9.241168766551548,
+      "hours_5_seeds": 46.20584383275773,
+      "peak_reserved_gib": 5.7265625,
+      "pair_checkpoint": true,
+      "pair_cell_budget": 2000000
+     }
+    },
+    "total_hours_both_arms_5_seeds": 49.258161779907006,
+    "method": "10 warm-up steps, then 200 timed training steps through the real loader (recipe batch, workers, EMA update), one validation pass with raw and one with EMA weights; s/epoch = steps/epoch x s/step + both validation passes",
+    "summary": "GPS_ema: 114 ms/step, 11 s/epoch, 0.61 h/seed; PairHGT: 1700 ms/step, 166 s/epoch, 9.24 h/seed; both arms x 5 seeds 49.3 h"
+   },
+   "error": null
+  },
+  {
+   "id": "A3",
+   "name": "reporting, paired-comparison, cross-dataset and analysis cells on tiny finished runs (temporary folder)",
+   "device": "cuda",
+   "passed": true,
+   "seconds": 50.7,
+   "detail": {
+    "sub": {
+     "per-seed table has 3 finished seeds with test results": true,
+     "validation-curve figure written": true,
+     "run manifest has 6 rows (2 arms x 3 seeds)": true,
+     "cost table has both arms": true,
+     "paired comparison: mean and 95% t-interval (df 2) recomputed independently": "True",
+     "seeds in favour respect the metric's direction": true,
+     "GPS sanity line computed": true,
+     "cross-dataset summary: CSV and boxed LaTeX written": true,
+     "summary reads molpcba read-only and reproduces its EMA test result (+0.0082 [+0.0039, +0.0124], 5/5)": true,
+     "analysis cell runs on a finished seed (raw and EMA) and writes its JSON": true,
+     "analysis recomputes the recorded test metric from the saved outputs": true
+    },
+    "molpcba_from_summary": {
+     "n": 5,
+     "diff": 0.008150964945747474,
+     "lo": 0.003922202723215539,
+     "hi": 0.012379727168279408,
+     "in_favour": 5
+    },
+    "summary": "11/11 reporting checks; molpcba EMA test from the summary {'n': 5, 'diff': 0.008150964945747474, 'lo': 0.003922202723215539, 'hi': 0.012379727168279408, 'in_favour': 5}"
+   },
+   "error": null
+  }
+ ],
+ "choices": {
+  "memory": {
+   "configured": [
+    true,
+    1000000
+   ],
+   "measured_choice": [
+    true,
+    2000000
+   ],
+   "adopted": true
+  },
+  "cost": {
+   "GPS_ema": {
+    "step_s": 0.11351865530014038,
+    "train_s_per_epoch": 9.649085700511932,
+    "val_raw_s": 0.6999342441558838,
+    "val_ema_s": 0.6393246650695801,
+    "s_per_epoch": 10.988344609737396,
+    "hours_per_seed": 0.6104635894298553,
+    "hours_5_seeds": 3.0523179471492767,
+    "peak_reserved_gib": 6.693359375,
+    "pair_checkpoint": null,
+    "pair_cell_budget": null
+   },
+   "PairHGT": {
+    "step_s": 1.700390462875366,
+    "train_s_per_epoch": 144.5331893444061,
+    "val_raw_s": 11.086085081100464,
+    "val_ema_s": 10.721763372421265,
+    "s_per_epoch": 166.34103779792784,
+    "hours_per_seed": 9.241168766551548,
+    "hours_5_seeds": 46.20584383275773,
+    "peak_reserved_gib": 5.7265625,
+    "pair_checkpoint": true,
+    "pair_cell_budget": 2000000
+   }
+  }
+ },
+ "env": {
+  "gpu": "NVIDIA RTX A4000",
+  "torch": "2.11.0+cu128",
+  "cuda_build": "12.8",
+  "pyg": "2.8.0.post1",
+  "ogb": "1.3.6",
+  "python": "3.11.17",
+  "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.43",
+  "is_kaggle": false,
+  "num_workers": 2
+ },
+ "seconds_total": 615.1,
+ "settings": {
+  "pair_cell_budget": 2000000,
+  "pair_checkpoint": true,
+  "ema_decay": 0.995930964693756,
+  "steps_per_epoch": 85
+ },
+ "merged_from": {
+  "code_cells_sha256_16": "09d39b6d8bc2f3b9",
+  "written": "2026-11-22 13:02:22",
+  "note": "checks A1 to 13 ran in this earlier complete run; A3 and prereg ran now with the current code"
+ },
+ "code_cells_sha256": "5282b04c32df298b1d86f96794b3ff8c289234d1b4b229e194dc2195e1976ef5",
+ "settings_after": {
+  "pair_cell_budget": 2000000,
+  "pair_checkpoint": true
+ },
+ "prereg": {
+  "GPS_ema": {
+   "schema": "pairhgt_generalization_prereg_v1",
+   "report_name": "GPS + EMA",
+   "legacy_arm_name": "GPS_ema",
+   "frozen": {
+    "notebook_version": "pairhgt-generalization-v1.0",
+    "protocol": "v2_test_once",
+    "dataset": "peptides-func",
+    "split": {
+     "source": "official LRGB split (torch_geometric.datasets.LRGBDataset, splits train / val / test)",
+     "train": 10873,
+     "valid": 2331,
+     "test": 2331
+    },
+    "task_type": "multilabel",
+    "metric": "ap",
+    "higher_is_better": true,
+    "direction": "higher is better",
+    "arm": "GPS_ema",
+    "epochs": 200,
+    "ema_enabled": true,
+    "ema_half_life_epochs": 2.0,
+    "ema_steps_per_epoch": 85,
+    "ema_decay": 0.995930964693756,
+    "checkpoint_rule": "best validation AP (highest value; strict improvement, first epoch on ties); raw and EMA weights each use their own validation curve",
+    "report_metric": "test AP (higher is better) of the checkpoint chosen on validation AP",
+    "recipe_source": "github.com/rampasek/GraphGPS configs/GPS/peptides-func-GPS.yaml",
+    "code_cells_sha256": "5282b04c32df298b1d86f96794b3ff8c289234d1b4b229e194dc2195e1976ef5",
+    "config": {
+     "dataset": "peptides-func",
+     "loader": "lrgb",
+     "task_type": "multilabel",
+     "num_tasks": 10,
+     "metric": "ap",
+     "higher_is_better": true,
+     "node_pe": "lappe",
+     "lap_k": 10,
+     "lap_dim": 16,
+     "lap_layers": 2,
+     "rwse_steps": 0,
+     "rwse_dim": 0,
+     "layers": 4,
+     "n_heads": 4,
+     "dim_hidden": 96,
+     "dropout": 0.0,
+     "attn_dropout": 0.5,
+     "head": "linear",
+     "batch_size": 128,
+     "base_lr": 0.0003,
+     "weight_decay": 0.0,
+     "clip_grad_norm": 1.0,
+     "max_epoch": 200,
+     "warmup_epochs": 10,
+     "variant": "gps",
+     "pair_channel": false,
+     "pair_dim": 16,
+     "triplet_heads": 4,
+     "triplet_layers": [],
+     "pair_dropout": 0.1,
+     "spd_mode": "cached",
+     "spd_max": null,
+     "spd_bucket_edges": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      13,
+      17,
+      25,
+      33,
+      49,
+      65
+     ],
+     "n_spd_buckets": 16,
+     "value_gate": false,
+     "pair_bias": false
+    }
+   },
+   "config_hash": "88c803ae6f150d3a",
+   "seeds": [
+    101,
+    202,
+    323,
+    432,
+    543
+   ],
+   "excluded_exploratory_seeds": [],
+   "exec_settings": {
+    "pair_cell_budget": 2000000,
+    "pair_checkpoint": true,
+    "num_workers": 2,
+    "gpu_mem_fraction": 0.92
+   },
+   "published_gps": {
+    "metric": "AP",
+    "mean": 0.6535,
+    "sd": 0.0041,
+    "n_seeds": 4,
+    "params": 504362,
+    "source": "GraphGPS paper (Rampasek et al., NeurIPS 2022), LRGB table"
+   },
+   "gpus_seen": [
+    "NVIDIA RTX A4000"
+   ],
+   "torch": "2.11.0+cu128",
+   "written": "2026-11-22 13:05:42",
+   "amendments": []
+  },
+  "PairHGT": {
+   "schema": "pairhgt_generalization_prereg_v1",
+   "report_name": "PairHGT",
+   "legacy_arm_name": "A_notrip",
+   "frozen": {
+    "notebook_version": "pairhgt-generalization-v1.0",
+    "protocol": "v2_test_once",
+    "dataset": "peptides-func",
+    "split": {
+     "source": "official LRGB split (torch_geometric.datasets.LRGBDataset, splits train / val / test)",
+     "train": 10873,
+     "valid": 2331,
+     "test": 2331
+    },
+    "task_type": "multilabel",
+    "metric": "ap",
+    "higher_is_better": true,
+    "direction": "higher is better",
+    "arm": "PairHGT",
+    "epochs": 200,
+    "ema_enabled": true,
+    "ema_half_life_epochs": 2.0,
+    "ema_steps_per_epoch": 85,
+    "ema_decay": 0.995930964693756,
+    "checkpoint_rule": "best validation AP (highest value; strict improvement, first epoch on ties); raw and EMA weights each use their own validation curve",
+    "report_metric": "test AP (higher is better) of the checkpoint chosen on validation AP",
+    "recipe_source": "github.com/rampasek/GraphGPS configs/GPS/peptides-func-GPS.yaml",
+    "code_cells_sha256": "5282b04c32df298b1d86f96794b3ff8c289234d1b4b229e194dc2195e1976ef5",
+    "config": {
+     "dataset": "peptides-func",
+     "loader": "lrgb",
+     "task_type": "multilabel",
+     "num_tasks": 10,
+     "metric": "ap",
+     "higher_is_better": true,
+     "node_pe": "lappe",
+     "lap_k": 10,
+     "lap_dim": 16,
+     "lap_layers": 2,
+     "rwse_steps": 0,
+     "rwse_dim": 0,
+     "layers": 4,
+     "n_heads": 4,
+     "dim_hidden": 96,
+     "dropout": 0.0,
+     "attn_dropout": 0.5,
+     "head": "linear",
+     "batch_size": 128,
+     "base_lr": 0.0003,
+     "weight_decay": 0.0,
+     "clip_grad_norm": 1.0,
+     "max_epoch": 200,
+     "warmup_epochs": 10,
+     "variant": "triag",
+     "pair_channel": true,
+     "pair_dim": 16,
+     "triplet_heads": 4,
+     "triplet_layers": [],
+     "pair_dropout": 0.1,
+     "spd_mode": "cached",
+     "spd_max": null,
+     "spd_bucket_edges": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      13,
+      17,
+      25,
+      33,
+      49,
+      65
+     ],
+     "n_spd_buckets": 16,
+     "value_gate": true,
+     "pair_bias": true
+    }
+   },
+   "config_hash": "b54198b07b05c422",
+   "seeds": [
+    101,
+    202,
+    323,
+    432,
+    543
+   ],
+   "excluded_exploratory_seeds": [],
+   "exec_settings": {
+    "pair_cell_budget": 2000000,
+    "pair_checkpoint": true,
+    "num_workers": 2,
+    "gpu_mem_fraction": 0.92
+   },
+   "published_gps": {
+    "metric": "AP",
+    "mean": 0.6535,
+    "sd": 0.0041,
+    "n_seeds": 4,
+    "params": 504362,
+    "source": "GraphGPS paper (Rampasek et al., NeurIPS 2022), LRGB table"
+   },
+   "gpus_seen": [
+    "NVIDIA RTX A4000"
+   ],
+   "torch": "2.11.0+cu128",
+   "written": "2026-11-22 13:05:42",
+   "amendments": []
+  }
+ },
+ "extra": {},
+ "cell_timings": [
+  {
+   "cell": 1,
+   "first_line": "# ===================== SETTINGS: the only cell that differs between the three notebooks (",
+   "seconds": 0.0
+  },
+  {
+   "cell": 2,
+   "first_line": "# ===================== FROZEN PROTOCOL, ARMS AND PATHS (identical in the three notebooks;",
+   "seconds": 0.0
+  },
+  {
+   "cell": 3,
+   "first_line": "# --- Imports and environment checks ---",
+   "seconds": 2.68
+  },
+  {
+   "cell": 4,
+   "first_line": "# --- Power-cut-safe IO, thermal guard, seeding ---",
+   "seconds": 0.02
+  },
+  {
+   "cell": 6,
+   "first_line": "# --- Dataset access (official loaders and splits), positional encodings (RWSE or LapPE, c",
+   "seconds": 1.32
+  },
+  {
+   "cell": 7,
+   "first_line": "# --- Model: GPS baseline (port of the official GatedGCNLayer, GPSLayer and FeatureEncoder",
+   "seconds": 0.01
+  },
+  {
+   "cell": 8,
+   "first_line": "# --- Loss, metric, selection direction, LR schedule (GPS regime), EMA, training step, one",
+   "seconds": 0.0
+  },
+  {
+   "cell": 10,
+   "first_line": "# --- Pre-registration (prereg.json) and shared helpers for the reporting cells ---",
+   "seconds": 0.0
+  },
+  {
+   "cell": 11,
+   "first_line": "# --- Resumable training of one seed (protocol v2: the test split is NOT touched during tr",
+   "seconds": 0.0
+  },
+  {
+   "cell": 13,
+   "first_line": "# --- Debug cell: the verification checks (CPU checks first, then GPU), the molpcba unit t",
+   "seconds": 0.16
+  }
+ ],
+ "wall_seconds": 55.1
+}

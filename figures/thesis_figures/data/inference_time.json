@@ -1,0 +1,119 @@
+{
+ "description": "For each arm, the model is rebuilt from the notebook's own class definitions (pair_channel.py helpers) with the frozen configuration of its prereg.json, and loaded from best.pt of seed 101 (raw weights; the EMA model has the same architecture and cost). Timed on the VALIDATION split only (43,793 molecules, batch 512 as in the notebook's evaluation, TF32 as in training); the test split is never read. Three measurements, each after a warm-up pass, median of 3 repeats:   forward     model forward on batches already on the GPU (pure model time)   end_to_end  DataLoader collation + transfer + forward (what one validation pass costs without the metric)   latency     one molecule at a time (batch size 1), 200 molecules after 10 warm-up, median and 95th percentile As a check, the validation AP of the rebuilt raw model is compared with the recorded raw validation AP of seed 101.",
+ "split": "validation",
+ "molecules": 43793,
+ "batch_size": 512,
+ "gpu": "NVIDIA RTX A4000",
+ "torch": "2.11.0+cu128",
+ "tf32": true,
+ "workers": 2,
+ "measured": "2026-11-22 13:31:12",
+ "notebook_definitions_sha256": "c74c83fcf3bb7f578acf4f43a7a229b5bf982c71520b37a038b1924d7811fe60",
+ "all_ap_checks_pass": true,
+ "arms": {
+  "GPS_ema": {
+   "name": "GPS + EMA",
+   "params": 9744860,
+   "seed": 101,
+   "epoch_1based": 56,
+   "forward_s_per_pass": 7.106053637000059,
+   "forward_ms_per_molecule": 0.16226460021008057,
+   "end_to_end_s_per_pass": 7.297660966999956,
+   "end_to_end_ms_per_molecule": 0.16663989603361168,
+   "latency_bs1_ms_median": 4.468153000061648,
+   "latency_bs1_ms_p95": 4.737308400171969,
+   "peak_gpu_mem_gib": 3.0037388801574707,
+   "forward_repeats_s": [
+    7.1343569870000465,
+    7.106053637000059,
+    7.090479736999896
+   ],
+   "end_to_end_repeats_s": [
+    7.322664725999857,
+    7.297660966999956,
+    7.258537007000086
+   ],
+   "val_ap_reproduced": 0.30435288580092446,
+   "val_ap_recorded": 0.3043550365249491,
+   "val_ap_abs_diff": 2.1507240246521064e-06
+  },
+  "PairHGT": {
+   "name": "PairHGT",
+   "params": 9751972,
+   "seed": 101,
+   "epoch_1based": 39,
+   "forward_s_per_pass": 15.898236560999976,
+   "forward_ms_per_molecule": 0.36303145619162824,
+   "end_to_end_s_per_pass": 16.40041626099992,
+   "end_to_end_ms_per_molecule": 0.37449857879112913,
+   "latency_bs1_ms_median": 5.631918499830135,
+   "latency_bs1_ms_p95": 5.856189449900739,
+   "peak_gpu_mem_gib": 0.9609622955322266,
+   "forward_repeats_s": [
+    15.881906246999733,
+    15.906291728999804,
+    15.898236560999976
+   ],
+   "end_to_end_repeats_s": [
+    16.32773054900008,
+    16.40041626099992,
+    16.41598926100005
+   ],
+   "val_ap_reproduced": 0.30561210062284083,
+   "val_ap_recorded": 0.305614118617087,
+   "val_ap_abs_diff": 2.0179942461506784e-06
+  },
+  "A_nogate_notrip": {
+   "name": "PairHGT, gate fixed at 1",
+   "params": 9751632,
+   "seed": 101,
+   "epoch_1based": 91,
+   "forward_s_per_pass": 13.491940602999875,
+   "forward_ms_per_molecule": 0.30808441081907784,
+   "end_to_end_s_per_pass": 13.72871880799994,
+   "end_to_end_ms_per_molecule": 0.31349117000433724,
+   "latency_bs1_ms_median": 5.308830000103626,
+   "latency_bs1_ms_p95": 5.716893300109405,
+   "peak_gpu_mem_gib": 0.9471473693847656,
+   "forward_repeats_s": [
+    13.55835439600014,
+    13.471221430999776,
+    13.491940602999875
+   ],
+   "end_to_end_repeats_s": [
+    13.720468214000448,
+    13.72871880799994,
+    13.809381848000157
+   ],
+   "val_ap_reproduced": 0.29730176849454565,
+   "val_ap_recorded": 0.29730012732209077,
+   "val_ap_abs_diff": 1.6411724548803797e-06
+  },
+  "A_gateonly_nobias": {
+   "name": "PairHGT, gate only",
+   "params": 9751632,
+   "seed": 101,
+   "epoch_1based": 42,
+   "forward_s_per_pass": 13.647337278000123,
+   "forward_ms_per_molecule": 0.3116328472130277,
+   "end_to_end_s_per_pass": 14.150558611000179,
+   "end_to_end_ms_per_molecule": 0.32312375518918957,
+   "latency_bs1_ms_median": 5.669548500009114,
+   "latency_bs1_ms_p95": 6.121643050005332,
+   "peak_gpu_mem_gib": 0.9604425430297852,
+   "forward_repeats_s": [
+    13.459722480999972,
+    13.647337278000123,
+    13.658567179999864
+   ],
+   "end_to_end_repeats_s": [
+    13.896591196999907,
+    14.150558611000179,
+    14.189561306000087
+   ],
+   "val_ap_reproduced": 0.2979423266349583,
+   "val_ap_recorded": 0.2979415358133843,
+   "val_ap_abs_diff": 7.908215740037861e-07
+  }
+ }
+}

@@ -1,0 +1,408 @@
+{
+ "files": [
+  {
+   "file": "report/F0_pairhgt_architecture",
+   "problems": [],
+   "pdf_cm": "15.72 x 13.14",
+   "fonts": [
+    "NewTXMI5",
+    "NewTXMI7",
+    "TeXGyreTermesX-Bold",
+    "TeXGyreTermesX-Regular",
+    "txexs",
+    "txmiaX",
+    "txsys"
+   ],
+   "raster_images": 0,
+   "png_px": "3714 x 3105",
+   "png_dpi": 600,
+   "svg": "text as outlines; edit architecture/F0_pairhgt_architecture.tex",
+   "min_text_pt": 6.5
+  },
+  {
+   "file": "report/F1_validation_curves",
+   "problems": [],
+   "pdf_cm": "15.46 x 5.80",
+   "fonts": [
+    "TimesNewRomanPS-BoldMT",
+    "TimesNewRomanPSMT"
+   ],
+   "raster_images": 0,
+   "png_px": "3651 x 1372",
+   "png_dpi": 600,
+   "svg": "text as text (37 text elements)",
+   "min_text_pt": 7.0
+  },
+  {
+   "file": "report/F2_paired_differences",
+   "problems": [],
+   "pdf_cm": "15.71 x 4.51",
+   "fonts": [
+    "TimesNewRomanPS-BoldMT",
+    "TimesNewRomanPSMT"
+   ],
+   "raster_images": 0,
+   "png_px": "3711 x 1066",
+   "png_dpi": 600,
+   "svg": "text as text (24 text elements)",
+   "min_text_pt": 7.0
+  },
+  {
+   "file": "report/F3_ablation_test_ap",
+   "problems": [],
+   "pdf_cm": "15.46 x 6.06",
+   "fonts": [
+    "TimesNewRomanPS-BoldMT",
+    "TimesNewRomanPSMT"
+   ],
+   "raster_images": 0,
+   "png_px": "3652 x 1431",
+   "png_dpi": 600,
+   "svg": "text as text (33 text elements)",
+   "min_text_pt": 7.0
+  },
+  {
+   "file": "report/F4_training_dynamics",
+   "problems": [],
+   "pdf_cm": "15.44 x 11.15",
+   "fonts": [
+    "TimesNewRomanPS-BoldMT",
+    "TimesNewRomanPSMT"
+   ],
+   "raster_images": 0,
+   "png_px": "3648 x 2635",
+   "png_dpi": 600,
+   "svg": "text as text (25 text elements)",
+   "min_text_pt": 7.0
+  },
+  {
+   "file": "report/F5_ema_effect",
+   "problems": [],
+   "pdf_cm": "15.44 x 5.80",
+   "fonts": [
+    "TimesNewRomanPS-BoldMT",
+    "TimesNewRomanPSMT"
+   ],
+   "raster_images": 0,
+   "png_px": "3647 x 1372",
+   "png_dpi": 600,
+   "svg": "text as text (38 text elements)",
+   "min_text_pt": 7.0
+  },
+  {
+   "file": "report/F6_roc_pr",
+   "problems": [],
+   "pdf_cm": "15.45 x 12.16",
+   "fonts": [
+    "TimesNewRomanPS-BoldMT",
+    "TimesNewRomanPSMT"
+   ],
+   "raster_images": 0,
+   "png_px": "3651 x 2873",
+   "png_dpi": 600,
+   "svg": "text as text (74 text elements)",
+   "min_text_pt": 7.0
+  },
+  {
+   "file": "report/F7_calibration",
+   "problems": [],
+   "pdf_cm": "15.49 x 5.31",
+   "fonts": [
+    "STIXGeneral-Regular",
+    "TimesNewRomanPS-BoldMT",
+    "TimesNewRomanPSMT"
+   ],
+   "raster_images": 0,
+   "png_px": "3659 x 1256",
+   "png_dpi": 600,
+   "svg": "text as text (40 text elements)",
+   "min_text_pt": 7.0,
+   "min_exponent_pt": 4.9
+  },
+  {
+   "file": "report/F8_per_task_gain",
+   "problems": [],
+   "pdf_cm": "15.44 x 6.08",
+   "fonts": [
+    "STIXGeneral-Regular",
+    "TimesNewRomanPS-BoldMT",
+    "TimesNewRomanPSMT"
+   ],
+   "raster_images": 0,
+   "png_px": "3648 x 1436",
+   "png_dpi": 600,
+   "svg": "text as text (31 text elements)",
+   "min_text_pt": 7.0,
+   "min_exponent_pt": 4.9
+  },
+  {
+   "file": "report/F9_pair_channel",
+   "problems": [],
+   "pdf_cm": "15.47 x 5.29",
+   "fonts": [
+    "TimesNewRomanPS-BoldMT",
+    "TimesNewRomanPSMT"
+   ],
+   "raster_images": 2,
+   "png_px": "3654 x 1249",
+   "png_dpi": 600,
+   "svg": "text as text (139 text elements)",
+   "min_text_pt": 7.0
+  },
+  {
+   "file": "report/F10_cost",
+   "problems": [],
+   "pdf_cm": "14.19 x 9.73",
+   "fonts": [
+    "TimesNewRomanPS-BoldMT",
+    "TimesNewRomanPSMT"
+   ],
+   "raster_images": 0,
+   "png_px": "3353 x 2300",
+   "png_dpi": 600,
+   "svg": "text as text (54 text elements)",
+   "min_text_pt": 6.5
+  },
+  {
+   "file": "report/F11_power",
+   "problems": [],
+   "pdf_cm": "7.32 x 6.09",
+   "fonts": [
+    "TimesNewRomanPSMT"
+   ],
+   "raster_images": 0,
+   "png_px": "1730 x 1439",
+   "png_dpi": 600,
+   "svg": "text as text (21 text elements)",
+   "min_text_pt": 6.5
+  },
+  {
+   "file": "appendix/F9b_pair_channel_per_head",
+   "problems": [],
+   "pdf_cm": "15.89 x 16.15",
+   "fonts": [
+    "TimesNewRomanPS-BoldMT",
+    "TimesNewRomanPSMT"
+   ],
+   "raster_images": 2,
+   "png_px": "3754 x 3816",
+   "png_dpi": 600,
+   "svg": "text as text (445 text elements)",
+   "min_text_pt": 6.5
+  },
+  {
+   "file": "appendix/F9c_pair_channel_seed_sd",
+   "problems": [],
+   "pdf_cm": "15.46 x 5.29",
+   "fonts": [
+    "TimesNewRomanPS-BoldMT",
+    "TimesNewRomanPSMT"
+   ],
+   "raster_images": 2,
+   "png_px": "3653 x 1249",
+   "png_dpi": 600,
+   "svg": "text as text (138 text elements)",
+   "min_text_pt": 7.0
+  },
+  {
+   "file": "appendix/F12a_validation_curves_per_seed_raw",
+   "problems": [],
+   "pdf_cm": "15.46 x 10.39",
+   "fonts": [
+    "TimesNewRomanPS-BoldMT",
+    "TimesNewRomanPSMT"
+   ],
+   "raster_images": 0,
+   "png_px": "3653 x 2454",
+   "png_dpi": 600,
+   "svg": "text as text (39 text elements)",
+   "min_text_pt": 7.0
+  },
+  {
+   "file": "appendix/F12b_validation_curves_per_seed_ema",
+   "problems": [],
+   "pdf_cm": "15.46 x 10.39",
+   "fonts": [
+    "TimesNewRomanPS-BoldMT",
+    "TimesNewRomanPSMT"
+   ],
+   "raster_images": 0,
+   "png_px": "3653 x 2454",
+   "png_dpi": 600,
+   "svg": "text as text (39 text elements)",
+   "min_text_pt": 7.0
+  },
+  {
+   "file": "slides/F0_pairhgt_architecture",
+   "problems": [],
+   "pdf_cm": "15.72 x 13.14",
+   "fonts": [
+    "NewTXMI5",
+    "NewTXMI7",
+    "TeXGyreTermesX-Bold",
+    "TeXGyreTermesX-Regular",
+    "txexs",
+    "txmiaX",
+    "txsys"
+   ],
+   "raster_images": 0,
+   "png_px": "3600 x 3010",
+   "png_dpi": 300,
+   "min_text_pt": 12.6,
+   "svg": "PDF and PNG only"
+  },
+  {
+   "file": "slides/F1_validation_curves",
+   "problems": [],
+   "pdf_cm": "29.17 x 12.92",
+   "fonts": [
+    "TimesNewRomanPSMT"
+   ],
+   "raster_images": 0,
+   "png_px": "3446 x 1527",
+   "png_dpi": 300,
+   "svg": "text as text (35 text elements)",
+   "min_text_pt": 16.0
+  },
+  {
+   "file": "slides/F2_paired_differences",
+   "problems": [],
+   "pdf_cm": "29.25 x 12.92",
+   "fonts": [
+    "TimesNewRomanPSMT"
+   ],
+   "raster_images": 0,
+   "png_px": "3455 x 1527",
+   "png_dpi": 300,
+   "svg": "text as text (21 text elements)",
+   "min_text_pt": 16.0
+  },
+  {
+   "file": "slides/F3_ablation_test_ap",
+   "problems": [],
+   "pdf_cm": "29.19 x 12.93",
+   "fonts": [
+    "TimesNewRomanPSMT"
+   ],
+   "raster_images": 0,
+   "png_px": "3449 x 1528",
+   "png_dpi": 300,
+   "svg": "text as text (31 text elements)",
+   "min_text_pt": 16.0
+  },
+  {
+   "file": "slides/F4_training_dynamics",
+   "problems": [],
+   "pdf_cm": "29.18 x 12.92",
+   "fonts": [
+    "TimesNewRomanPSMT"
+   ],
+   "raster_images": 0,
+   "png_px": "3447 x 1527",
+   "png_dpi": 300,
+   "svg": "text as text (31 text elements)",
+   "min_text_pt": 16.0
+  },
+  {
+   "file": "slides/F5_ema_effect",
+   "problems": [],
+   "pdf_cm": "29.19 x 12.49",
+   "fonts": [
+    "TimesNewRomanPSMT"
+   ],
+   "raster_images": 0,
+   "png_px": "3448 x 1476",
+   "png_dpi": 300,
+   "svg": "text as text (36 text elements)",
+   "min_text_pt": 16.0
+  },
+  {
+   "file": "slides/F6_roc_pr",
+   "problems": [],
+   "pdf_cm": "29.19 x 12.94",
+   "fonts": [
+    "TimesNewRomanPSMT"
+   ],
+   "raster_images": 0,
+   "png_px": "3448 x 1529",
+   "png_dpi": 300,
+   "svg": "text as text (36 text elements)",
+   "min_text_pt": 16.0
+  },
+  {
+   "file": "slides/F7_calibration",
+   "problems": [],
+   "pdf_cm": "15.50 x 12.97",
+   "fonts": [
+    "STIXGeneral-Regular",
+    "TimesNewRomanPSMT"
+   ],
+   "raster_images": 0,
+   "png_px": "1832 x 1532",
+   "png_dpi": 300,
+   "svg": "text as text (15 text elements)",
+   "min_text_pt": 16.0,
+   "min_exponent_pt": 11.2
+  },
+  {
+   "file": "slides/F8_per_task_gain",
+   "problems": [],
+   "pdf_cm": "29.19 x 12.92",
+   "fonts": [
+    "TimesNewRomanPSMT"
+   ],
+   "raster_images": 0,
+   "png_px": "3448 x 1527",
+   "png_dpi": 300,
+   "svg": "text as text (18 text elements)",
+   "min_text_pt": 16.0
+  },
+  {
+   "file": "slides/F9_pair_channel",
+   "problems": [],
+   "pdf_cm": "29.22 x 12.94",
+   "fonts": [
+    "TimesNewRomanPSMT"
+   ],
+   "raster_images": 2,
+   "png_px": "3452 x 1529",
+   "png_dpi": 300,
+   "svg": "text as text (137 text elements)",
+   "min_text_pt": 13.0
+  },
+  {
+   "file": "slides/F10_cost",
+   "problems": [],
+   "pdf_cm": "27.40 x 14.16",
+   "fonts": [
+    "TimesNewRomanPSMT"
+   ],
+   "raster_images": 0,
+   "png_px": "3237 x 1673",
+   "png_dpi": 300,
+   "svg": "text as text (49 text elements)",
+   "min_text_pt": 14.0
+  },
+  {
+   "file": "slides/F11_power",
+   "problems": [],
+   "pdf_cm": "20.03 x 12.92",
+   "fonts": [
+    "TimesNewRomanPSMT"
+   ],
+   "raster_images": 0,
+   "png_px": "2367 x 1527",
+   "png_dpi": 300,
+   "svg": "text as text (21 text elements)",
+   "min_text_pt": 16.0
+  }
+ ],
+ "tables_fit": true,
+ "manuscript_ok": true,
+ "f0_ok": true,
+ "largest_file": {
+  "path": "contact_sheet.pdf",
+  "mb": 3.45
+ },
+ "all_pass": true
+}

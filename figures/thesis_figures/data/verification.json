@@ -1,0 +1,4390 @@
+{
+ "all_pass": true,
+ "summary": {
+  "0": [
+   1,
+   0
+  ],
+  "1": [
+   40,
+   0
+  ],
+  "2": [
+   80,
+   0
+  ],
+  "4": [
+   120,
+   0
+  ],
+  "3": [
+   83,
+   0
+  ],
+  "A": [
+   100,
+   0
+  ],
+  "B": [
+   2,
+   0
+  ],
+  "5": [
+   5,
+   0
+  ]
+ },
+ "checks": [
+  {
+   "check": "0",
+   "run": "all",
+   "what": "4 arms x 5 seeds present",
+   "value": "20 of 20",
+   "tol": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "1",
+   "run": "GPS + EMA, seed 101",
+   "what": "raw: selected epoch = first argmax of the val_ap curve",
+   "value": "final 55 (1-based 56), argmax 55, ties at max 1",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "GPS + EMA, seed 101",
+   "what": "raw: test AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.289986 vs 0.289986 (diff 0.0e+00)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "GPS + EMA, seed 101",
+   "what": "raw: val AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.304357 vs 0.304355 (diff 1.7e-06)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "GPS + EMA, seed 101",
+   "what": "raw: npz epoch = selected epoch",
+   "value": "55 vs 55",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "GPS + EMA, seed 101",
+   "what": "raw: SHA-256 (16 hex) of best.pt = final",
+   "value": "59c0d5da5f4208da vs 59c0d5da5f4208da",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "GPS + EMA, seed 101",
+   "what": "raw: epoch stored in best.pt = selected epoch",
+   "value": "55 vs 55",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "1",
+   "run": "GPS + EMA, seed 101",
+   "what": "ema: selected epoch = first argmax of the ema_val_ap curve",
+   "value": "final 49 (1-based 50), argmax 49, ties at max 1",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "GPS + EMA, seed 101",
+   "what": "ema: test AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.299489 vs 0.299489 (diff 0.0e+00)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "GPS + EMA, seed 101",
+   "what": "ema: val AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.310345 vs 0.310345 (diff 5.9e-07)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "GPS + EMA, seed 101",
+   "what": "ema: npz epoch = selected epoch",
+   "value": "49 vs 49",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "GPS + EMA, seed 101",
+   "what": "ema: SHA-256 (16 hex) of best_ema.pt = final",
+   "value": "2d6962cee2129574 vs 2d6962cee2129574",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "GPS + EMA, seed 101",
+   "what": "ema: epoch stored in best_ema.pt = selected epoch",
+   "value": "49 vs 49",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "GPS + EMA, seed 101",
+   "what": "raw_val vs run table",
+   "value": "0.304355 vs 0.3044",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "GPS + EMA, seed 101",
+   "what": "raw_test vs run table",
+   "value": "0.289986 vs 0.2900",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "GPS + EMA, seed 101",
+   "what": "ema_test vs run table",
+   "value": "0.299489 vs 0.2995",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "GPS + EMA, seed 101",
+   "what": "best raw epoch (1-based) vs run table",
+   "value": "56 vs 56",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "GPS + EMA, seed 101",
+   "what": "test passes = 2 (raw and EMA, once each)",
+   "value": "2",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "GPS + EMA, seed 101",
+   "what": "no skipped batches or steps (OOM, non-finite)",
+   "value": "0",
+   "tol": "0",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "GPS + EMA, seed 101",
+   "what": "config hash = prereg.json; seeds = prereg.json",
+   "value": "03eeeb0655c2d504 vs 03eeeb0655c2d504; [101, 202, 323, 432, 543]",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "GPS + EMA, seed 101",
+   "what": "protocol, notebook version, 100 epochs, finished",
+   "value": "v2_test_once, pairhgt-confirmatory-v2.0, 100, finished",
+   "tol": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "GPS + EMA, seed 101",
+   "what": "parameter count",
+   "value": "9,744,860 vs 9,744,860",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "1",
+   "run": "GPS + EMA, seed 202",
+   "what": "raw: selected epoch = first argmax of the val_ap curve",
+   "value": "final 50 (1-based 51), argmax 50, ties at max 1",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "GPS + EMA, seed 202",
+   "what": "raw: test AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.289661 vs 0.289661 (diff 0.0e+00)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "GPS + EMA, seed 202",
+   "what": "raw: val AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.301954 vs 0.301955 (diff 6.2e-07)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "GPS + EMA, seed 202",
+   "what": "raw: npz epoch = selected epoch",
+   "value": "50 vs 50",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "GPS + EMA, seed 202",
+   "what": "raw: SHA-256 (16 hex) of best.pt = final",
+   "value": "82956877acf3bfc7 vs 82956877acf3bfc7",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "GPS + EMA, seed 202",
+   "what": "raw: epoch stored in best.pt = selected epoch",
+   "value": "50 vs 50",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "1",
+   "run": "GPS + EMA, seed 202",
+   "what": "ema: selected epoch = first argmax of the ema_val_ap curve",
+   "value": "final 45 (1-based 46), argmax 45, ties at max 1",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "GPS + EMA, seed 202",
+   "what": "ema: test AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.294653 vs 0.294653 (diff 0.0e+00)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "GPS + EMA, seed 202",
+   "what": "ema: val AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.308451 vs 0.308453 (diff 1.9e-06)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "GPS + EMA, seed 202",
+   "what": "ema: npz epoch = selected epoch",
+   "value": "45 vs 45",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "GPS + EMA, seed 202",
+   "what": "ema: SHA-256 (16 hex) of best_ema.pt = final",
+   "value": "0c34ff6f85cfe5f8 vs 0c34ff6f85cfe5f8",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "GPS + EMA, seed 202",
+   "what": "ema: epoch stored in best_ema.pt = selected epoch",
+   "value": "45 vs 45",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "GPS + EMA, seed 202",
+   "what": "raw_val vs run table",
+   "value": "0.301955 vs 0.3020",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "GPS + EMA, seed 202",
+   "what": "raw_test vs run table",
+   "value": "0.289661 vs 0.2897",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "GPS + EMA, seed 202",
+   "what": "ema_test vs run table",
+   "value": "0.294653 vs 0.2947",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "GPS + EMA, seed 202",
+   "what": "best raw epoch (1-based) vs run table",
+   "value": "51 vs 51",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "GPS + EMA, seed 202",
+   "what": "test passes = 2 (raw and EMA, once each)",
+   "value": "2",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "GPS + EMA, seed 202",
+   "what": "no skipped batches or steps (OOM, non-finite)",
+   "value": "0",
+   "tol": "0",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "GPS + EMA, seed 202",
+   "what": "config hash = prereg.json; seeds = prereg.json",
+   "value": "03eeeb0655c2d504 vs 03eeeb0655c2d504; [101, 202, 323, 432, 543]",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "GPS + EMA, seed 202",
+   "what": "protocol, notebook version, 100 epochs, finished",
+   "value": "v2_test_once, pairhgt-confirmatory-v2.0, 100, finished",
+   "tol": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "GPS + EMA, seed 202",
+   "what": "parameter count",
+   "value": "9,744,860 vs 9,744,860",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "1",
+   "run": "GPS + EMA, seed 323",
+   "what": "raw: selected epoch = first argmax of the val_ap curve",
+   "value": "final 52 (1-based 53), argmax 52, ties at max 1",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "GPS + EMA, seed 323",
+   "what": "raw: test AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.294799 vs 0.294799 (diff 0.0e+00)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "GPS + EMA, seed 323",
+   "what": "raw: val AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.298359 vs 0.298363 (diff 4.4e-06)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "GPS + EMA, seed 323",
+   "what": "raw: npz epoch = selected epoch",
+   "value": "52 vs 52",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "GPS + EMA, seed 323",
+   "what": "raw: SHA-256 (16 hex) of best.pt = final",
+   "value": "7a53e25a43d537af vs 7a53e25a43d537af",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "GPS + EMA, seed 323",
+   "what": "raw: epoch stored in best.pt = selected epoch",
+   "value": "52 vs 52",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "1",
+   "run": "GPS + EMA, seed 323",
+   "what": "ema: selected epoch = first argmax of the ema_val_ap curve",
+   "value": "final 36 (1-based 37), argmax 36, ties at max 1",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "GPS + EMA, seed 323",
+   "what": "ema: test AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.299415 vs 0.299415 (diff 0.0e+00)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "GPS + EMA, seed 323",
+   "what": "ema: val AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.304330 vs 0.304330 (diff 2.9e-08)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "GPS + EMA, seed 323",
+   "what": "ema: npz epoch = selected epoch",
+   "value": "36 vs 36",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "GPS + EMA, seed 323",
+   "what": "ema: SHA-256 (16 hex) of best_ema.pt = final",
+   "value": "aeb61340593a53c4 vs aeb61340593a53c4",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "GPS + EMA, seed 323",
+   "what": "ema: epoch stored in best_ema.pt = selected epoch",
+   "value": "36 vs 36",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "GPS + EMA, seed 323",
+   "what": "raw_val vs run table",
+   "value": "0.298363 vs 0.2984",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "GPS + EMA, seed 323",
+   "what": "raw_test vs run table",
+   "value": "0.294799 vs 0.2948",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "GPS + EMA, seed 323",
+   "what": "ema_test vs run table",
+   "value": "0.299415 vs 0.2994",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "GPS + EMA, seed 323",
+   "what": "best raw epoch (1-based) vs run table",
+   "value": "53 vs 53",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "GPS + EMA, seed 323",
+   "what": "test passes = 2 (raw and EMA, once each)",
+   "value": "2",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "GPS + EMA, seed 323",
+   "what": "no skipped batches or steps (OOM, non-finite)",
+   "value": "0",
+   "tol": "0",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "GPS + EMA, seed 323",
+   "what": "config hash = prereg.json; seeds = prereg.json",
+   "value": "03eeeb0655c2d504 vs 03eeeb0655c2d504; [101, 202, 323, 432, 543]",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "GPS + EMA, seed 323",
+   "what": "protocol, notebook version, 100 epochs, finished",
+   "value": "v2_test_once, pairhgt-confirmatory-v2.0, 100, finished",
+   "tol": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "GPS + EMA, seed 323",
+   "what": "parameter count",
+   "value": "9,744,860 vs 9,744,860",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "1",
+   "run": "GPS + EMA, seed 432",
+   "what": "raw: selected epoch = first argmax of the val_ap curve",
+   "value": "final 50 (1-based 51), argmax 50, ties at max 1",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "GPS + EMA, seed 432",
+   "what": "raw: test AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.291634 vs 0.291634 (diff 0.0e+00)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "GPS + EMA, seed 432",
+   "what": "raw: val AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.302837 vs 0.302837 (diff 3.9e-08)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "GPS + EMA, seed 432",
+   "what": "raw: npz epoch = selected epoch",
+   "value": "50 vs 50",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "GPS + EMA, seed 432",
+   "what": "raw: SHA-256 (16 hex) of best.pt = final",
+   "value": "4f2b0e20b405e84c vs 4f2b0e20b405e84c",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "GPS + EMA, seed 432",
+   "what": "raw: epoch stored in best.pt = selected epoch",
+   "value": "50 vs 50",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "1",
+   "run": "GPS + EMA, seed 432",
+   "what": "ema: selected epoch = first argmax of the ema_val_ap curve",
+   "value": "final 49 (1-based 50), argmax 49, ties at max 1",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "GPS + EMA, seed 432",
+   "what": "ema: test AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.299826 vs 0.299826 (diff 0.0e+00)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "GPS + EMA, seed 432",
+   "what": "ema: val AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.308345 vs 0.308346 (diff 8.8e-07)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "GPS + EMA, seed 432",
+   "what": "ema: npz epoch = selected epoch",
+   "value": "49 vs 49",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "GPS + EMA, seed 432",
+   "what": "ema: SHA-256 (16 hex) of best_ema.pt = final",
+   "value": "2af70df2c9c6656a vs 2af70df2c9c6656a",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "GPS + EMA, seed 432",
+   "what": "ema: epoch stored in best_ema.pt = selected epoch",
+   "value": "49 vs 49",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "GPS + EMA, seed 432",
+   "what": "raw_val vs run table",
+   "value": "0.302837 vs 0.3028",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "GPS + EMA, seed 432",
+   "what": "raw_test vs run table",
+   "value": "0.291634 vs 0.2916",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "GPS + EMA, seed 432",
+   "what": "ema_test vs run table",
+   "value": "0.299826 vs 0.2998",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "GPS + EMA, seed 432",
+   "what": "best raw epoch (1-based) vs run table",
+   "value": "51 vs 51",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "GPS + EMA, seed 432",
+   "what": "test passes = 2 (raw and EMA, once each)",
+   "value": "2",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "GPS + EMA, seed 432",
+   "what": "no skipped batches or steps (OOM, non-finite)",
+   "value": "0",
+   "tol": "0",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "GPS + EMA, seed 432",
+   "what": "config hash = prereg.json; seeds = prereg.json",
+   "value": "03eeeb0655c2d504 vs 03eeeb0655c2d504; [101, 202, 323, 432, 543]",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "GPS + EMA, seed 432",
+   "what": "protocol, notebook version, 100 epochs, finished",
+   "value": "v2_test_once, pairhgt-confirmatory-v2.0, 100, finished",
+   "tol": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "GPS + EMA, seed 432",
+   "what": "parameter count",
+   "value": "9,744,860 vs 9,744,860",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "1",
+   "run": "GPS + EMA, seed 543",
+   "what": "raw: selected epoch = first argmax of the val_ap curve",
+   "value": "final 50 (1-based 51), argmax 50, ties at max 1",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "GPS + EMA, seed 543",
+   "what": "raw: test AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.286053 vs 0.286053 (diff 0.0e+00)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "GPS + EMA, seed 543",
+   "what": "raw: val AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.304049 vs 0.304048 (diff 9.9e-07)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "GPS + EMA, seed 543",
+   "what": "raw: npz epoch = selected epoch",
+   "value": "50 vs 50",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "GPS + EMA, seed 543",
+   "what": "raw: SHA-256 (16 hex) of best.pt = final",
+   "value": "046e36129007f857 vs 046e36129007f857",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "GPS + EMA, seed 543",
+   "what": "raw: epoch stored in best.pt = selected epoch",
+   "value": "50 vs 50",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "1",
+   "run": "GPS + EMA, seed 543",
+   "what": "ema: selected epoch = first argmax of the ema_val_ap curve",
+   "value": "final 47 (1-based 48), argmax 47, ties at max 1",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "GPS + EMA, seed 543",
+   "what": "ema: test AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.296429 vs 0.296429 (diff 0.0e+00)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "GPS + EMA, seed 543",
+   "what": "ema: val AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.309840 vs 0.309838 (diff 1.8e-06)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "GPS + EMA, seed 543",
+   "what": "ema: npz epoch = selected epoch",
+   "value": "47 vs 47",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "GPS + EMA, seed 543",
+   "what": "ema: SHA-256 (16 hex) of best_ema.pt = final",
+   "value": "82633e36873ae336 vs 82633e36873ae336",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "GPS + EMA, seed 543",
+   "what": "ema: epoch stored in best_ema.pt = selected epoch",
+   "value": "47 vs 47",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "GPS + EMA, seed 543",
+   "what": "raw_val vs run table",
+   "value": "0.304048 vs 0.3040",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "GPS + EMA, seed 543",
+   "what": "raw_test vs run table",
+   "value": "0.286053 vs 0.2861",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "GPS + EMA, seed 543",
+   "what": "ema_test vs run table",
+   "value": "0.296429 vs 0.2964",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "GPS + EMA, seed 543",
+   "what": "best raw epoch (1-based) vs run table",
+   "value": "51 vs 51",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "GPS + EMA, seed 543",
+   "what": "test passes = 2 (raw and EMA, once each)",
+   "value": "2",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "GPS + EMA, seed 543",
+   "what": "no skipped batches or steps (OOM, non-finite)",
+   "value": "0",
+   "tol": "0",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "GPS + EMA, seed 543",
+   "what": "config hash = prereg.json; seeds = prereg.json",
+   "value": "03eeeb0655c2d504 vs 03eeeb0655c2d504; [101, 202, 323, 432, 543]",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "GPS + EMA, seed 543",
+   "what": "protocol, notebook version, 100 epochs, finished",
+   "value": "v2_test_once, pairhgt-confirmatory-v2.0, 100, finished",
+   "tol": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "GPS + EMA, seed 543",
+   "what": "parameter count",
+   "value": "9,744,860 vs 9,744,860",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "1",
+   "run": "PairHGT, seed 101",
+   "what": "raw: selected epoch = first argmax of the val_ap curve",
+   "value": "final 38 (1-based 39), argmax 38, ties at max 1",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "PairHGT, seed 101",
+   "what": "raw: test AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.294281 vs 0.294281 (diff 0.0e+00)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "PairHGT, seed 101",
+   "what": "raw: val AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.305616 vs 0.305614 (diff 1.4e-06)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "PairHGT, seed 101",
+   "what": "raw: npz epoch = selected epoch",
+   "value": "38 vs 38",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "PairHGT, seed 101",
+   "what": "raw: SHA-256 (16 hex) of best.pt = final",
+   "value": "9b95f2efb098f39a vs 9b95f2efb098f39a",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "PairHGT, seed 101",
+   "what": "raw: epoch stored in best.pt = selected epoch",
+   "value": "38 vs 38",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "1",
+   "run": "PairHGT, seed 101",
+   "what": "ema: selected epoch = first argmax of the ema_val_ap curve",
+   "value": "final 39 (1-based 40), argmax 39, ties at max 1",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "PairHGT, seed 101",
+   "what": "ema: test AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.304252 vs 0.304252 (diff 0.0e+00)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "PairHGT, seed 101",
+   "what": "ema: val AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.313085 vs 0.313083 (diff 2.6e-06)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "PairHGT, seed 101",
+   "what": "ema: npz epoch = selected epoch",
+   "value": "39 vs 39",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "PairHGT, seed 101",
+   "what": "ema: SHA-256 (16 hex) of best_ema.pt = final",
+   "value": "318f47e9f035602d vs 318f47e9f035602d",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "PairHGT, seed 101",
+   "what": "ema: epoch stored in best_ema.pt = selected epoch",
+   "value": "39 vs 39",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "PairHGT, seed 101",
+   "what": "raw_val vs run table",
+   "value": "0.305614 vs 0.3056",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "PairHGT, seed 101",
+   "what": "raw_test vs run table",
+   "value": "0.294281 vs 0.2943",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "PairHGT, seed 101",
+   "what": "ema_test vs run table",
+   "value": "0.304252 vs 0.3043",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "PairHGT, seed 101",
+   "what": "best raw epoch (1-based) vs run table",
+   "value": "39 vs 39",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "PairHGT, seed 101",
+   "what": "test passes = 2 (raw and EMA, once each)",
+   "value": "2",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "PairHGT, seed 101",
+   "what": "no skipped batches or steps (OOM, non-finite)",
+   "value": "0",
+   "tol": "0",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "PairHGT, seed 101",
+   "what": "config hash = prereg.json; seeds = prereg.json",
+   "value": "9171049c2c7acf57 vs 9171049c2c7acf57; [101, 202, 323, 432, 543]",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "PairHGT, seed 101",
+   "what": "protocol, notebook version, 100 epochs, finished",
+   "value": "v2_test_once, pairhgt-confirmatory-v2.0, 100, finished",
+   "tol": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "PairHGT, seed 101",
+   "what": "parameter count",
+   "value": "9,751,972 vs 9,751,972",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "1",
+   "run": "PairHGT, seed 202",
+   "what": "raw: selected epoch = first argmax of the val_ap curve",
+   "value": "final 61 (1-based 62), argmax 61, ties at max 1",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "PairHGT, seed 202",
+   "what": "raw: test AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.296340 vs 0.296340 (diff 0.0e+00)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "PairHGT, seed 202",
+   "what": "raw: val AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.303646 vs 0.303643 (diff 2.6e-06)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "PairHGT, seed 202",
+   "what": "raw: npz epoch = selected epoch",
+   "value": "61 vs 61",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "PairHGT, seed 202",
+   "what": "raw: SHA-256 (16 hex) of best.pt = final",
+   "value": "fbbae1545cef063e vs fbbae1545cef063e",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "PairHGT, seed 202",
+   "what": "raw: epoch stored in best.pt = selected epoch",
+   "value": "61 vs 61",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "1",
+   "run": "PairHGT, seed 202",
+   "what": "ema: selected epoch = first argmax of the ema_val_ap curve",
+   "value": "final 47 (1-based 48), argmax 47, ties at max 1",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "PairHGT, seed 202",
+   "what": "ema: test AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.306191 vs 0.306191 (diff 0.0e+00)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "PairHGT, seed 202",
+   "what": "ema: val AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.309681 vs 0.309681 (diff 5.8e-07)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "PairHGT, seed 202",
+   "what": "ema: npz epoch = selected epoch",
+   "value": "47 vs 47",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "PairHGT, seed 202",
+   "what": "ema: SHA-256 (16 hex) of best_ema.pt = final",
+   "value": "2c027edbaf496eb6 vs 2c027edbaf496eb6",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "PairHGT, seed 202",
+   "what": "ema: epoch stored in best_ema.pt = selected epoch",
+   "value": "47 vs 47",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "PairHGT, seed 202",
+   "what": "raw_val vs run table",
+   "value": "0.303643 vs 0.3036",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "PairHGT, seed 202",
+   "what": "raw_test vs run table",
+   "value": "0.296340 vs 0.2963",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "PairHGT, seed 202",
+   "what": "ema_test vs run table",
+   "value": "0.306191 vs 0.3062",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "PairHGT, seed 202",
+   "what": "best raw epoch (1-based) vs run table",
+   "value": "62 vs 62",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "PairHGT, seed 202",
+   "what": "test passes = 2 (raw and EMA, once each)",
+   "value": "2",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "PairHGT, seed 202",
+   "what": "no skipped batches or steps (OOM, non-finite)",
+   "value": "0",
+   "tol": "0",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "PairHGT, seed 202",
+   "what": "config hash = prereg.json; seeds = prereg.json",
+   "value": "9171049c2c7acf57 vs 9171049c2c7acf57; [101, 202, 323, 432, 543]",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "PairHGT, seed 202",
+   "what": "protocol, notebook version, 100 epochs, finished",
+   "value": "v2_test_once, pairhgt-confirmatory-v2.0, 100, finished",
+   "tol": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "PairHGT, seed 202",
+   "what": "parameter count",
+   "value": "9,751,972 vs 9,751,972",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "1",
+   "run": "PairHGT, seed 323",
+   "what": "raw: selected epoch = first argmax of the val_ap curve",
+   "value": "final 49 (1-based 50), argmax 49, ties at max 1",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "PairHGT, seed 323",
+   "what": "raw: test AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.296697 vs 0.296697 (diff 0.0e+00)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "PairHGT, seed 323",
+   "what": "raw: val AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.300508 vs 0.300503 (diff 5.7e-06)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "PairHGT, seed 323",
+   "what": "raw: npz epoch = selected epoch",
+   "value": "49 vs 49",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "PairHGT, seed 323",
+   "what": "raw: SHA-256 (16 hex) of best.pt = final",
+   "value": "62aceb9817615f6e vs 62aceb9817615f6e",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "PairHGT, seed 323",
+   "what": "raw: epoch stored in best.pt = selected epoch",
+   "value": "49 vs 49",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "1",
+   "run": "PairHGT, seed 323",
+   "what": "ema: selected epoch = first argmax of the ema_val_ap curve",
+   "value": "final 44 (1-based 45), argmax 44, ties at max 1",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "PairHGT, seed 323",
+   "what": "ema: test AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.305003 vs 0.305003 (diff 0.0e+00)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "PairHGT, seed 323",
+   "what": "ema: val AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.306522 vs 0.306507 (diff 1.5e-05)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "PairHGT, seed 323",
+   "what": "ema: npz epoch = selected epoch",
+   "value": "44 vs 44",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "PairHGT, seed 323",
+   "what": "ema: SHA-256 (16 hex) of best_ema.pt = final",
+   "value": "a9abbace1d4c6de6 vs a9abbace1d4c6de6",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "PairHGT, seed 323",
+   "what": "ema: epoch stored in best_ema.pt = selected epoch",
+   "value": "44 vs 44",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "PairHGT, seed 323",
+   "what": "raw_val vs run table",
+   "value": "0.300503 vs 0.3005",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "PairHGT, seed 323",
+   "what": "raw_test vs run table",
+   "value": "0.296697 vs 0.2967",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "PairHGT, seed 323",
+   "what": "ema_test vs run table",
+   "value": "0.305003 vs 0.3050",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "PairHGT, seed 323",
+   "what": "best raw epoch (1-based) vs run table",
+   "value": "50 vs 50",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "PairHGT, seed 323",
+   "what": "test passes = 2 (raw and EMA, once each)",
+   "value": "2",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "PairHGT, seed 323",
+   "what": "no skipped batches or steps (OOM, non-finite)",
+   "value": "0",
+   "tol": "0",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "PairHGT, seed 323",
+   "what": "config hash = prereg.json; seeds = prereg.json",
+   "value": "9171049c2c7acf57 vs 9171049c2c7acf57; [101, 202, 323, 432, 543]",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "PairHGT, seed 323",
+   "what": "protocol, notebook version, 100 epochs, finished",
+   "value": "v2_test_once, pairhgt-confirmatory-v2.0, 100, finished",
+   "tol": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "PairHGT, seed 323",
+   "what": "parameter count",
+   "value": "9,751,972 vs 9,751,972",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "1",
+   "run": "PairHGT, seed 432",
+   "what": "raw: selected epoch = first argmax of the val_ap curve",
+   "value": "final 47 (1-based 48), argmax 47, ties at max 1",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "PairHGT, seed 432",
+   "what": "raw: test AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.298221 vs 0.298221 (diff 0.0e+00)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "PairHGT, seed 432",
+   "what": "raw: val AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.304536 vs 0.304534 (diff 1.7e-06)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "PairHGT, seed 432",
+   "what": "raw: npz epoch = selected epoch",
+   "value": "47 vs 47",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "PairHGT, seed 432",
+   "what": "raw: SHA-256 (16 hex) of best.pt = final",
+   "value": "f0b074e34ed1efee vs f0b074e34ed1efee",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "PairHGT, seed 432",
+   "what": "raw: epoch stored in best.pt = selected epoch",
+   "value": "47 vs 47",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "1",
+   "run": "PairHGT, seed 432",
+   "what": "ema: selected epoch = first argmax of the ema_val_ap curve",
+   "value": "final 40 (1-based 41), argmax 40, ties at max 1",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "PairHGT, seed 432",
+   "what": "ema: test AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.311865 vs 0.311865 (diff 0.0e+00)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "PairHGT, seed 432",
+   "what": "ema: val AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.311817 vs 0.311816 (diff 1.5e-06)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "PairHGT, seed 432",
+   "what": "ema: npz epoch = selected epoch",
+   "value": "40 vs 40",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "PairHGT, seed 432",
+   "what": "ema: SHA-256 (16 hex) of best_ema.pt = final",
+   "value": "22a83868372d3d45 vs 22a83868372d3d45",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "PairHGT, seed 432",
+   "what": "ema: epoch stored in best_ema.pt = selected epoch",
+   "value": "40 vs 40",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "PairHGT, seed 432",
+   "what": "raw_val vs run table",
+   "value": "0.304534 vs 0.3045",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "PairHGT, seed 432",
+   "what": "raw_test vs run table",
+   "value": "0.298221 vs 0.2982",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "PairHGT, seed 432",
+   "what": "ema_test vs run table",
+   "value": "0.311865 vs 0.3119",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "PairHGT, seed 432",
+   "what": "best raw epoch (1-based) vs run table",
+   "value": "48 vs 48",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "PairHGT, seed 432",
+   "what": "test passes = 2 (raw and EMA, once each)",
+   "value": "2",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "PairHGT, seed 432",
+   "what": "no skipped batches or steps (OOM, non-finite)",
+   "value": "0",
+   "tol": "0",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "PairHGT, seed 432",
+   "what": "config hash = prereg.json; seeds = prereg.json",
+   "value": "9171049c2c7acf57 vs 9171049c2c7acf57; [101, 202, 323, 432, 543]",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "PairHGT, seed 432",
+   "what": "protocol, notebook version, 100 epochs, finished",
+   "value": "v2_test_once, pairhgt-confirmatory-v2.0, 100, finished",
+   "tol": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "PairHGT, seed 432",
+   "what": "parameter count",
+   "value": "9,751,972 vs 9,751,972",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "1",
+   "run": "PairHGT, seed 543",
+   "what": "raw: selected epoch = first argmax of the val_ap curve",
+   "value": "final 38 (1-based 39), argmax 38, ties at max 1",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "PairHGT, seed 543",
+   "what": "raw: test AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.296193 vs 0.296193 (diff 0.0e+00)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "PairHGT, seed 543",
+   "what": "raw: val AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.302811 vs 0.302811 (diff 4.0e-07)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "PairHGT, seed 543",
+   "what": "raw: npz epoch = selected epoch",
+   "value": "38 vs 38",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "PairHGT, seed 543",
+   "what": "raw: SHA-256 (16 hex) of best.pt = final",
+   "value": "7d5ff8c9744a504e vs 7d5ff8c9744a504e",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "PairHGT, seed 543",
+   "what": "raw: epoch stored in best.pt = selected epoch",
+   "value": "38 vs 38",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "1",
+   "run": "PairHGT, seed 543",
+   "what": "ema: selected epoch = first argmax of the ema_val_ap curve",
+   "value": "final 34 (1-based 35), argmax 34, ties at max 1",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "PairHGT, seed 543",
+   "what": "ema: test AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.303255 vs 0.303255 (diff 0.0e+00)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "PairHGT, seed 543",
+   "what": "ema: val AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.309024 vs 0.309026 (diff 1.6e-06)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "PairHGT, seed 543",
+   "what": "ema: npz epoch = selected epoch",
+   "value": "34 vs 34",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "PairHGT, seed 543",
+   "what": "ema: SHA-256 (16 hex) of best_ema.pt = final",
+   "value": "051832befa82df9e vs 051832befa82df9e",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "PairHGT, seed 543",
+   "what": "ema: epoch stored in best_ema.pt = selected epoch",
+   "value": "34 vs 34",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "PairHGT, seed 543",
+   "what": "raw_val vs run table",
+   "value": "0.302811 vs 0.3028",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "PairHGT, seed 543",
+   "what": "raw_test vs run table",
+   "value": "0.296193 vs 0.2962",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "PairHGT, seed 543",
+   "what": "ema_test vs run table",
+   "value": "0.303255 vs 0.3033",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "PairHGT, seed 543",
+   "what": "best raw epoch (1-based) vs run table",
+   "value": "39 vs 39",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "PairHGT, seed 543",
+   "what": "test passes = 2 (raw and EMA, once each)",
+   "value": "2",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "PairHGT, seed 543",
+   "what": "no skipped batches or steps (OOM, non-finite)",
+   "value": "0",
+   "tol": "0",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "PairHGT, seed 543",
+   "what": "config hash = prereg.json; seeds = prereg.json",
+   "value": "9171049c2c7acf57 vs 9171049c2c7acf57; [101, 202, 323, 432, 543]",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "PairHGT, seed 543",
+   "what": "protocol, notebook version, 100 epochs, finished",
+   "value": "v2_test_once, pairhgt-confirmatory-v2.0, 100, finished",
+   "tol": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "PairHGT, seed 543",
+   "what": "parameter count",
+   "value": "9,751,972 vs 9,751,972",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "1",
+   "run": "Gate fixed at 1, seed 101",
+   "what": "raw: selected epoch = first argmax of the val_ap curve",
+   "value": "final 90 (1-based 91), argmax 90, ties at max 1",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "Gate fixed at 1, seed 101",
+   "what": "raw: test AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.290942 vs 0.290942 (diff 0.0e+00)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "Gate fixed at 1, seed 101",
+   "what": "raw: val AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.297301 vs 0.297300 (diff 1.0e-06)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate fixed at 1, seed 101",
+   "what": "raw: npz epoch = selected epoch",
+   "value": "90 vs 90",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate fixed at 1, seed 101",
+   "what": "raw: SHA-256 (16 hex) of best.pt = final",
+   "value": "a2b1922aa00b6629 vs a2b1922aa00b6629",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate fixed at 1, seed 101",
+   "what": "raw: epoch stored in best.pt = selected epoch",
+   "value": "90 vs 90",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "1",
+   "run": "Gate fixed at 1, seed 101",
+   "what": "ema: selected epoch = first argmax of the ema_val_ap curve",
+   "value": "final 91 (1-based 92), argmax 91, ties at max 1",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "Gate fixed at 1, seed 101",
+   "what": "ema: test AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.291576 vs 0.291576 (diff 0.0e+00)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "Gate fixed at 1, seed 101",
+   "what": "ema: val AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.297015 vs 0.297015 (diff 1.2e-07)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate fixed at 1, seed 101",
+   "what": "ema: npz epoch = selected epoch",
+   "value": "91 vs 91",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate fixed at 1, seed 101",
+   "what": "ema: SHA-256 (16 hex) of best_ema.pt = final",
+   "value": "95aa663dcf7b529a vs 95aa663dcf7b529a",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate fixed at 1, seed 101",
+   "what": "ema: epoch stored in best_ema.pt = selected epoch",
+   "value": "91 vs 91",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "Gate fixed at 1, seed 101",
+   "what": "raw_val vs run table",
+   "value": "0.297300 vs 0.2973",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "Gate fixed at 1, seed 101",
+   "what": "raw_test vs run table",
+   "value": "0.290942 vs 0.2909",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "Gate fixed at 1, seed 101",
+   "what": "ema_test vs run table",
+   "value": "0.291576 vs 0.2916",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "Gate fixed at 1, seed 101",
+   "what": "best raw epoch (1-based) vs run table",
+   "value": "91 vs 91",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "Gate fixed at 1, seed 101",
+   "what": "test passes = 2 (raw and EMA, once each)",
+   "value": "2",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "Gate fixed at 1, seed 101",
+   "what": "no skipped batches or steps (OOM, non-finite)",
+   "value": "0",
+   "tol": "0",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "Gate fixed at 1, seed 101",
+   "what": "config hash = prereg.json; seeds = prereg.json",
+   "value": "f924dd96f7aefd19 vs f924dd96f7aefd19; [101, 202, 323, 432, 543]",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "Gate fixed at 1, seed 101",
+   "what": "protocol, notebook version, 100 epochs, finished",
+   "value": "v2_test_once, pairhgt-confirmatory-v2.0, 100, finished",
+   "tol": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "Gate fixed at 1, seed 101",
+   "what": "parameter count",
+   "value": "9,751,632 vs 9,751,632",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "1",
+   "run": "Gate fixed at 1, seed 202",
+   "what": "raw: selected epoch = first argmax of the val_ap curve",
+   "value": "final 48 (1-based 49), argmax 48, ties at max 1",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "Gate fixed at 1, seed 202",
+   "what": "raw: test AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.293596 vs 0.293596 (diff 0.0e+00)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "Gate fixed at 1, seed 202",
+   "what": "raw: val AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.300264 vs 0.300264 (diff 5.0e-07)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate fixed at 1, seed 202",
+   "what": "raw: npz epoch = selected epoch",
+   "value": "48 vs 48",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate fixed at 1, seed 202",
+   "what": "raw: SHA-256 (16 hex) of best.pt = final",
+   "value": "160476766a187970 vs 160476766a187970",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate fixed at 1, seed 202",
+   "what": "raw: epoch stored in best.pt = selected epoch",
+   "value": "48 vs 48",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "1",
+   "run": "Gate fixed at 1, seed 202",
+   "what": "ema: selected epoch = first argmax of the ema_val_ap curve",
+   "value": "final 40 (1-based 41), argmax 40, ties at max 1",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "Gate fixed at 1, seed 202",
+   "what": "ema: test AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.302627 vs 0.302627 (diff 0.0e+00)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "Gate fixed at 1, seed 202",
+   "what": "ema: val AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.307819 vs 0.307833 (diff 1.5e-05)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate fixed at 1, seed 202",
+   "what": "ema: npz epoch = selected epoch",
+   "value": "40 vs 40",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate fixed at 1, seed 202",
+   "what": "ema: SHA-256 (16 hex) of best_ema.pt = final",
+   "value": "ab0970db0830cfa1 vs ab0970db0830cfa1",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate fixed at 1, seed 202",
+   "what": "ema: epoch stored in best_ema.pt = selected epoch",
+   "value": "40 vs 40",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "Gate fixed at 1, seed 202",
+   "what": "raw_val vs run table",
+   "value": "0.300264 vs 0.3003",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "Gate fixed at 1, seed 202",
+   "what": "raw_test vs run table",
+   "value": "0.293596 vs 0.2936",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "Gate fixed at 1, seed 202",
+   "what": "ema_test vs run table",
+   "value": "0.302627 vs 0.3026",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "Gate fixed at 1, seed 202",
+   "what": "best raw epoch (1-based) vs run table",
+   "value": "49 vs 49",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "Gate fixed at 1, seed 202",
+   "what": "test passes = 2 (raw and EMA, once each)",
+   "value": "2",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "Gate fixed at 1, seed 202",
+   "what": "no skipped batches or steps (OOM, non-finite)",
+   "value": "0",
+   "tol": "0",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "Gate fixed at 1, seed 202",
+   "what": "config hash = prereg.json; seeds = prereg.json",
+   "value": "f924dd96f7aefd19 vs f924dd96f7aefd19; [101, 202, 323, 432, 543]",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "Gate fixed at 1, seed 202",
+   "what": "protocol, notebook version, 100 epochs, finished",
+   "value": "v2_test_once, pairhgt-confirmatory-v2.0, 100, finished",
+   "tol": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "Gate fixed at 1, seed 202",
+   "what": "parameter count",
+   "value": "9,751,632 vs 9,751,632",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "1",
+   "run": "Gate fixed at 1, seed 323",
+   "what": "raw: selected epoch = first argmax of the val_ap curve",
+   "value": "final 38 (1-based 39), argmax 38, ties at max 1",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "Gate fixed at 1, seed 323",
+   "what": "raw: test AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.293788 vs 0.293788 (diff 0.0e+00)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "Gate fixed at 1, seed 323",
+   "what": "raw: val AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.306425 vs 0.306419 (diff 5.3e-06)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate fixed at 1, seed 323",
+   "what": "raw: npz epoch = selected epoch",
+   "value": "38 vs 38",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate fixed at 1, seed 323",
+   "what": "raw: SHA-256 (16 hex) of best.pt = final",
+   "value": "aad5190f3c3e1464 vs aad5190f3c3e1464",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate fixed at 1, seed 323",
+   "what": "raw: epoch stored in best.pt = selected epoch",
+   "value": "38 vs 38",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "1",
+   "run": "Gate fixed at 1, seed 323",
+   "what": "ema: selected epoch = first argmax of the ema_val_ap curve",
+   "value": "final 47 (1-based 48), argmax 47, ties at max 1",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "Gate fixed at 1, seed 323",
+   "what": "ema: test AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.304259 vs 0.304259 (diff 0.0e+00)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "Gate fixed at 1, seed 323",
+   "what": "ema: val AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.311746 vs 0.311745 (diff 9.5e-07)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate fixed at 1, seed 323",
+   "what": "ema: npz epoch = selected epoch",
+   "value": "47 vs 47",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate fixed at 1, seed 323",
+   "what": "ema: SHA-256 (16 hex) of best_ema.pt = final",
+   "value": "149236289eb7fcb3 vs 149236289eb7fcb3",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate fixed at 1, seed 323",
+   "what": "ema: epoch stored in best_ema.pt = selected epoch",
+   "value": "47 vs 47",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "Gate fixed at 1, seed 323",
+   "what": "raw_val vs run table",
+   "value": "0.306419 vs 0.3064",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "Gate fixed at 1, seed 323",
+   "what": "raw_test vs run table",
+   "value": "0.293788 vs 0.2938",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "Gate fixed at 1, seed 323",
+   "what": "ema_test vs run table",
+   "value": "0.304259 vs 0.3043",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "Gate fixed at 1, seed 323",
+   "what": "best raw epoch (1-based) vs run table",
+   "value": "39 vs 39",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "Gate fixed at 1, seed 323",
+   "what": "test passes = 2 (raw and EMA, once each)",
+   "value": "2",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "Gate fixed at 1, seed 323",
+   "what": "no skipped batches or steps (OOM, non-finite)",
+   "value": "0",
+   "tol": "0",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "Gate fixed at 1, seed 323",
+   "what": "config hash = prereg.json; seeds = prereg.json",
+   "value": "f924dd96f7aefd19 vs f924dd96f7aefd19; [101, 202, 323, 432, 543]",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "Gate fixed at 1, seed 323",
+   "what": "protocol, notebook version, 100 epochs, finished",
+   "value": "v2_test_once, pairhgt-confirmatory-v2.0, 100, finished",
+   "tol": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "Gate fixed at 1, seed 323",
+   "what": "parameter count",
+   "value": "9,751,632 vs 9,751,632",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "1",
+   "run": "Gate fixed at 1, seed 432",
+   "what": "raw: selected epoch = first argmax of the val_ap curve",
+   "value": "final 54 (1-based 55), argmax 54, ties at max 1",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "Gate fixed at 1, seed 432",
+   "what": "raw: test AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.296841 vs 0.296841 (diff 0.0e+00)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "Gate fixed at 1, seed 432",
+   "what": "raw: val AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.303626 vs 0.303625 (diff 3.9e-07)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate fixed at 1, seed 432",
+   "what": "raw: npz epoch = selected epoch",
+   "value": "54 vs 54",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate fixed at 1, seed 432",
+   "what": "raw: SHA-256 (16 hex) of best.pt = final",
+   "value": "10452fe934070e98 vs 10452fe934070e98",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate fixed at 1, seed 432",
+   "what": "raw: epoch stored in best.pt = selected epoch",
+   "value": "54 vs 54",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "1",
+   "run": "Gate fixed at 1, seed 432",
+   "what": "ema: selected epoch = first argmax of the ema_val_ap curve",
+   "value": "final 44 (1-based 45), argmax 44, ties at max 1",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "Gate fixed at 1, seed 432",
+   "what": "ema: test AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.307160 vs 0.307160 (diff 0.0e+00)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "Gate fixed at 1, seed 432",
+   "what": "ema: val AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.309966 vs 0.309967 (diff 1.1e-06)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate fixed at 1, seed 432",
+   "what": "ema: npz epoch = selected epoch",
+   "value": "44 vs 44",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate fixed at 1, seed 432",
+   "what": "ema: SHA-256 (16 hex) of best_ema.pt = final",
+   "value": "d0f76fe82f1fd3b7 vs d0f76fe82f1fd3b7",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate fixed at 1, seed 432",
+   "what": "ema: epoch stored in best_ema.pt = selected epoch",
+   "value": "44 vs 44",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "Gate fixed at 1, seed 432",
+   "what": "raw_val vs run table",
+   "value": "0.303625 vs 0.3036",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "Gate fixed at 1, seed 432",
+   "what": "raw_test vs run table",
+   "value": "0.296841 vs 0.2968",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "Gate fixed at 1, seed 432",
+   "what": "ema_test vs run table",
+   "value": "0.307160 vs 0.3072",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "Gate fixed at 1, seed 432",
+   "what": "best raw epoch (1-based) vs run table",
+   "value": "55 vs 55",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "Gate fixed at 1, seed 432",
+   "what": "test passes = 2 (raw and EMA, once each)",
+   "value": "2",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "Gate fixed at 1, seed 432",
+   "what": "no skipped batches or steps (OOM, non-finite)",
+   "value": "0",
+   "tol": "0",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "Gate fixed at 1, seed 432",
+   "what": "config hash = prereg.json; seeds = prereg.json",
+   "value": "f924dd96f7aefd19 vs f924dd96f7aefd19; [101, 202, 323, 432, 543]",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "Gate fixed at 1, seed 432",
+   "what": "protocol, notebook version, 100 epochs, finished",
+   "value": "v2_test_once, pairhgt-confirmatory-v2.0, 100, finished",
+   "tol": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "Gate fixed at 1, seed 432",
+   "what": "parameter count",
+   "value": "9,751,632 vs 9,751,632",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "1",
+   "run": "Gate fixed at 1, seed 543",
+   "what": "raw: selected epoch = first argmax of the val_ap curve",
+   "value": "final 55 (1-based 56), argmax 55, ties at max 1",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "Gate fixed at 1, seed 543",
+   "what": "raw: test AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.290730 vs 0.290730 (diff 0.0e+00)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "Gate fixed at 1, seed 543",
+   "what": "raw: val AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.302003 vs 0.301998 (diff 4.7e-06)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate fixed at 1, seed 543",
+   "what": "raw: npz epoch = selected epoch",
+   "value": "55 vs 55",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate fixed at 1, seed 543",
+   "what": "raw: SHA-256 (16 hex) of best.pt = final",
+   "value": "2790285114604063 vs 2790285114604063",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate fixed at 1, seed 543",
+   "what": "raw: epoch stored in best.pt = selected epoch",
+   "value": "55 vs 55",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "1",
+   "run": "Gate fixed at 1, seed 543",
+   "what": "ema: selected epoch = first argmax of the ema_val_ap curve",
+   "value": "final 52 (1-based 53), argmax 52, ties at max 1",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "Gate fixed at 1, seed 543",
+   "what": "ema: test AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.296305 vs 0.296305 (diff 0.0e+00)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "Gate fixed at 1, seed 543",
+   "what": "ema: val AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.307337 vs 0.307338 (diff 7.3e-07)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate fixed at 1, seed 543",
+   "what": "ema: npz epoch = selected epoch",
+   "value": "52 vs 52",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate fixed at 1, seed 543",
+   "what": "ema: SHA-256 (16 hex) of best_ema.pt = final",
+   "value": "832908dcc36c9fc8 vs 832908dcc36c9fc8",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate fixed at 1, seed 543",
+   "what": "ema: epoch stored in best_ema.pt = selected epoch",
+   "value": "52 vs 52",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "Gate fixed at 1, seed 543",
+   "what": "raw_val vs run table",
+   "value": "0.301998 vs 0.3020",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "Gate fixed at 1, seed 543",
+   "what": "raw_test vs run table",
+   "value": "0.290730 vs 0.2907",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "Gate fixed at 1, seed 543",
+   "what": "ema_test vs run table",
+   "value": "0.296305 vs 0.2963",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "Gate fixed at 1, seed 543",
+   "what": "best raw epoch (1-based) vs run table",
+   "value": "56 vs 56",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "Gate fixed at 1, seed 543",
+   "what": "test passes = 2 (raw and EMA, once each)",
+   "value": "2",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "Gate fixed at 1, seed 543",
+   "what": "no skipped batches or steps (OOM, non-finite)",
+   "value": "0",
+   "tol": "0",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "Gate fixed at 1, seed 543",
+   "what": "config hash = prereg.json; seeds = prereg.json",
+   "value": "f924dd96f7aefd19 vs f924dd96f7aefd19; [101, 202, 323, 432, 543]",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "Gate fixed at 1, seed 543",
+   "what": "protocol, notebook version, 100 epochs, finished",
+   "value": "v2_test_once, pairhgt-confirmatory-v2.0, 100, finished",
+   "tol": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "Gate fixed at 1, seed 543",
+   "what": "parameter count",
+   "value": "9,751,632 vs 9,751,632",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "1",
+   "run": "Gate only, seed 101",
+   "what": "raw: selected epoch = first argmax of the val_ap curve",
+   "value": "final 41 (1-based 42), argmax 41, ties at max 1",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "Gate only, seed 101",
+   "what": "raw: test AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.292730 vs 0.292730 (diff 0.0e+00)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "Gate only, seed 101",
+   "what": "raw: val AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.297937 vs 0.297942 (diff 4.9e-06)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate only, seed 101",
+   "what": "raw: npz epoch = selected epoch",
+   "value": "41 vs 41",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate only, seed 101",
+   "what": "raw: SHA-256 (16 hex) of best.pt = final",
+   "value": "98a4cdd54db0193a vs 98a4cdd54db0193a",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate only, seed 101",
+   "what": "raw: epoch stored in best.pt = selected epoch",
+   "value": "41 vs 41",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "1",
+   "run": "Gate only, seed 101",
+   "what": "ema: selected epoch = first argmax of the ema_val_ap curve",
+   "value": "final 36 (1-based 37), argmax 36, ties at max 1",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "Gate only, seed 101",
+   "what": "ema: test AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.301427 vs 0.301427 (diff 0.0e+00)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "Gate only, seed 101",
+   "what": "ema: val AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.306414 vs 0.306411 (diff 3.3e-06)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate only, seed 101",
+   "what": "ema: npz epoch = selected epoch",
+   "value": "36 vs 36",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate only, seed 101",
+   "what": "ema: SHA-256 (16 hex) of best_ema.pt = final",
+   "value": "de736d12bfb46d53 vs de736d12bfb46d53",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate only, seed 101",
+   "what": "ema: epoch stored in best_ema.pt = selected epoch",
+   "value": "36 vs 36",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "Gate only, seed 101",
+   "what": "raw_val vs run table",
+   "value": "0.297942 vs 0.2979",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "Gate only, seed 101",
+   "what": "raw_test vs run table",
+   "value": "0.292730 vs 0.2927",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "Gate only, seed 101",
+   "what": "ema_test vs run table",
+   "value": "0.301427 vs 0.3014",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "Gate only, seed 101",
+   "what": "best raw epoch (1-based) vs run table",
+   "value": "42 vs 42",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "Gate only, seed 101",
+   "what": "test passes = 2 (raw and EMA, once each)",
+   "value": "2",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "Gate only, seed 101",
+   "what": "no skipped batches or steps (OOM, non-finite)",
+   "value": "0",
+   "tol": "0",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "Gate only, seed 101",
+   "what": "config hash = prereg.json; seeds = prereg.json",
+   "value": "131dbd9447481a4c vs 131dbd9447481a4c; [101, 202, 323, 432, 543]",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "Gate only, seed 101",
+   "what": "protocol, notebook version, 100 epochs, finished",
+   "value": "v2_test_once, pairhgt-confirmatory-v2.0, 100, finished",
+   "tol": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "Gate only, seed 101",
+   "what": "parameter count",
+   "value": "9,751,632 vs 9,751,632",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "1",
+   "run": "Gate only, seed 202",
+   "what": "raw: selected epoch = first argmax of the val_ap curve",
+   "value": "final 45 (1-based 46), argmax 45, ties at max 1",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "Gate only, seed 202",
+   "what": "raw: test AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.291404 vs 0.291404 (diff 0.0e+00)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "Gate only, seed 202",
+   "what": "raw: val AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.301833 vs 0.301798 (diff 3.5e-05)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate only, seed 202",
+   "what": "raw: npz epoch = selected epoch",
+   "value": "45 vs 45",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate only, seed 202",
+   "what": "raw: SHA-256 (16 hex) of best.pt = final",
+   "value": "701385a1107cd0f2 vs 701385a1107cd0f2",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate only, seed 202",
+   "what": "raw: epoch stored in best.pt = selected epoch",
+   "value": "45 vs 45",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "1",
+   "run": "Gate only, seed 202",
+   "what": "ema: selected epoch = first argmax of the ema_val_ap curve",
+   "value": "final 43 (1-based 44), argmax 43, ties at max 1",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "Gate only, seed 202",
+   "what": "ema: test AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.300200 vs 0.300200 (diff 0.0e+00)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "Gate only, seed 202",
+   "what": "ema: val AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.308662 vs 0.308660 (diff 1.7e-06)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate only, seed 202",
+   "what": "ema: npz epoch = selected epoch",
+   "value": "43 vs 43",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate only, seed 202",
+   "what": "ema: SHA-256 (16 hex) of best_ema.pt = final",
+   "value": "9b09540ccf448cff vs 9b09540ccf448cff",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate only, seed 202",
+   "what": "ema: epoch stored in best_ema.pt = selected epoch",
+   "value": "43 vs 43",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "Gate only, seed 202",
+   "what": "raw_val vs run table",
+   "value": "0.301798 vs 0.3018",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "Gate only, seed 202",
+   "what": "raw_test vs run table",
+   "value": "0.291404 vs 0.2914",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "Gate only, seed 202",
+   "what": "ema_test vs run table",
+   "value": "0.300200 vs 0.3002",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "Gate only, seed 202",
+   "what": "best raw epoch (1-based) vs run table",
+   "value": "46 vs 46",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "Gate only, seed 202",
+   "what": "test passes = 2 (raw and EMA, once each)",
+   "value": "2",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "Gate only, seed 202",
+   "what": "no skipped batches or steps (OOM, non-finite)",
+   "value": "0",
+   "tol": "0",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "Gate only, seed 202",
+   "what": "config hash = prereg.json; seeds = prereg.json",
+   "value": "131dbd9447481a4c vs 131dbd9447481a4c; [101, 202, 323, 432, 543]",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "Gate only, seed 202",
+   "what": "protocol, notebook version, 100 epochs, finished",
+   "value": "v2_test_once, pairhgt-confirmatory-v2.0, 100, finished",
+   "tol": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "Gate only, seed 202",
+   "what": "parameter count",
+   "value": "9,751,632 vs 9,751,632",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "1",
+   "run": "Gate only, seed 323",
+   "what": "raw: selected epoch = first argmax of the val_ap curve",
+   "value": "final 36 (1-based 37), argmax 36, ties at max 1",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "Gate only, seed 323",
+   "what": "raw: test AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.291727 vs 0.291727 (diff 0.0e+00)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "Gate only, seed 323",
+   "what": "raw: val AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.299138 vs 0.299138 (diff 1.5e-08)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate only, seed 323",
+   "what": "raw: npz epoch = selected epoch",
+   "value": "36 vs 36",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate only, seed 323",
+   "what": "raw: SHA-256 (16 hex) of best.pt = final",
+   "value": "cc2ae36a8b786a43 vs cc2ae36a8b786a43",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate only, seed 323",
+   "what": "raw: epoch stored in best.pt = selected epoch",
+   "value": "36 vs 36",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "1",
+   "run": "Gate only, seed 323",
+   "what": "ema: selected epoch = first argmax of the ema_val_ap curve",
+   "value": "final 43 (1-based 44), argmax 43, ties at max 1",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "Gate only, seed 323",
+   "what": "ema: test AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.299868 vs 0.299868 (diff 0.0e+00)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "Gate only, seed 323",
+   "what": "ema: val AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.307286 vs 0.307280 (diff 6.6e-06)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate only, seed 323",
+   "what": "ema: npz epoch = selected epoch",
+   "value": "43 vs 43",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate only, seed 323",
+   "what": "ema: SHA-256 (16 hex) of best_ema.pt = final",
+   "value": "27995383784ef896 vs 27995383784ef896",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate only, seed 323",
+   "what": "ema: epoch stored in best_ema.pt = selected epoch",
+   "value": "43 vs 43",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "Gate only, seed 323",
+   "what": "raw_val vs run table",
+   "value": "0.299138 vs 0.2991",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "Gate only, seed 323",
+   "what": "raw_test vs run table",
+   "value": "0.291727 vs 0.2917",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "Gate only, seed 323",
+   "what": "ema_test vs run table",
+   "value": "0.299868 vs 0.2999",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "Gate only, seed 323",
+   "what": "best raw epoch (1-based) vs run table",
+   "value": "37 vs 37",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "Gate only, seed 323",
+   "what": "test passes = 2 (raw and EMA, once each)",
+   "value": "2",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "Gate only, seed 323",
+   "what": "no skipped batches or steps (OOM, non-finite)",
+   "value": "0",
+   "tol": "0",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "Gate only, seed 323",
+   "what": "config hash = prereg.json; seeds = prereg.json",
+   "value": "131dbd9447481a4c vs 131dbd9447481a4c; [101, 202, 323, 432, 543]",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "Gate only, seed 323",
+   "what": "protocol, notebook version, 100 epochs, finished",
+   "value": "v2_test_once, pairhgt-confirmatory-v2.0, 100, finished",
+   "tol": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "Gate only, seed 323",
+   "what": "parameter count",
+   "value": "9,751,632 vs 9,751,632",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "1",
+   "run": "Gate only, seed 432",
+   "what": "raw: selected epoch = first argmax of the val_ap curve",
+   "value": "final 49 (1-based 50), argmax 49, ties at max 1",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "Gate only, seed 432",
+   "what": "raw: test AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.294312 vs 0.294312 (diff 0.0e+00)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "Gate only, seed 432",
+   "what": "raw: val AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.303170 vs 0.303169 (diff 6.1e-07)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate only, seed 432",
+   "what": "raw: npz epoch = selected epoch",
+   "value": "49 vs 49",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate only, seed 432",
+   "what": "raw: SHA-256 (16 hex) of best.pt = final",
+   "value": "cbd8e5741894deab vs cbd8e5741894deab",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate only, seed 432",
+   "what": "raw: epoch stored in best.pt = selected epoch",
+   "value": "49 vs 49",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "1",
+   "run": "Gate only, seed 432",
+   "what": "ema: selected epoch = first argmax of the ema_val_ap curve",
+   "value": "final 37 (1-based 38), argmax 37, ties at max 1",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "Gate only, seed 432",
+   "what": "ema: test AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.302991 vs 0.302991 (diff 0.0e+00)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "Gate only, seed 432",
+   "what": "ema: val AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.309736 vs 0.309735 (diff 3.7e-07)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate only, seed 432",
+   "what": "ema: npz epoch = selected epoch",
+   "value": "37 vs 37",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate only, seed 432",
+   "what": "ema: SHA-256 (16 hex) of best_ema.pt = final",
+   "value": "2f33aae28ea9ec76 vs 2f33aae28ea9ec76",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate only, seed 432",
+   "what": "ema: epoch stored in best_ema.pt = selected epoch",
+   "value": "37 vs 37",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "Gate only, seed 432",
+   "what": "raw_val vs run table",
+   "value": "0.303169 vs 0.3032",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "Gate only, seed 432",
+   "what": "raw_test vs run table",
+   "value": "0.294312 vs 0.2943",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "Gate only, seed 432",
+   "what": "ema_test vs run table",
+   "value": "0.302991 vs 0.3030",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "Gate only, seed 432",
+   "what": "best raw epoch (1-based) vs run table",
+   "value": "50 vs 50",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "Gate only, seed 432",
+   "what": "test passes = 2 (raw and EMA, once each)",
+   "value": "2",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "Gate only, seed 432",
+   "what": "no skipped batches or steps (OOM, non-finite)",
+   "value": "0",
+   "tol": "0",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "Gate only, seed 432",
+   "what": "config hash = prereg.json; seeds = prereg.json",
+   "value": "131dbd9447481a4c vs 131dbd9447481a4c; [101, 202, 323, 432, 543]",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "Gate only, seed 432",
+   "what": "protocol, notebook version, 100 epochs, finished",
+   "value": "v2_test_once, pairhgt-confirmatory-v2.0, 100, finished",
+   "tol": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "Gate only, seed 432",
+   "what": "parameter count",
+   "value": "9,751,632 vs 9,751,632",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "1",
+   "run": "Gate only, seed 543",
+   "what": "raw: selected epoch = first argmax of the val_ap curve",
+   "value": "final 35 (1-based 36), argmax 35, ties at max 1",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "Gate only, seed 543",
+   "what": "raw: test AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.292073 vs 0.292073 (diff 0.0e+00)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "Gate only, seed 543",
+   "what": "raw: val AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.301066 vs 0.301067 (diff 1.2e-06)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate only, seed 543",
+   "what": "raw: npz epoch = selected epoch",
+   "value": "35 vs 35",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate only, seed 543",
+   "what": "raw: SHA-256 (16 hex) of best.pt = final",
+   "value": "ed068a12bd3fa60a vs ed068a12bd3fa60a",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate only, seed 543",
+   "what": "raw: epoch stored in best.pt = selected epoch",
+   "value": "35 vs 35",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "1",
+   "run": "Gate only, seed 543",
+   "what": "ema: selected epoch = first argmax of the ema_val_ap curve",
+   "value": "final 36 (1-based 37), argmax 36, ties at max 1",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "Gate only, seed 543",
+   "what": "ema: test AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.299204 vs 0.299204 (diff 0.0e+00)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "2",
+   "run": "Gate only, seed 543",
+   "what": "ema: val AP from saved logits (OGB Evaluator) vs final",
+   "value": "0.308419 vs 0.308417 (diff 1.6e-06)",
+   "tol": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate only, seed 543",
+   "what": "ema: npz epoch = selected epoch",
+   "value": "36 vs 36",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate only, seed 543",
+   "what": "ema: SHA-256 (16 hex) of best_ema.pt = final",
+   "value": "ff66d46bf2eb3831 vs ff66d46bf2eb3831",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "4",
+   "run": "Gate only, seed 543",
+   "what": "ema: epoch stored in best_ema.pt = selected epoch",
+   "value": "36 vs 36",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "Gate only, seed 543",
+   "what": "raw_val vs run table",
+   "value": "0.301067 vs 0.3011",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "Gate only, seed 543",
+   "what": "raw_test vs run table",
+   "value": "0.292073 vs 0.2921",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "Gate only, seed 543",
+   "what": "ema_test vs run table",
+   "value": "0.299204 vs 0.2992",
+   "tol": "5e-5",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "Gate only, seed 543",
+   "what": "best raw epoch (1-based) vs run table",
+   "value": "36 vs 36",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "Gate only, seed 543",
+   "what": "test passes = 2 (raw and EMA, once each)",
+   "value": "2",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "Gate only, seed 543",
+   "what": "no skipped batches or steps (OOM, non-finite)",
+   "value": "0",
+   "tol": "0",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "Gate only, seed 543",
+   "what": "config hash = prereg.json; seeds = prereg.json",
+   "value": "131dbd9447481a4c vs 131dbd9447481a4c; [101, 202, 323, 432, 543]",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "Gate only, seed 543",
+   "what": "protocol, notebook version, 100 epochs, finished",
+   "value": "v2_test_once, pairhgt-confirmatory-v2.0, 100, finished",
+   "tol": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "A",
+   "run": "Gate only, seed 543",
+   "what": "parameter count",
+   "value": "9,751,632 vs 9,751,632",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "B",
+   "run": "all",
+   "what": "same test and validation molecules (indices) and labels in all 40 npz files",
+   "value": "identical",
+   "tol": "exact",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "B",
+   "run": "all",
+   "what": "tasks with both classes (enter the macro AP)",
+   "value": "test 127 of 128 (excluded: [45]); validation 127 of 128",
+   "tol": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "PairHGT minus GPS + EMA",
+   "what": "raw_val: mean and 95% t-interval (df 4)",
+   "value": "full precision +0.00111 [-0.00056, +0.00278], i.e. +0.0011 [-0.0006, +0.0028]; task table +0.0011 [-0.0006, +0.0027]; from the 4-decimal per-seed inputs +0.00108 [-0.00055, +0.00271]",
+   "tol": "equal at 4 decimals",
+   "ok": true,
+   "note": "differs from the task table only through rounding of the inputs (reproduced exactly from the rounded values); full precision used, approved by the user on 2026-11-19"
+  },
+  {
+   "check": "3",
+   "run": "PairHGT minus GPS + EMA",
+   "what": "raw_test: mean and 95% t-interval (df 4)",
+   "value": "full precision +0.00592 [+0.00211, +0.00973], i.e. +0.0059 [+0.0021, +0.0097]; task table +0.0059 [+0.0021, +0.0097]; from the 4-decimal per-seed inputs +0.00590 [+0.00211, +0.00969]",
+   "tol": "equal at 4 decimals",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "3",
+   "run": "PairHGT minus GPS + EMA",
+   "what": "ema_test: mean and 95% t-interval (df 4)",
+   "value": "full precision +0.00815 [+0.00392, +0.01238], i.e. +0.0082 [+0.0039, +0.0124]; task table +0.0082 [+0.0040, +0.0124]; from the 4-decimal per-seed inputs +0.00818 [+0.00396, +0.01240]",
+   "tol": "equal at 4 decimals",
+   "ok": true,
+   "note": "differs from the task table only through rounding of the inputs (reproduced exactly from the rounded values); full precision used, approved by the user on 2026-11-19"
+  },
+  {
+   "check": "5",
+   "run": "PairHGT, seed 101 (EMA)",
+   "what": "rebuilt EMA model: validation AP vs recorded",
+   "value": "0.313087 vs 0.313083 (diff 4.4e-06; max logit diff vs saved 4.0e-03)",
+   "tol": 0.001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "5",
+   "run": "PairHGT, seed 202 (EMA)",
+   "what": "rebuilt EMA model: validation AP vs recorded",
+   "value": "0.309680 vs 0.309681 (diff 6.3e-07; max logit diff vs saved 3.6e-03)",
+   "tol": 0.001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "5",
+   "run": "PairHGT, seed 323 (EMA)",
+   "what": "rebuilt EMA model: validation AP vs recorded",
+   "value": "0.306506 vs 0.306507 (diff 1.1e-06; max logit diff vs saved 3.6e-03)",
+   "tol": 0.001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "5",
+   "run": "PairHGT, seed 432 (EMA)",
+   "what": "rebuilt EMA model: validation AP vs recorded",
+   "value": "0.311818 vs 0.311816 (diff 2.4e-06; max logit diff vs saved 3.5e-03)",
+   "tol": 0.001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "5",
+   "run": "PairHGT, seed 543 (EMA)",
+   "what": "rebuilt EMA model: validation AP vs recorded",
+   "value": "0.309029 vs 0.309026 (diff 2.6e-06; max logit diff vs saved 3.2e-03)",
+   "tol": 0.001,
+   "ok": true,
+   "note": ""
+  }
+ ],
+ "inventory": {
+  "runs": {
+   "gps_conf_A_gateonly_nobias_ep100_molpcba/seed101": {
+    "files": [
+     "best.prev",
+     "best.pt",
+     "best_ema.prev",
+     "best_ema.pt",
+     "best_ema_preds.npz",
+     "best_preds.npz",
+     "last.prev",
+     "last.pt",
+     "progress.json"
+    ],
+    "epochs": 100,
+    "gpus": [
+     "NVIDIA RTX A4000"
+    ],
+    "resumes": [
+     {
+      "time": "2026-11-15 02:35:57",
+      "from_epoch": 78,
+      "gpu": "NVIDIA RTX A4000",
+      "torch": "2.11.0+cu128"
+     }
+    ]
+   },
+   "gps_conf_A_gateonly_nobias_ep100_molpcba/seed202": {
+    "files": [
+     "best.prev",
+     "best.pt",
+     "best_ema.prev",
+     "best_ema.pt",
+     "best_ema_preds.npz",
+     "best_preds.npz",
+     "last.prev",
+     "last.pt",
+     "progress.json"
+    ],
+    "epochs": 100,
+    "gpus": [
+     "NVIDIA RTX A4000"
+    ],
+    "resumes": [
+     {
+      "time": "2026-11-15 23:34:29",
+      "from_epoch": 78,
+      "gpu": "NVIDIA RTX A4000",
+      "torch": "2.11.0+cu128"
+     }
+    ]
+   },
+   "gps_conf_A_gateonly_nobias_ep100_molpcba/seed323": {
+    "files": [
+     "best.prev",
+     "best.pt",
+     "best_ema.prev",
+     "best_ema.pt",
+     "best_ema_preds.npz",
+     "best_preds.npz",
+     "last.prev",
+     "last.pt",
+     "progress.json"
+    ],
+    "epochs": 100,
+    "gpus": [
+     "NVIDIA RTX A4000"
+    ],
+    "resumes": [
+     {
+      "time": "2026-11-16 18:19:33",
+      "from_epoch": 78,
+      "gpu": "NVIDIA RTX A4000",
+      "torch": "2.11.0+cu128"
+     }
+    ]
+   },
+   "gps_conf_A_gateonly_nobias_ep100_molpcba/seed432": {
+    "files": [
+     "best.prev",
+     "best.pt",
+     "best_ema.prev",
+     "best_ema.pt",
+     "best_ema_preds.npz",
+     "best_preds.npz",
+     "last.prev",
+     "last.pt",
+     "progress.json"
+    ],
+    "epochs": 100,
+    "gpus": [
+     "NVIDIA RTX A4000"
+    ],
+    "resumes": [
+     {
+      "time": "2026-11-17 15:18:36",
+      "from_epoch": 78,
+      "gpu": "NVIDIA RTX A4000",
+      "torch": "2.11.0+cu128"
+     }
+    ]
+   },
+   "gps_conf_A_gateonly_nobias_ep100_molpcba/seed543": {
+    "files": [
+     "best.prev",
+     "best.pt",
+     "best_ema.prev",
+     "best_ema.pt",
+     "best_ema_preds.npz",
+     "best_preds.npz",
+     "last.prev",
+     "last.pt",
+     "progress.json"
+    ],
+    "epochs": 100,
+    "gpus": [
+     "NVIDIA RTX A4000"
+    ],
+    "resumes": [
+     {
+      "time": "2026-11-18 05:27:10",
+      "from_epoch": 78,
+      "gpu": "NVIDIA RTX A4000",
+      "torch": "2.11.0+cu128"
+     }
+    ]
+   },
+   "gps_conf_A_nogate_notrip_ep100_molpcba/seed101": {
+    "files": [
+     "best.prev",
+     "best.pt",
+     "best_ema.prev",
+     "best_ema.pt",
+     "best_ema_preds.npz",
+     "best_preds.npz",
+     "last.prev",
+     "last.pt",
+     "progress.json"
+    ],
+    "epochs": 100,
+    "gpus": [
+     "NVIDIA RTX A4000"
+    ],
+    "resumes": [
+     {
+      "time": "2026-11-14 19:08:25",
+      "from_epoch": 79,
+      "gpu": "NVIDIA RTX A4000",
+      "torch": "2.11.0+cu128"
+     }
+    ]
+   },
+   "gps_conf_A_nogate_notrip_ep100_molpcba/seed202": {
+    "files": [
+     "best.prev",
+     "best.pt",
+     "best_ema.prev",
+     "best_ema.pt",
+     "best_ema_preds.npz",
+     "best_preds.npz",
+     "last.prev",
+     "last.pt",
+     "progress.json"
+    ],
+    "epochs": 100,
+    "gpus": [
+     "NVIDIA RTX A4000"
+    ],
+    "resumes": [
+     {
+      "time": "2026-11-15 16:06:29",
+      "from_epoch": 79,
+      "gpu": "NVIDIA RTX A4000",
+      "torch": "2.11.0+cu128"
+     }
+    ]
+   },
+   "gps_conf_A_nogate_notrip_ep100_molpcba/seed323": {
+    "files": [
+     "best.prev",
+     "best.pt",
+     "best_ema.prev",
+     "best_ema.pt",
+     "best_ema_preds.npz",
+     "best_preds.npz",
+     "last.prev",
+     "last.pt",
+     "progress.json"
+    ],
+    "epochs": 100,
+    "gpus": [
+     "NVIDIA RTX A4000"
+    ],
+    "resumes": [
+     {
+      "time": "2026-11-16 10:52:01",
+      "from_epoch": 79,
+      "gpu": "NVIDIA RTX A4000",
+      "torch": "2.11.0+cu128"
+     }
+    ]
+   },
+   "gps_conf_A_nogate_notrip_ep100_molpcba/seed432": {
+    "files": [
+     "best.prev",
+     "best.pt",
+     "best_ema.prev",
+     "best_ema.pt",
+     "best_ema_preds.npz",
+     "best_preds.npz",
+     "last.prev",
+     "last.pt",
+     "progress.json"
+    ],
+    "epochs": 100,
+    "gpus": [
+     "NVIDIA RTX A4000"
+    ],
+    "resumes": [
+     {
+      "time": "2026-11-17 07:51:04",
+      "from_epoch": 79,
+      "gpu": "NVIDIA RTX A4000",
+      "torch": "2.11.0+cu128"
+     }
+    ]
+   },
+   "gps_conf_A_nogate_notrip_ep100_molpcba/seed543": {
+    "files": [
+     "best.prev",
+     "best.pt",
+     "best_ema.prev",
+     "best_ema.pt",
+     "best_ema_preds.npz",
+     "best_preds.npz",
+     "last.prev",
+     "last.pt",
+     "progress.json"
+    ],
+    "epochs": 100,
+    "gpus": [
+     "NVIDIA RTX A4000"
+    ],
+    "resumes": [
+     {
+      "time": "2026-11-18 03:52:09",
+      "from_epoch": 79,
+      "gpu": "NVIDIA RTX A4000",
+      "torch": "2.11.0+cu128"
+     }
+    ]
+   },
+   "gps_conf_GPS_ema_ep100_molpcba/seed101": {
+    "files": [
+     "best.prev",
+     "best.pt",
+     "best_ema.prev",
+     "best_ema.pt",
+     "best_ema_preds.npz",
+     "best_preds.npz",
+     "last.prev",
+     "last.pt",
+     "progress.json"
+    ],
+    "epochs": 100,
+    "gpus": [
+     "NVIDIA RTX A4000"
+    ],
+    "resumes": []
+   },
+   "gps_conf_GPS_ema_ep100_molpcba/seed202": {
+    "files": [
+     "best.prev",
+     "best.pt",
+     "best_ema.prev",
+     "best_ema.pt",
+     "best_ema_preds.npz",
+     "best_preds.npz",
+     "last.prev",
+     "last.pt",
+     "progress.json"
+    ],
+    "epochs": 100,
+    "gpus": [
+     "NVIDIA RTX A4000"
+    ],
+    "resumes": []
+   },
+   "gps_conf_GPS_ema_ep100_molpcba/seed323": {
+    "files": [
+     "best.prev",
+     "best.pt",
+     "best_ema.prev",
+     "best_ema.pt",
+     "best_ema_preds.npz",
+     "best_preds.npz",
+     "last.prev",
+     "last.pt",
+     "progress.json"
+    ],
+    "epochs": 100,
+    "gpus": [
+     "NVIDIA RTX A4000"
+    ],
+    "resumes": []
+   },
+   "gps_conf_GPS_ema_ep100_molpcba/seed432": {
+    "files": [
+     "best.prev",
+     "best.pt",
+     "best_ema.prev",
+     "best_ema.pt",
+     "best_ema_preds.npz",
+     "best_preds.npz",
+     "last.prev",
+     "last.pt",
+     "progress.json"
+    ],
+    "epochs": 100,
+    "gpus": [
+     "NVIDIA RTX A4000"
+    ],
+    "resumes": []
+   },
+   "gps_conf_GPS_ema_ep100_molpcba/seed543": {
+    "files": [
+     "best.prev",
+     "best.pt",
+     "best_ema.prev",
+     "best_ema.pt",
+     "best_ema_preds.npz",
+     "best_preds.npz",
+     "last.prev",
+     "last.pt",
+     "progress.json"
+    ],
+    "epochs": 100,
+    "gpus": [
+     "NVIDIA RTX A4000"
+    ],
+    "resumes": []
+   },
+   "gps_conf_PairHGT_ep100_molpcba/seed101": {
+    "files": [
+     "best.prev",
+     "best.pt",
+     "best_ema.prev",
+     "best_ema.pt",
+     "best_ema_preds.npz",
+     "best_preds.npz",
+     "last.prev",
+     "last.pt",
+     "progress.json"
+    ],
+    "epochs": 100,
+    "gpus": [
+     "NVIDIA RTX A4000"
+    ],
+    "resumes": [
+     {
+      "time": "2026-11-11 16:07:21",
+      "from_epoch": 67,
+      "gpu": "NVIDIA RTX A4000",
+      "torch": "2.11.0+cu128"
+     }
+    ]
+   },
+   "gps_conf_PairHGT_ep100_molpcba/seed202": {
+    "files": [
+     "best.prev",
+     "best.pt",
+     "best_ema.prev",
+     "best_ema.pt",
+     "best_ema_preds.npz",
+     "best_preds.npz",
+     "last.prev",
+     "last.pt",
+     "progress.json"
+    ],
+    "epochs": 100,
+    "gpus": [
+     "NVIDIA RTX A4000"
+    ],
+    "resumes": [
+     {
+      "time": "2026-11-12 05:44:53",
+      "from_epoch": 68,
+      "gpu": "NVIDIA RTX A4000",
+      "torch": "2.11.0+cu128"
+     }
+    ]
+   },
+   "gps_conf_PairHGT_ep100_molpcba/seed323": {
+    "files": [
+     "best.prev",
+     "best.pt",
+     "best_ema.prev",
+     "best_ema.pt",
+     "best_ema_preds.npz",
+     "best_preds.npz",
+     "last.prev",
+     "last.pt",
+     "progress.json"
+    ],
+    "epochs": 100,
+    "gpus": [
+     "NVIDIA RTX A4000"
+    ],
+    "resumes": [
+     {
+      "time": "2026-11-13 01:16:24",
+      "from_epoch": 68,
+      "gpu": "NVIDIA RTX A4000",
+      "torch": "2.11.0+cu128"
+     }
+    ]
+   },
+   "gps_conf_PairHGT_ep100_molpcba/seed432": {
+    "files": [
+     "best.prev",
+     "best.pt",
+     "best_ema.prev",
+     "best_ema.pt",
+     "best_ema_preds.npz",
+     "best_preds.npz",
+     "last.prev",
+     "last.pt",
+     "progress.json"
+    ],
+    "epochs": 100,
+    "gpus": [
+     "NVIDIA RTX A4000"
+    ],
+    "resumes": [
+     {
+      "time": "2026-11-13 20:49:52",
+      "from_epoch": 68,
+      "gpu": "NVIDIA RTX A4000",
+      "torch": "2.11.0+cu128"
+     }
+    ]
+   },
+   "gps_conf_PairHGT_ep100_molpcba/seed543": {
+    "files": [
+     "best.prev",
+     "best.pt",
+     "best_ema.prev",
+     "best_ema.pt",
+     "best_ema_preds.npz",
+     "best_preds.npz",
+     "last.prev",
+     "last.pt",
+     "progress.json"
+    ],
+    "epochs": 100,
+    "gpus": [
+     "NVIDIA RTX A4000"
+    ],
+    "resumes": [
+     {
+      "time": "2026-11-14 05:29:23",
+      "from_epoch": 68,
+      "gpu": "NVIDIA RTX A4000",
+      "torch": "2.11.0+cu128"
+     }
+    ]
+   }
+  },
+  "exploratory": [],
+  "progress_keys_identical": true
+ },
+ "written": "2026-11-19 16:45:10"
+}

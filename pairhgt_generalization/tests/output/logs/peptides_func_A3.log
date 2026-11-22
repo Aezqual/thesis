@@ -1,0 +1,98 @@
+[PASS] notebook code-cell hash 5282b04c32df298b (settings cell says 5282b04c32df298b)
+PAIRHGT | peptides-func | protocol v2_test_once | IS_KAGGLE=False ARM=PairHGT SEEDS=[101, 202, 323, 432, 543] DEBUG_ONLY=True RUN_DEBUG_FIRST=False | RUN_TAG=gps_conf_PairHGT_ep200_peptides_func
+Model = PairHGT: GPS + pair channel (pair bias + write-back, value gate) [arm PairHGT], 200 epochs | metric AP (higher is better) | pair dim 16, pair bias True, value gate True, SPD cached (16 buckets) | pair cell budget 2,000,000, pair checkpointing True
+checkpoint rule: best validation AP (highest value; strict improvement, first epoch on ties); raw and EMA weights each use their own validation curve | BASE_DIR=/home/student/thesis/outputs/pairhgt | NUM_WORKERS=2
+torch 2.11.0+cu128 | CUDA build 12.8 | PyG 2.8.0.post1 | OGB 1.3.6
+GPU: NVIDIA RTX A4000 | capability sm_86 | 15.6 GB
+Thermal check: GPU at 45 C now | pause above 95 C, resume below 88 C
+LapPE loaded from cache (lappe_peptides_func_k10.pt)
+shortest-path buckets loaded from cache (spd_peptides_func_16buckets.pt)
+peptides-func: graphs total 15,535 | train 10,873 | val 2,331 | test 2,331 | ready in 1s
+steps/epoch: train 85, val 19, test 19 | EMA decay 0.995931 (half-life 2 epochs = 170 steps)
+GPS on peptides-func: 504,442 parameters; published 504,362 (+80, +0.016%). The GPS port has one atom-embedding row more than the published model: OGB 1.3.6 lists a fifth chirality value ('misc'), so the atom encoder has one extra row of width dim_hidden - dim_pe; the data never use it.
+PairHGT: GPS + pair channel (pair bias + write-back, value gate) [arm PairHGT]: 510,314 parameters = GPS 504,442 + 5,872 (1.16%), of which the pair channel 5,872
+parameter count matches the expected 510,314 for arm PairHGT
+RUN_DEBUG_FIRST is False: debug checks skipped.
+[seed 101] new run | params 504,442 | steps/epoch 1 | PairHGT: GPS + pair channel (pair bias + write-back, value gate) [arm PairHGT], 2 epochs | protocol v2_test_once
+seed 101 epoch 1/2:   0%|          | 0/1 [00:00<?, ?it/s]                                                         [seed 101] epoch   1/2 | lr 3.00e-04 | train loss 0.6855 | val AP 0.2366 | best val 0.2366 @ep1 | EMA val 0.2317 | 1s (train 1s, eval 0s) | GPU max 45C | ETA<= 0.0h
+seed 101 epoch 2/2:   0%|          | 0/1 [00:00<?, ?it/s]                                                         [seed 101] epoch   2/2 | lr 1.50e-04 | train loss 0.6685 | val AP 0.2327 | best val 0.2366 @ep1 | EMA val 0.2476 | 1s (train 0s, eval 0s) | GPU max 46C | ETA<= 0.0h
+[seed 101] FINAL TEST (evaluated once): raw epoch 1 val 0.2366 test 0.2091 | EMA epoch 2 val 0.2476 test 0.2074 (AP, higher is better)
+[seed 202] new run | params 504,442 | steps/epoch 1 | PairHGT: GPS + pair channel (pair bias + write-back, value gate) [arm PairHGT], 2 epochs | protocol v2_test_once
+seed 202 epoch 1/2:   0%|          | 0/1 [00:00<?, ?it/s]                                                         [seed 202] epoch   1/2 | lr 3.00e-04 | train loss 0.6900 | val AP 0.2801 | best val 0.2801 @ep1 | EMA val 0.2807 | 1s (train 0s, eval 0s) | GPU max 47C | ETA<= 0.0h
+seed 202 epoch 2/2:   0%|          | 0/1 [00:00<?, ?it/s]                                                         [seed 202] epoch   2/2 | lr 1.50e-04 | train loss 0.6752 | val AP 0.2823 | best val 0.2823 @ep2 | EMA val 0.2805 | 1s (train 0s, eval 0s) | GPU max 47C | ETA<= 0.0h
+[seed 202] FINAL TEST (evaluated once): raw epoch 2 val 0.2823 test 0.2454 | EMA epoch 1 val 0.2807 test 0.2403 (AP, higher is better)
+[seed 323] new run | params 504,442 | steps/epoch 1 | PairHGT: GPS + pair channel (pair bias + write-back, value gate) [arm PairHGT], 2 epochs | protocol v2_test_once
+seed 323 epoch 1/2:   0%|          | 0/1 [00:00<?, ?it/s]                                                         [seed 323] epoch   1/2 | lr 3.00e-04 | train loss 0.7119 | val AP 0.2174 | best val 0.2174 @ep1 | EMA val 0.2130 | 1s (train 0s, eval 0s) | GPU max 48C | ETA<= 0.0h
+seed 323 epoch 2/2:   0%|          | 0/1 [00:00<?, ?it/s]                                                         [seed 323] epoch   2/2 | lr 1.50e-04 | train loss 0.6928 | val AP 0.2381 | best val 0.2381 @ep2 | EMA val 0.2320 | 1s (train 0s, eval 0s) | GPU max 49C | ETA<= 0.0h
+[seed 323] FINAL TEST (evaluated once): raw epoch 2 val 0.2381 test 0.2019 | EMA epoch 2 val 0.2320 test 0.2056 (AP, higher is better)
+[seed 101] new run | params 510,314 | steps/epoch 1 | PairHGT: GPS + pair channel (pair bias + write-back, value gate) [arm PairHGT], 2 epochs | protocol v2_test_once
+seed 101 epoch 1/2:   0%|          | 0/1 [00:00<?, ?it/s]                                                         [seed 101] epoch   1/2 | lr 3.00e-04 | train loss 0.6899 | val AP 0.2113 | best val 0.2113 @ep1 | EMA val 0.2102 | 3s (train 2s, eval 1s) | GPU max 49C | ETA<= 0.0h
+seed 101 epoch 2/2:   0%|          | 0/1 [00:00<?, ?it/s]                                                         [seed 101] epoch   2/2 | lr 1.50e-04 | train loss 0.6735 | val AP 0.2140 | best val 0.2140 @ep2 | EMA val 0.2108 | 3s (train 2s, eval 1s) | GPU max 53C | ETA<= 0.0h
+[seed 101] FINAL TEST (evaluated once): raw epoch 2 val 0.2140 test 0.2214 | EMA epoch 2 val 0.2108 test 0.2213 (AP, higher is better)
+[seed 202] new run | params 510,314 | steps/epoch 1 | PairHGT: GPS + pair channel (pair bias + write-back, value gate) [arm PairHGT], 2 epochs | protocol v2_test_once
+seed 202 epoch 1/2:   0%|          | 0/1 [00:00<?, ?it/s]                                                         [seed 202] epoch   1/2 | lr 3.00e-04 | train loss 0.6909 | val AP 0.2153 | best val 0.2153 @ep1 | EMA val 0.2136 | 3s (train 2s, eval 1s) | GPU max 57C | ETA<= 0.0h
+seed 202 epoch 2/2:   0%|          | 0/1 [00:00<?, ?it/s]                                                         [seed 202] epoch   2/2 | lr 1.50e-04 | train loss 0.6731 | val AP 0.2179 | best val 0.2179 @ep2 | EMA val 0.2168 | 3s (train 2s, eval 1s) | GPU max 58C | ETA<= 0.0h
+[seed 202] FINAL TEST (evaluated once): raw epoch 2 val 0.2179 test 0.2005 | EMA epoch 2 val 0.2168 test 0.1998 (AP, higher is better)
+[seed 323] new run | params 510,314 | steps/epoch 1 | PairHGT: GPS + pair channel (pair bias + write-back, value gate) [arm PairHGT], 2 epochs | protocol v2_test_once
+seed 323 epoch 1/2:   0%|          | 0/1 [00:00<?, ?it/s]                                                         [seed 323] epoch   1/2 | lr 3.00e-04 | train loss 0.6862 | val AP 0.2322 | best val 0.2322 @ep1 | EMA val 0.2311 | 3s (train 2s, eval 1s) | GPU max 60C | ETA<= 0.0h
+seed 323 epoch 2/2:   0%|          | 0/1 [00:00<?, ?it/s]                                                         [seed 323] epoch   2/2 | lr 1.50e-04 | train loss 0.6698 | val AP 0.2429 | best val 0.2429 @ep2 | EMA val 0.2425 | 3s (train 2s, eval 1s) | GPU max 62C | ETA<= 0.0h
+[seed 323] FINAL TEST (evaluated once): raw epoch 2 val 0.2429 test 0.2202 | EMA epoch 2 val 0.2425 test 0.2212 (AP, higher is better)
+PairHGT | gps_conf_PairHGT_ep200_peptides_func | AP (higher is better)
+ seed epochs  raw_epoch  raw_val  raw_test  ema_epoch  ema_val  ema_test  hours  train_s_per_epoch  total_s_per_epoch
+  101    2/2          2   0.2140    0.2214          2   0.2108    0.2213 0.0018             1.9036             3.2679
+  202    2/2          2   0.2179    0.2005          2   0.2168    0.1998 0.0018             1.8931             3.2667
+  323    2/2          2   0.2429    0.2202          2   0.2425    0.2212 0.0018             1.9312             3.3002
+
+mean ± sample SD (ddof=1) over 3 seed(s): raw test 0.2140 ± 0.0117 | EMA test 0.2141 ± 0.0124
+A mean ± SD over fewer than 3 seeds is only a description; do not call it a confidence interval.
+<cell 17>:62: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+run manifest: 6 row(s) -> /tmp/pairhgt_report_kf474u5q/conf/run_manifest.csv
+    model              gpu  seeds  params  train_s_per_epoch  val_eval_s_per_epoch  total_s_per_epoch  hours_per_seed  time_vs_GPS+EMA
+GPS + EMA NVIDIA RTX A4000      3  504442               0.35                  0.33               0.70             0.0             1.00
+  PairHGT NVIDIA RTX A4000      3  510314               1.91                  1.35               3.28             0.0             4.71
+train = training steps incl. EMA update; val_eval = validation of raw + EMA weights; no test pass inside an epoch (protocol v2). For the thesis cost table use only seeds that had the GPU alone.
+
+=== PairHGT  minus  GPS + EMA   (peptides-func, AP, higher is better; matched seeds) ===
+ seed  raw_val  ema_val  raw_test  ema_test
+  101  -0.0225  -0.0367    0.0123    0.0139
+  202  -0.0644  -0.0638   -0.0449   -0.0404
+  323   0.0048   0.0105    0.0184    0.0156
+  validation AP, raw        : mean -0.0274, sample SD 0.0349, per-seed [-0.0225, -0.0644, 0.0048], seeds in favour of PairHGT: 1/3 | 95% t-interval [-0.1140, +0.0592] (n=3, df=2, t=-1.36, p=0.307)
+  validation AP, EMA        : mean -0.0300, sample SD 0.0376, per-seed [-0.0367, -0.0638, 0.0105], seeds in favour of PairHGT: 1/3 | 95% t-interval [-0.1235, +0.0634] (n=3, df=2, t=-1.38, p=0.301)
+  test AP, raw vs raw       : mean -0.0047, sample SD 0.0349, per-seed [0.0123, -0.0449, 0.0184], seeds in favour of PairHGT: 2/3 | 95% t-interval [-0.0915, +0.0820] (n=3, df=2, t=-0.23, p=0.836)
+  test AP, EMA vs EMA       : mean -0.0036, sample SD 0.0319, per-seed [0.0139, -0.0404, 0.0156], seeds in favour of PairHGT: 2/3 | 95% t-interval [-0.0828, +0.0755] (n=3, df=2, t=-0.20, p=0.861)
+  Reading: interpret with the interval and the number of seeds in favour, not with a threshold. 'Significant' only for a stated test.
+GPS sanity line (peptides-func, raw weights, 3 seed(s)): ours 0.2188 ± 0.0233 vs published 0.6535 ± 0.0041 (4 seeds): gap -0.4347 = -106.03 published SDs  ** FLAG: more than 2 published SDs, check the port **
+
+Planning (80% power, alpha 0.05, paired t, observed SD of the EMA test differences 0.0319): smallest detectable true difference n=3: 0.1040, n=5: 0.0536, n=10: 0.0317, n=20: 0.0211
+        dataset  metric weights  n_seeds  gps_mean  pairhgt_mean  diff_mean   ci_lo  ci_hi  seeds_in_favour  diff_in_published_sd
+   ogbg-molpcba      AP     raw        0       NaN           NaN        NaN     NaN    NaN              NaN                   NaN
+   ogbg-molpcba      AP     EMA        0       NaN           NaN        NaN     NaN    NaN              NaN                   NaN
+  Peptides-func      AP     raw        3    0.2188        0.2140    -0.0047 -0.0915 0.0820              2.0               -1.1544
+  Peptides-func      AP     EMA        3    0.2178        0.2141    -0.0036 -0.0828 0.0755              2.0               -0.8896
+Peptides-struct     MAE     raw        0       NaN           NaN        NaN     NaN    NaN              NaN                   NaN
+Peptides-struct     MAE     EMA        0       NaN           NaN        NaN     NaN    NaN              NaN                   NaN
+    ogbg-molhiv ROC-AUC     raw        0       NaN           NaN        NaN     NaN    NaN              NaN                   NaN
+    ogbg-molhiv ROC-AUC     EMA        0       NaN           NaN        NaN     NaN    NaN              NaN                   NaN
+-> /tmp/pairhgt_report_kf474u5q/summary/summary_all_datasets.csv and .tex (molpcba read from /tmp/pairhgt_report_kf474u5q/checkpoints, read only)
+        dataset  metric weights  n_seeds  gps_mean  pairhgt_mean  diff_mean  ci_lo  ci_hi  seeds_in_favour  diff_in_published_sd
+   ogbg-molpcba      AP     raw        5    0.2904        0.2963     0.0059 0.0021 0.0097              5.0                2.1143
+   ogbg-molpcba      AP     EMA        5    0.2980        0.3061     0.0082 0.0039 0.0124              5.0                2.9111
+  Peptides-func      AP     raw        0       NaN           NaN        NaN    NaN    NaN              NaN                   NaN
+  Peptides-func      AP     EMA        0       NaN           NaN        NaN    NaN    NaN              NaN                   NaN
+Peptides-struct     MAE     raw        0       NaN           NaN        NaN    NaN    NaN              NaN                   NaN
+Peptides-struct     MAE     EMA        0       NaN           NaN        NaN    NaN    NaN              NaN                   NaN
+    ogbg-molhiv ROC-AUC     raw        0       NaN           NaN        NaN    NaN    NaN              NaN                   NaN
+    ogbg-molhiv ROC-AUC     EMA        0       NaN           NaN        NaN    NaN    NaN              NaN                   NaN
+-> /tmp/pairhgt_report_kf474u5q/summary_real/summary_all_datasets.csv and .tex (molpcba read from /home/student/thesis/outputs/pairhgt/checkpoints, read only)
+  raw: test AP 0.2214 (progress.json 0.2214) | macro AP 0.2214 | macro ROC-AUC 0.5064 | macro F1 0.1146 (threshold 0.999, validation-F1 optimal)
+<cell 23>:108: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  ema: test AP 0.2213 (progress.json 0.2213) | macro AP 0.2213 | macro ROC-AUC 0.5062 | macro F1 0.1154 (threshold 1.000, validation-F1 optimal)
+<cell 23>:108: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  saved: gps_conf_PairHGT_ep200_peptides_func_seed101_analysis.json and figures in /tmp/pairhgt_report_kf474u5q/outputs
+[PASS] check A3: reporting cells (50.7 s) | 11/11 reporting checks; molpcba EMA test from the summary {'n': 5, 'diff': 0.008150964945747474, 'lo': 0.003922202723215539, 'hi': 0.012379727168279408, 'in_favour': 5}
+prereg.json written: /home/student/thesis/outputs/pairhgt/outputs/gps_conf_GPS_ema_ep200_peptides_func/prereg.json  (config hash 88c803ae6f150d3a, seeds [101, 202, 323, 432, 543])
+prereg.json written: /home/student/thesis/outputs/pairhgt/outputs/gps_conf_PairHGT_ep200_peptides_func/prereg.json  (config hash b54198b07b05c422, seeds [101, 202, 323, 432, 543])
+prereg.json of both arms copied to /home/student/thesis/pairhgt_generalization/prereg/peptides_func
+
+peptides_func: 16/16 checks passed; wall time 0.9 min -> /home/student/thesis/pairhgt_generalization/tests/output/peptides_func_verification.md
