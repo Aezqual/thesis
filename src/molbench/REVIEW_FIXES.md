@@ -6,7 +6,7 @@ changes below. The untouched original is archived in
 This version's fingerprint is `471bba9f…` (`common.source_digest()`; it hashes the `*.py` files only).
 The first review round alone was `2769086d…`, archived in `outputs/archive/molbench_source_review1`.
 
-The fixes come from two independent code reviews (Claude and Codex) of the 12-model molpcba screen.
+The fixes come from two independent code reviews of the 12-model molpcba screen.
 
 ## Model fixes: config switches, off by default
 
