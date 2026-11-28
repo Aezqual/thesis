@@ -1,0 +1,113 @@
+
+##### worker started 2026-10-18 07:29:43
+[2026-10-18 07:29:44] Training ref_gcn_virtual/67610c0748ccb376/seed_28: 100 epochs, MemAvailable 8.0 GB
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=1 validation ap=0.100374 loss=0.055904 lr=0.001 stale=0 skipped=0 steps=10949 skip_fraction=0.000000% epoch_seconds=158.8 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=2 validation ap=0.127447 loss=0.046847 lr=0.001 stale=0 skipped=0 steps=21898 skip_fraction=0.000000% epoch_seconds=158.8 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=3 validation ap=0.123290 loss=0.045415 lr=0.001 stale=1 skipped=0 steps=32847 skip_fraction=0.000000% epoch_seconds=158.5 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=4 validation ap=0.144323 loss=0.044485 lr=0.001 stale=0 skipped=0 steps=43796 skip_fraction=0.000000% epoch_seconds=159.1 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=5 validation ap=0.153474 loss=0.043785 lr=0.001 stale=0 skipped=0 steps=54745 skip_fraction=0.000000% epoch_seconds=158.9 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=6 validation ap=0.160562 loss=0.043187 lr=0.001 stale=0 skipped=0 steps=65694 skip_fraction=0.000000% epoch_seconds=159.5 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=7 validation ap=0.164656 loss=0.042678 lr=0.001 stale=0 skipped=0 steps=76643 skip_fraction=0.000000% epoch_seconds=159.0 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=8 validation ap=0.167448 loss=0.042258 lr=0.001 stale=0 skipped=0 steps=87592 skip_fraction=0.000000% epoch_seconds=158.7 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=9 validation ap=0.178933 loss=0.041825 lr=0.001 stale=0 skipped=0 steps=98541 skip_fraction=0.000000% epoch_seconds=158.8 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=10 validation ap=0.183158 loss=0.041500 lr=0.001 stale=0 skipped=0 steps=109490 skip_fraction=0.000000% epoch_seconds=159.8 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=11 validation ap=0.180325 loss=0.041162 lr=0.001 stale=1 skipped=0 steps=120439 skip_fraction=0.000000% epoch_seconds=159.1 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=12 validation ap=0.194176 loss=0.040918 lr=0.001 stale=0 skipped=0 steps=131388 skip_fraction=0.000000% epoch_seconds=159.3 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=13 validation ap=0.196638 loss=0.040677 lr=0.001 stale=0 skipped=0 steps=142337 skip_fraction=0.000000% epoch_seconds=160.2 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=14 validation ap=0.200772 loss=0.040472 lr=0.001 stale=0 skipped=0 steps=153286 skip_fraction=0.000000% epoch_seconds=159.4 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=15 validation ap=0.202489 loss=0.040242 lr=0.001 stale=0 skipped=0 steps=164235 skip_fraction=0.000000% epoch_seconds=158.7 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=16 validation ap=0.205935 loss=0.040052 lr=0.001 stale=0 skipped=0 steps=175184 skip_fraction=0.000000% epoch_seconds=159.8 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=17 validation ap=0.207164 loss=0.039858 lr=0.001 stale=0 skipped=0 steps=186133 skip_fraction=0.000000% epoch_seconds=159.6 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=18 validation ap=0.204899 loss=0.039684 lr=0.001 stale=1 skipped=0 steps=197082 skip_fraction=0.000000% epoch_seconds=159.8 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=19 validation ap=0.204847 loss=0.039497 lr=0.001 stale=2 skipped=0 steps=208031 skip_fraction=0.000000% epoch_seconds=159.3 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=20 validation ap=0.213101 loss=0.039366 lr=0.001 stale=0 skipped=0 steps=218980 skip_fraction=0.000000% epoch_seconds=159.0 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=21 validation ap=0.214829 loss=0.039256 lr=0.001 stale=0 skipped=0 steps=229929 skip_fraction=0.000000% epoch_seconds=159.7 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=22 validation ap=0.209119 loss=0.039158 lr=0.001 stale=1 skipped=0 steps=240878 skip_fraction=0.000000% epoch_seconds=159.5 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=23 validation ap=0.213041 loss=0.038995 lr=0.001 stale=2 skipped=0 steps=251827 skip_fraction=0.000000% epoch_seconds=160.2 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=24 validation ap=0.215000 loss=0.038874 lr=0.001 stale=0 skipped=0 steps=262776 skip_fraction=0.000000% epoch_seconds=159.9 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=25 validation ap=0.220477 loss=0.038713 lr=0.001 stale=0 skipped=0 steps=273725 skip_fraction=0.000000% epoch_seconds=159.5 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=26 validation ap=0.216390 loss=0.038603 lr=0.001 stale=1 skipped=0 steps=284674 skip_fraction=0.000000% epoch_seconds=159.4 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=27 validation ap=0.217528 loss=0.038526 lr=0.001 stale=2 skipped=0 steps=295623 skip_fraction=0.000000% epoch_seconds=159.7 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=28 validation ap=0.216348 loss=0.038435 lr=0.001 stale=3 skipped=0 steps=306572 skip_fraction=0.000000% epoch_seconds=159.9 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=29 validation ap=0.220728 loss=0.038305 lr=0.001 stale=0 skipped=0 steps=317521 skip_fraction=0.000000% epoch_seconds=159.3 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=30 validation ap=0.220691 loss=0.038246 lr=0.001 stale=1 skipped=0 steps=328470 skip_fraction=0.000000% epoch_seconds=159.2 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=31 validation ap=0.216827 loss=0.038170 lr=0.001 stale=2 skipped=0 steps=339419 skip_fraction=0.000000% epoch_seconds=159.5 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=32 validation ap=0.224322 loss=0.038094 lr=0.001 stale=0 skipped=0 steps=350368 skip_fraction=0.000000% epoch_seconds=159.7 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=33 validation ap=0.228760 loss=0.037982 lr=0.001 stale=0 skipped=0 steps=361317 skip_fraction=0.000000% epoch_seconds=160.0 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=34 validation ap=0.224890 loss=0.037920 lr=0.001 stale=1 skipped=0 steps=372266 skip_fraction=0.000000% epoch_seconds=158.6 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=35 validation ap=0.226406 loss=0.037813 lr=0.001 stale=2 skipped=0 steps=383215 skip_fraction=0.000000% epoch_seconds=160.5 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=36 validation ap=0.221592 loss=0.037803 lr=0.001 stale=3 skipped=0 steps=394164 skip_fraction=0.000000% epoch_seconds=160.0 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=37 validation ap=0.228256 loss=0.037679 lr=0.001 stale=4 skipped=0 steps=405113 skip_fraction=0.000000% epoch_seconds=160.5 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=38 validation ap=0.226175 loss=0.037586 lr=0.001 stale=5 skipped=0 steps=416062 skip_fraction=0.000000% epoch_seconds=160.0 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=39 validation ap=0.228237 loss=0.037544 lr=0.001 stale=6 skipped=0 steps=427011 skip_fraction=0.000000% epoch_seconds=160.0 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=40 validation ap=0.228042 loss=0.037455 lr=0.001 stale=7 skipped=0 steps=437960 skip_fraction=0.000000% epoch_seconds=159.6 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=41 validation ap=0.227904 loss=0.037398 lr=0.001 stale=8 skipped=0 steps=448909 skip_fraction=0.000000% epoch_seconds=159.7 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=42 validation ap=0.232101 loss=0.037339 lr=0.001 stale=0 skipped=0 steps=459858 skip_fraction=0.000000% epoch_seconds=159.8 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=43 validation ap=0.226240 loss=0.037292 lr=0.001 stale=1 skipped=0 steps=470807 skip_fraction=0.000000% epoch_seconds=159.3 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=44 validation ap=0.226258 loss=0.037279 lr=0.001 stale=2 skipped=0 steps=481756 skip_fraction=0.000000% epoch_seconds=158.6 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=45 validation ap=0.228600 loss=0.037195 lr=0.001 stale=3 skipped=0 steps=492705 skip_fraction=0.000000% epoch_seconds=159.6 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=46 validation ap=0.228387 loss=0.037139 lr=0.001 stale=4 skipped=0 steps=503654 skip_fraction=0.000000% epoch_seconds=158.6 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=47 validation ap=0.233956 loss=0.037066 lr=0.001 stale=0 skipped=0 steps=514603 skip_fraction=0.000000% epoch_seconds=159.6 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=48 validation ap=0.234066 loss=0.037023 lr=0.001 stale=0 skipped=0 steps=525552 skip_fraction=0.000000% epoch_seconds=159.4 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=49 validation ap=0.234589 loss=0.036979 lr=0.001 stale=0 skipped=0 steps=536501 skip_fraction=0.000000% epoch_seconds=160.0 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=50 validation ap=0.232659 loss=0.036872 lr=0.001 stale=1 skipped=0 steps=547450 skip_fraction=0.000000% epoch_seconds=159.7 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=51 validation ap=0.233943 loss=0.036844 lr=0.001 stale=2 skipped=0 steps=558399 skip_fraction=0.000000% epoch_seconds=159.7 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=52 validation ap=0.239149 loss=0.036833 lr=0.001 stale=0 skipped=0 steps=569348 skip_fraction=0.000000% epoch_seconds=160.2 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=53 validation ap=0.231721 loss=0.036754 lr=0.001 stale=1 skipped=0 steps=580297 skip_fraction=0.000000% epoch_seconds=158.8 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=54 validation ap=0.239676 loss=0.036737 lr=0.001 stale=0 skipped=0 steps=591246 skip_fraction=0.000000% epoch_seconds=160.0 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=55 validation ap=0.238770 loss=0.036693 lr=0.001 stale=1 skipped=0 steps=602195 skip_fraction=0.000000% epoch_seconds=160.2 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=56 validation ap=0.235972 loss=0.036629 lr=0.001 stale=2 skipped=0 steps=613144 skip_fraction=0.000000% epoch_seconds=159.5 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=57 validation ap=0.236429 loss=0.036648 lr=0.001 stale=3 skipped=0 steps=624093 skip_fraction=0.000000% epoch_seconds=159.6 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=58 validation ap=0.237268 loss=0.036562 lr=0.001 stale=4 skipped=0 steps=635042 skip_fraction=0.000000% epoch_seconds=159.6 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=59 validation ap=0.236867 loss=0.036511 lr=0.001 stale=5 skipped=0 steps=645991 skip_fraction=0.000000% epoch_seconds=160.1 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=60 validation ap=0.236943 loss=0.036498 lr=0.001 stale=6 skipped=0 steps=656940 skip_fraction=0.000000% epoch_seconds=160.5 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=61 validation ap=0.241570 loss=0.036433 lr=0.001 stale=0 skipped=0 steps=667889 skip_fraction=0.000000% epoch_seconds=160.2 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=62 validation ap=0.239213 loss=0.036392 lr=0.001 stale=1 skipped=0 steps=678838 skip_fraction=0.000000% epoch_seconds=159.6 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=63 validation ap=0.237430 loss=0.036357 lr=0.001 stale=2 skipped=0 steps=689787 skip_fraction=0.000000% epoch_seconds=159.4 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=64 validation ap=0.240414 loss=0.036352 lr=0.001 stale=3 skipped=0 steps=700736 skip_fraction=0.000000% epoch_seconds=159.3 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=65 validation ap=0.239509 loss=0.036253 lr=0.001 stale=4 skipped=0 steps=711685 skip_fraction=0.000000% epoch_seconds=160.4 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=66 validation ap=0.236861 loss=0.036266 lr=0.001 stale=5 skipped=0 steps=722634 skip_fraction=0.000000% epoch_seconds=160.3 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=67 validation ap=0.240426 loss=0.036240 lr=0.001 stale=6 skipped=0 steps=733583 skip_fraction=0.000000% epoch_seconds=159.8 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=68 validation ap=0.238733 loss=0.036146 lr=0.001 stale=7 skipped=0 steps=744532 skip_fraction=0.000000% epoch_seconds=160.0 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=69 validation ap=0.240395 loss=0.036159 lr=0.001 stale=8 skipped=0 steps=755481 skip_fraction=0.000000% epoch_seconds=159.5 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=70 validation ap=0.243411 loss=0.036105 lr=0.001 stale=0 skipped=0 steps=766430 skip_fraction=0.000000% epoch_seconds=159.7 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=71 validation ap=0.240946 loss=0.036070 lr=0.001 stale=1 skipped=0 steps=777379 skip_fraction=0.000000% epoch_seconds=159.7 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=72 validation ap=0.237617 loss=0.036017 lr=0.001 stale=2 skipped=0 steps=788328 skip_fraction=0.000000% epoch_seconds=160.1 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=73 validation ap=0.240983 loss=0.036008 lr=0.001 stale=3 skipped=0 steps=799277 skip_fraction=0.000000% epoch_seconds=159.8 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=74 validation ap=0.239309 loss=0.036004 lr=0.001 stale=4 skipped=0 steps=810226 skip_fraction=0.000000% epoch_seconds=159.8 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=75 validation ap=0.238326 loss=0.035906 lr=0.001 stale=5 skipped=0 steps=821175 skip_fraction=0.000000% epoch_seconds=159.3 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=76 validation ap=0.234411 loss=0.035923 lr=0.001 stale=6 skipped=0 steps=832124 skip_fraction=0.000000% epoch_seconds=159.5 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=77 validation ap=0.241876 loss=0.035888 lr=0.001 stale=7 skipped=0 steps=843073 skip_fraction=0.000000% epoch_seconds=159.5 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=78 validation ap=0.238107 loss=0.035896 lr=0.001 stale=8 skipped=0 steps=854022 skip_fraction=0.000000% epoch_seconds=161.0 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=79 validation ap=0.242057 loss=0.035821 lr=0.001 stale=9 skipped=0 steps=864971 skip_fraction=0.000000% epoch_seconds=163.2 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=80 validation ap=0.241893 loss=0.035854 lr=0.001 stale=10 skipped=0 steps=875920 skip_fraction=0.000000% epoch_seconds=165.5 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=81 validation ap=0.244945 loss=0.035797 lr=0.001 stale=0 skipped=0 steps=886869 skip_fraction=0.000000% epoch_seconds=162.8 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=82 validation ap=0.241826 loss=0.035756 lr=0.001 stale=1 skipped=0 steps=897818 skip_fraction=0.000000% epoch_seconds=164.9 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=83 validation ap=0.242134 loss=0.035733 lr=0.001 stale=2 skipped=0 steps=908767 skip_fraction=0.000000% epoch_seconds=162.7 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=84 validation ap=0.243889 loss=0.035699 lr=0.001 stale=3 skipped=0 steps=919716 skip_fraction=0.000000% epoch_seconds=165.2 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=85 validation ap=0.241246 loss=0.035734 lr=0.001 stale=4 skipped=0 steps=930665 skip_fraction=0.000000% epoch_seconds=165.6 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=86 validation ap=0.242257 loss=0.035632 lr=0.001 stale=5 skipped=0 steps=941614 skip_fraction=0.000000% epoch_seconds=163.8 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=87 validation ap=0.242783 loss=0.035690 lr=0.001 stale=6 skipped=0 steps=952563 skip_fraction=0.000000% epoch_seconds=164.5 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=88 validation ap=0.245701 loss=0.035602 lr=0.001 stale=0 skipped=0 steps=963512 skip_fraction=0.000000% epoch_seconds=164.1 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=89 validation ap=0.241739 loss=0.035601 lr=0.001 stale=1 skipped=0 steps=974461 skip_fraction=0.000000% epoch_seconds=163.3 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=90 validation ap=0.240512 loss=0.035557 lr=0.001 stale=2 skipped=0 steps=985410 skip_fraction=0.000000% epoch_seconds=163.5 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=91 validation ap=0.243296 loss=0.035530 lr=0.001 stale=3 skipped=0 steps=996359 skip_fraction=0.000000% epoch_seconds=163.3 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=92 validation ap=0.246385 loss=0.035521 lr=0.001 stale=0 skipped=0 steps=1007308 skip_fraction=0.000000% epoch_seconds=164.2 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=93 validation ap=0.243147 loss=0.035464 lr=0.001 stale=1 skipped=0 steps=1018257 skip_fraction=0.000000% epoch_seconds=162.8 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=94 validation ap=0.244134 loss=0.035480 lr=0.001 stale=2 skipped=0 steps=1029206 skip_fraction=0.000000% epoch_seconds=166.2 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=95 validation ap=0.242091 loss=0.035441 lr=0.001 stale=3 skipped=0 steps=1040155 skip_fraction=0.000000% epoch_seconds=166.1 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=96 validation ap=0.246065 loss=0.035443 lr=0.001 stale=4 skipped=0 steps=1051104 skip_fraction=0.000000% epoch_seconds=162.1 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=97 validation ap=0.246339 loss=0.035380 lr=0.001 stale=5 skipped=0 steps=1062053 skip_fraction=0.000000% epoch_seconds=166.1 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=98 validation ap=0.243874 loss=0.035387 lr=0.001 stale=6 skipped=0 steps=1073002 skip_fraction=0.000000% epoch_seconds=163.8 precision=fp32
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=99 validation ap=0.241739 loss=0.035320 lr=0.001 stale=7 skipped=0 steps=1083951 skip_fraction=0.000000% epoch_seconds=162.9 precision=fp32
+[2026-10-18 11:55:32] Signal 2: stopping at the next batch boundary
+Checkpoint saved cleanly; resume ogbg-molpcba ref_gcn_virtual seed=28 epoch=99 batch=251
+[2026-10-18 11:55:32] ref_gcn_virtual/67610c0748ccb376/seed_28 stopped with status=paused; it resumes on the next start
+
+##### worker started 2026-10-25 13:50:56
+[2026-10-25 13:50:58] Training ref_gcn_virtual/67610c0748ccb376/seed_28: 100 epochs, MemAvailable 10.0 GB
+Resuming epoch=99 next_batch=251 skipped_batches=0
+ogbg-molpcba ref_gcn_virtual seed=28 epoch=100 validation ap=0.243723 loss=0.035360 lr=0.001 stale=8 skipped=0 steps=1094900 skip_fraction=0.000000% epoch_seconds=178.9 precision=fp32
+Run complete: epochs=100; schedule={'max_epochs': 100, 'patience': 100, 'cosine_t_max': 99, 'min_epochs': 100, 'warmup_epochs': 0, 'eta_min': 0.001}; skipped_batches=0
+[2026-10-25 13:53:56] Computing test AP from best.pt (epoch 92) with ogb.Evaluator
+[2026-10-25 13:54:05] DONE ref_gcn_virtual/67610c0748ccb376/seed_28: valid AP 0.246385  test AP 0.244827

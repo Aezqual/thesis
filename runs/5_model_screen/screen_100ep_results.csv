@@ -1,0 +1,13 @@
+rank,model,seed,epochs,epochs_completed,best_epoch,valid_ap,test_ap,valid_rocauc,test_rocauc,parameters,epoch_seconds,train_hours,status,config_sha16,run_dir
+1,g10_recycle_triad,28,100,100,72,0.277003,0.251677,0.864568,0.854368,3011758,494.1,13.74,done,f34a2b2948f848bc,molbench_results/ogbg-molpcba/g10_recycle_triad/f34a2b2948f848bc/seed_28
+2,ref_gin_virtual,28,100,100,73,0.275685,0.264908,0.877862,0.870716,3374833,172.2,4.80,done,72d3a0c39d38baee,molbench_results/ogbg-molpcba/ref_gin_virtual/72d3a0c39d38baee/seed_28
+3,g09_triad_refiner,28,100,100,95,0.272203,0.263586,0.857488,0.852988,3011373,433.8,12.07,done,26533b9e846d3275,molbench_results/ogbg-molpcba/g09_triad_refiner/26533b9e846d3275/seed_28
+4,g07_bond_path_former,28,100,100,100,0.268037,0.248550,0.864568,0.857643,5300684,286.2,7.97,done,f86f6a93f3eeb54c,molbench_results/ogbg-molpcba/g07_bond_path_former/f86f6a93f3eeb54c/seed_28
+5,ref_gcn_virtual,28,100,100,92,0.246385,0.244827,0.856986,0.848336,2017328,159.8,4.48,done,67610c0748ccb376,molbench_results/ogbg-molpcba/ref_gcn_virtual/67610c0748ccb376/seed_28
+6,g08_assay_queries,28,100,100,83,0.240820,0.227013,0.859789,0.856043,6544935,261.8,7.29,done,829fdd76ba267365,molbench_results/ogbg-molpcba/g08_assay_queries/829fdd76ba267365/seed_28
+7,g06_latent_relay,28,100,100,83,0.230585,0.216173,0.862067,0.849924,4752519,214.9,5.99,done,ee79912b28be444a,molbench_results/ogbg-molpcba/g06_latent_relay/ee79912b28be444a/seed_28
+8,g04_diffusion_mix,28,100,100,98,0.178170,0.168567,0.844321,0.839632,3982649,128.5,3.59,done,b75534b9c4372483,molbench_results/ogbg-molpcba/g04_diffusion_mix/b75534b9c4372483/seed_28
+9,g05_ring_context,28,100,100,92,0.175447,0.167848,0.841864,0.837634,6413535,152.5,4.27,done,9a2751e9433abe58,molbench_results/ogbg-molpcba/g05_ring_context/9a2751e9433abe58/seed_28
+10,g02_moment_router,28,100,100,98,0.170285,0.164893,0.842909,0.838332,5787154,162.8,4.54,done,25e3eaaa673dc145,molbench_results/ogbg-molpcba/g02_moment_router/25e3eaaa673dc145/seed_28
+11,g03_atom_bond_dual,28,100,100,98,0.164589,0.157240,0.840776,0.836997,6864429,176.5,4.93,done,6bbb14946b1d8132,molbench_results/ogbg-molpcba/g03_atom_bond_dual/6bbb14946b1d8132/seed_28
+12,g01_bondgate_jk,28,100,100,100,0.144387,0.141782,0.826654,0.826817,5781140,128.2,3.58,done,ba35aa6db10edd4c,molbench_results/ogbg-molpcba/g01_bondgate_jk/ba35aa6db10edd4c/seed_28

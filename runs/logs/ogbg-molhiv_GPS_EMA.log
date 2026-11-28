@@ -1,0 +1,1072 @@
+
+===== 2026-11-23 01:40:05 notebook run: PairHGT_molhiv.ipynb, arm GPS_ema, all seeds, budget 720 min; code-cell hash 5282b04c32df298b (= settings cell = prereg.json) =====
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+--- cell 1 ---
+--- cell 2 ---
+GPS | ogbg-molhiv | protocol v2_test_once | IS_KAGGLE=False ARM=GPS_ema SEEDS=[101, 202, 323, 432, 543] DEBUG_ONLY=False RUN_DEBUG_FIRST=False | RUN_TAG=gps_conf_GPS_ema_ep100_molhiv
+Model = GPS (plain) + EMA [arm GPS_ema], 100 epochs | metric ROC-AUC (higher is better) | pair dim 16, pair bias False, value gate False, SPD matmul (9 buckets) | pair cell budget 1,000,000, pair checkpointing False
+checkpoint rule: best validation ROC-AUC (highest value; strict improvement, first epoch on ties); raw and EMA weights each use their own validation curve | BASE_DIR=~/thesis/outputs/pairhgt | NUM_WORKERS=2
+--- cell 3 ---
+torch 2.11.0+cu128 | CUDA build 12.8 | PyG 2.8.0.post1 | OGB 1.3.6
+GPU: NVIDIA RTX A4000 | capability sm_86 | 15.6 GB
+--- cell 4 ---
+Thermal check: GPU at 58 C now | pause above 95 C, resume below 88 C
+--- cell 6 ---
+RWSE loaded from cache (rwse_molhiv_k16.pt)
+ogbg-molhiv: graphs total 41,127 | train 32,901 | val 4,113 | test 4,113 | ready in 0s
+steps/epoch: train 1029, val 129, test 129 | EMA decay 0.999663 (half-life 2 epochs = 2058 steps)
+--- cell 7 ---
+GPS on ogbg-molhiv: 558,673 parameters; published 558,625 (+48, +0.009%). The GPS port has one atom-embedding row more than the published model: OGB 1.3.6 lists a fifth chirality value ('misc'), so the atom encoder has one extra row of width dim_hidden - dim_pe; the data never use it.
+GPS (plain) + EMA [arm GPS_ema]: 558,673 parameters = GPS 558,673 + 0 (0.00%), of which the pair channel 0
+parameter count matches the expected 558,673 for arm GPS_ema
+--- cell 8 ---
+--- cell 10 ---
+--- cell 11 ---
+--- cell 13 ---
+RUN_DEBUG_FIRST is False: debug checks skipped.
+--- cell 15 ---
+Restored 0 seed folder(s).
+prereg.json checked: configuration identical (hash 7b53e24f167e1773); seeds [101, 202, 323, 432, 543]
+[seed 101] new run | params 558,673 | steps/epoch 1029 | GPS (plain) + EMA [arm GPS_ema], 100 epochs | protocol v2_test_once
+seed 101 epoch 1/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch   1/100 | lr 1.00e-10 | train loss 0.6077 | val ROC-AUC 0.4470 | best val 0.4470 @ep1 | EMA val 0.4423 | 49s (train 44s, eval 5s) | GPU max 61C | ETA<= 1.3h
+seed 101 epoch 2/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch   2/100 | lr 2.00e-05 | train loss 0.3119 | val ROC-AUC 0.6376 | best val 0.6376 @ep2 | EMA val 0.6239 | 47s (train 43s, eval 5s) | GPU max 60C | ETA<= 1.3h
+seed 101 epoch 3/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch   3/100 | lr 4.00e-05 | train loss 0.1544 | val ROC-AUC 0.7128 | best val 0.7128 @ep3 | EMA val 0.6814 | 49s (train 44s, eval 5s) | GPU max 60C | ETA<= 1.3h
+seed 101 epoch 4/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch   4/100 | lr 6.00e-05 | train loss 0.1433 | val ROC-AUC 0.6966 | best val 0.7128 @ep3 | EMA val 0.7212 | 48s (train 44s, eval 5s) | GPU max 59C | ETA<= 1.3h
+seed 101 epoch 5/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch   5/100 | lr 8.00e-05 | train loss 0.1380 | val ROC-AUC 0.7305 | best val 0.7305 @ep5 | EMA val 0.7275 | 48s (train 43s, eval 5s) | GPU max 58C | ETA<= 1.3h
+seed 101 epoch 6/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch   6/100 | lr 1.00e-04 | train loss 0.1331 | val ROC-AUC 0.7169 | best val 0.7305 @ep5 | EMA val 0.7366 | 48s (train 44s, eval 5s) | GPU max 57C | ETA<= 1.3h
+seed 101 epoch 7/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch   7/100 | lr 1.00e-04 | train loss 0.1276 | val ROC-AUC 0.7624 | best val 0.7624 @ep7 | EMA val 0.7441 | 48s (train 43s, eval 5s) | GPU max 57C | ETA<= 1.2h
+seed 101 epoch 8/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch   8/100 | lr 9.99e-05 | train loss 0.1238 | val ROC-AUC 0.7468 | best val 0.7624 @ep7 | EMA val 0.7569 | 48s (train 43s, eval 5s) | GPU max 56C | ETA<= 1.2h
+seed 101 epoch 9/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch   9/100 | lr 9.98e-05 | train loss 0.1190 | val ROC-AUC 0.7651 | best val 0.7651 @ep9 | EMA val 0.7654 | 48s (train 43s, eval 5s) | GPU max 56C | ETA<= 1.2h
+seed 101 epoch 10/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  10/100 | lr 9.96e-05 | train loss 0.1171 | val ROC-AUC 0.7653 | best val 0.7653 @ep10 | EMA val 0.7771 | 48s (train 43s, eval 4s) | GPU max 56C | ETA<= 1.2h
+seed 101 epoch 11/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  11/100 | lr 9.93e-05 | train loss 0.1138 | val ROC-AUC 0.7562 | best val 0.7653 @ep10 | EMA val 0.7927 | 48s (train 44s, eval 5s) | GPU max 55C | ETA<= 1.2h
+seed 101 epoch 12/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  12/100 | lr 9.90e-05 | train loss 0.1120 | val ROC-AUC 0.8014 | best val 0.8014 @ep12 | EMA val 0.7947 | 48s (train 44s, eval 5s) | GPU max 55C | ETA<= 1.2h
+seed 101 epoch 13/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  13/100 | lr 9.87e-05 | train loss 0.1103 | val ROC-AUC 0.7911 | best val 0.8014 @ep12 | EMA val 0.7989 | 48s (train 43s, eval 5s) | GPU max 55C | ETA<= 1.2h
+seed 101 epoch 14/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  14/100 | lr 9.83e-05 | train loss 0.1066 | val ROC-AUC 0.7841 | best val 0.8014 @ep12 | EMA val 0.8021 | 48s (train 43s, eval 4s) | GPU max 55C | ETA<= 1.1h
+seed 101 epoch 15/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  15/100 | lr 9.78e-05 | train loss 0.1055 | val ROC-AUC 0.7849 | best val 0.8014 @ep12 | EMA val 0.8006 | 48s (train 43s, eval 5s) | GPU max 54C | ETA<= 1.1h
+seed 101 epoch 16/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  16/100 | lr 9.73e-05 | train loss 0.1025 | val ROC-AUC 0.7718 | best val 0.8014 @ep12 | EMA val 0.8036 | 47s (train 43s, eval 5s) | GPU max 54C | ETA<= 1.1h
+seed 101 epoch 17/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  17/100 | lr 9.67e-05 | train loss 0.1029 | val ROC-AUC 0.7784 | best val 0.8014 @ep12 | EMA val 0.8073 | 49s (train 44s, eval 5s) | GPU max 55C | ETA<= 1.1h
+seed 101 epoch 18/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  18/100 | lr 9.61e-05 | train loss 0.1000 | val ROC-AUC 0.8155 | best val 0.8155 @ep18 | EMA val 0.8081 | 48s (train 44s, eval 4s) | GPU max 54C | ETA<= 1.1h
+seed 101 epoch 19/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  19/100 | lr 9.55e-05 | train loss 0.0991 | val ROC-AUC 0.7900 | best val 0.8155 @ep18 | EMA val 0.8093 | 49s (train 44s, eval 5s) | GPU max 54C | ETA<= 1.1h
+seed 101 epoch 20/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  20/100 | lr 9.47e-05 | train loss 0.0968 | val ROC-AUC 0.7910 | best val 0.8155 @ep18 | EMA val 0.8084 | 48s (train 43s, eval 5s) | GPU max 54C | ETA<= 1.1h
+seed 101 epoch 21/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  21/100 | lr 9.40e-05 | train loss 0.0963 | val ROC-AUC 0.7873 | best val 0.8155 @ep18 | EMA val 0.8095 | 47s (train 43s, eval 5s) | GPU max 54C | ETA<= 1.0h
+seed 101 epoch 22/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  22/100 | lr 9.32e-05 | train loss 0.0942 | val ROC-AUC 0.7961 | best val 0.8155 @ep18 | EMA val 0.8066 | 49s (train 44s, eval 5s) | GPU max 54C | ETA<= 1.0h
+seed 101 epoch 23/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  23/100 | lr 9.23e-05 | train loss 0.0925 | val ROC-AUC 0.8001 | best val 0.8155 @ep18 | EMA val 0.8055 | 48s (train 43s, eval 4s) | GPU max 54C | ETA<= 1.0h
+seed 101 epoch 24/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  24/100 | lr 9.14e-05 | train loss 0.0929 | val ROC-AUC 0.7917 | best val 0.8155 @ep18 | EMA val 0.8065 | 49s (train 44s, eval 5s) | GPU max 54C | ETA<= 1.0h
+seed 101 epoch 25/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  25/100 | lr 9.05e-05 | train loss 0.0910 | val ROC-AUC 0.7958 | best val 0.8155 @ep18 | EMA val 0.8051 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 1.0h
+seed 101 epoch 26/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  26/100 | lr 8.95e-05 | train loss 0.0895 | val ROC-AUC 0.7966 | best val 0.8155 @ep18 | EMA val 0.8027 | 47s (train 43s, eval 5s) | GPU max 54C | ETA<= 1.0h
+seed 101 epoch 27/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  27/100 | lr 8.84e-05 | train loss 0.0885 | val ROC-AUC 0.8151 | best val 0.8155 @ep18 | EMA val 0.8016 | 48s (train 43s, eval 5s) | GPU max 53C | ETA<= 1.0h
+seed 101 epoch 28/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  28/100 | lr 8.73e-05 | train loss 0.0864 | val ROC-AUC 0.7934 | best val 0.8155 @ep18 | EMA val 0.8042 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 1.0h
+seed 101 epoch 29/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  29/100 | lr 8.62e-05 | train loss 0.0860 | val ROC-AUC 0.8048 | best val 0.8155 @ep18 | EMA val 0.8049 | 48s (train 43s, eval 5s) | GPU max 53C | ETA<= 0.9h
+seed 101 epoch 30/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  30/100 | lr 8.51e-05 | train loss 0.0844 | val ROC-AUC 0.8225 | best val 0.8225 @ep30 | EMA val 0.8042 | 48s (train 43s, eval 5s) | GPU max 53C | ETA<= 0.9h
+seed 101 epoch 31/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  31/100 | lr 8.39e-05 | train loss 0.0848 | val ROC-AUC 0.8155 | best val 0.8225 @ep30 | EMA val 0.8058 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.9h
+seed 101 epoch 32/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  32/100 | lr 8.26e-05 | train loss 0.0824 | val ROC-AUC 0.7908 | best val 0.8225 @ep30 | EMA val 0.8092 | 49s (train 44s, eval 4s) | GPU max 53C | ETA<= 0.9h
+seed 101 epoch 33/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  33/100 | lr 8.14e-05 | train loss 0.0823 | val ROC-AUC 0.8085 | best val 0.8225 @ep30 | EMA val 0.8095 | 48s (train 43s, eval 5s) | GPU max 53C | ETA<= 0.9h
+seed 101 epoch 34/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  34/100 | lr 8.01e-05 | train loss 0.0793 | val ROC-AUC 0.8119 | best val 0.8225 @ep30 | EMA val 0.8097 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.9h
+seed 101 epoch 35/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  35/100 | lr 7.87e-05 | train loss 0.0792 | val ROC-AUC 0.7955 | best val 0.8225 @ep30 | EMA val 0.8102 | 48s (train 43s, eval 5s) | GPU max 53C | ETA<= 0.9h
+seed 101 epoch 36/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  36/100 | lr 7.73e-05 | train loss 0.0787 | val ROC-AUC 0.8068 | best val 0.8225 @ep30 | EMA val 0.8091 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.9h
+seed 101 epoch 37/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  37/100 | lr 7.59e-05 | train loss 0.0766 | val ROC-AUC 0.8020 | best val 0.8225 @ep30 | EMA val 0.8098 | 48s (train 44s, eval 5s) | GPU max 54C | ETA<= 0.8h
+seed 101 epoch 38/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  38/100 | lr 7.45e-05 | train loss 0.0758 | val ROC-AUC 0.7998 | best val 0.8225 @ep30 | EMA val 0.8111 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.8h
+seed 101 epoch 39/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  39/100 | lr 7.31e-05 | train loss 0.0741 | val ROC-AUC 0.8029 | best val 0.8225 @ep30 | EMA val 0.8091 | 48s (train 44s, eval 4s) | GPU max 53C | ETA<= 0.8h
+seed 101 epoch 40/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  40/100 | lr 7.16e-05 | train loss 0.0748 | val ROC-AUC 0.7941 | best val 0.8225 @ep30 | EMA val 0.8067 | 48s (train 44s, eval 4s) | GPU max 53C | ETA<= 0.8h
+seed 101 epoch 41/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  41/100 | lr 7.01e-05 | train loss 0.0729 | val ROC-AUC 0.8097 | best val 0.8225 @ep30 | EMA val 0.8076 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.8h
+seed 101 epoch 42/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  42/100 | lr 6.86e-05 | train loss 0.0702 | val ROC-AUC 0.7838 | best val 0.8225 @ep30 | EMA val 0.8094 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.8h
+seed 101 epoch 43/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  43/100 | lr 6.70e-05 | train loss 0.0704 | val ROC-AUC 0.8039 | best val 0.8225 @ep30 | EMA val 0.8095 | 48s (train 43s, eval 5s) | GPU max 53C | ETA<= 0.8h
+seed 101 epoch 44/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  44/100 | lr 6.55e-05 | train loss 0.0694 | val ROC-AUC 0.7927 | best val 0.8225 @ep30 | EMA val 0.8105 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.7h
+seed 101 epoch 45/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  45/100 | lr 6.39e-05 | train loss 0.0695 | val ROC-AUC 0.8201 | best val 0.8225 @ep30 | EMA val 0.8104 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.7h
+seed 101 epoch 46/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  46/100 | lr 6.23e-05 | train loss 0.0657 | val ROC-AUC 0.8056 | best val 0.8225 @ep30 | EMA val 0.8106 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.7h
+seed 101 epoch 47/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  47/100 | lr 6.07e-05 | train loss 0.0655 | val ROC-AUC 0.7977 | best val 0.8225 @ep30 | EMA val 0.8081 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.7h
+seed 101 epoch 48/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  48/100 | lr 5.90e-05 | train loss 0.0668 | val ROC-AUC 0.7955 | best val 0.8225 @ep30 | EMA val 0.8069 | 48s (train 43s, eval 5s) | GPU max 53C | ETA<= 0.7h
+seed 101 epoch 49/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  49/100 | lr 5.74e-05 | train loss 0.0635 | val ROC-AUC 0.7926 | best val 0.8225 @ep30 | EMA val 0.8058 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.7h
+seed 101 epoch 50/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  50/100 | lr 5.58e-05 | train loss 0.0633 | val ROC-AUC 0.8126 | best val 0.8225 @ep30 | EMA val 0.8056 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.7h
+seed 101 epoch 51/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  51/100 | lr 5.41e-05 | train loss 0.0632 | val ROC-AUC 0.7860 | best val 0.8225 @ep30 | EMA val 0.8048 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.7h
+seed 101 epoch 52/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  52/100 | lr 5.25e-05 | train loss 0.0612 | val ROC-AUC 0.7963 | best val 0.8225 @ep30 | EMA val 0.8018 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.6h
+seed 101 epoch 53/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  53/100 | lr 5.08e-05 | train loss 0.0614 | val ROC-AUC 0.8034 | best val 0.8225 @ep30 | EMA val 0.8028 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.6h
+seed 101 epoch 54/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  54/100 | lr 4.92e-05 | train loss 0.0621 | val ROC-AUC 0.8169 | best val 0.8225 @ep30 | EMA val 0.8032 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.6h
+seed 101 epoch 55/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  55/100 | lr 4.75e-05 | train loss 0.0602 | val ROC-AUC 0.7961 | best val 0.8225 @ep30 | EMA val 0.8038 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.6h
+seed 101 epoch 56/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  56/100 | lr 4.59e-05 | train loss 0.0581 | val ROC-AUC 0.7876 | best val 0.8225 @ep30 | EMA val 0.8028 | 48s (train 43s, eval 5s) | GPU max 53C | ETA<= 0.6h
+seed 101 epoch 57/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  57/100 | lr 4.42e-05 | train loss 0.0586 | val ROC-AUC 0.7861 | best val 0.8225 @ep30 | EMA val 0.8019 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.6h
+seed 101 epoch 58/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  58/100 | lr 4.26e-05 | train loss 0.0561 | val ROC-AUC 0.7973 | best val 0.8225 @ep30 | EMA val 0.8006 | 48s (train 43s, eval 5s) | GPU max 53C | ETA<= 0.6h
+seed 101 epoch 59/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  59/100 | lr 4.10e-05 | train loss 0.0541 | val ROC-AUC 0.7908 | best val 0.8225 @ep30 | EMA val 0.8000 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.5h
+seed 101 epoch 60/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  60/100 | lr 3.93e-05 | train loss 0.0561 | val ROC-AUC 0.7979 | best val 0.8225 @ep30 | EMA val 0.7996 | 48s (train 43s, eval 5s) | GPU max 53C | ETA<= 0.5h
+seed 101 epoch 61/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  61/100 | lr 3.77e-05 | train loss 0.0565 | val ROC-AUC 0.8090 | best val 0.8225 @ep30 | EMA val 0.8014 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.5h
+seed 101 epoch 62/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  62/100 | lr 3.61e-05 | train loss 0.0519 | val ROC-AUC 0.8013 | best val 0.8225 @ep30 | EMA val 0.8018 | 48s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.5h
+seed 101 epoch 63/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  63/100 | lr 3.45e-05 | train loss 0.0535 | val ROC-AUC 0.7983 | best val 0.8225 @ep30 | EMA val 0.8020 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.5h
+seed 101 epoch 64/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  64/100 | lr 3.30e-05 | train loss 0.0519 | val ROC-AUC 0.7906 | best val 0.8225 @ep30 | EMA val 0.8019 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.5h
+seed 101 epoch 65/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  65/100 | lr 3.14e-05 | train loss 0.0527 | val ROC-AUC 0.8124 | best val 0.8225 @ep30 | EMA val 0.8025 | 48s (train 43s, eval 4s) | GPU max 53C | ETA<= 0.5h
+seed 101 epoch 66/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  66/100 | lr 2.99e-05 | train loss 0.0495 | val ROC-AUC 0.7851 | best val 0.8225 @ep30 | EMA val 0.8030 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.5h
+seed 101 epoch 67/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  67/100 | lr 2.84e-05 | train loss 0.0488 | val ROC-AUC 0.7925 | best val 0.8225 @ep30 | EMA val 0.8030 | 48s (train 43s, eval 5s) | GPU max 53C | ETA<= 0.4h
+seed 101 epoch 68/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  68/100 | lr 2.69e-05 | train loss 0.0501 | val ROC-AUC 0.8109 | best val 0.8225 @ep30 | EMA val 0.8021 | 48s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.4h
+seed 101 epoch 69/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  69/100 | lr 2.55e-05 | train loss 0.0508 | val ROC-AUC 0.7928 | best val 0.8225 @ep30 | EMA val 0.8032 | 48s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.4h
+seed 101 epoch 70/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  70/100 | lr 2.41e-05 | train loss 0.0508 | val ROC-AUC 0.7836 | best val 0.8225 @ep30 | EMA val 0.8007 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.4h
+seed 101 epoch 71/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  71/100 | lr 2.27e-05 | train loss 0.0483 | val ROC-AUC 0.7973 | best val 0.8225 @ep30 | EMA val 0.7998 | 48s (train 43s, eval 5s) | GPU max 53C | ETA<= 0.4h
+seed 101 epoch 72/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  72/100 | lr 2.13e-05 | train loss 0.0477 | val ROC-AUC 0.8007 | best val 0.8225 @ep30 | EMA val 0.7996 | 48s (train 43s, eval 5s) | GPU max 53C | ETA<= 0.4h
+seed 101 epoch 73/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  73/100 | lr 1.99e-05 | train loss 0.0474 | val ROC-AUC 0.7993 | best val 0.8225 @ep30 | EMA val 0.8001 | 48s (train 43s, eval 5s) | GPU max 53C | ETA<= 0.4h
+seed 101 epoch 74/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  74/100 | lr 1.86e-05 | train loss 0.0465 | val ROC-AUC 0.7992 | best val 0.8225 @ep30 | EMA val 0.8002 | 48s (train 43s, eval 5s) | GPU max 53C | ETA<= 0.3h
+seed 101 epoch 75/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  75/100 | lr 1.74e-05 | train loss 0.0483 | val ROC-AUC 0.7897 | best val 0.8225 @ep30 | EMA val 0.7997 | 48s (train 43s, eval 5s) | GPU max 53C | ETA<= 0.3h
+seed 101 epoch 76/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  76/100 | lr 1.61e-05 | train loss 0.0451 | val ROC-AUC 0.7983 | best val 0.8225 @ep30 | EMA val 0.7989 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.3h
+seed 101 epoch 77/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  77/100 | lr 1.49e-05 | train loss 0.0447 | val ROC-AUC 0.7926 | best val 0.8225 @ep30 | EMA val 0.7984 | 47s (train 43s, eval 5s) | GPU max 53C | ETA<= 0.3h
+seed 101 epoch 78/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  78/100 | lr 1.38e-05 | train loss 0.0451 | val ROC-AUC 0.7932 | best val 0.8225 @ep30 | EMA val 0.7977 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.3h
+seed 101 epoch 79/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  79/100 | lr 1.27e-05 | train loss 0.0452 | val ROC-AUC 0.7987 | best val 0.8225 @ep30 | EMA val 0.7976 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.3h
+seed 101 epoch 80/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  80/100 | lr 1.16e-05 | train loss 0.0448 | val ROC-AUC 0.8003 | best val 0.8225 @ep30 | EMA val 0.7983 | 48s (train 43s, eval 5s) | GPU max 53C | ETA<= 0.3h
+seed 101 epoch 81/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  81/100 | lr 1.05e-05 | train loss 0.0453 | val ROC-AUC 0.8004 | best val 0.8225 @ep30 | EMA val 0.7986 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.3h
+seed 101 epoch 82/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  82/100 | lr 9.55e-06 | train loss 0.0432 | val ROC-AUC 0.7966 | best val 0.8225 @ep30 | EMA val 0.7985 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.2h
+seed 101 epoch 83/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  83/100 | lr 8.60e-06 | train loss 0.0452 | val ROC-AUC 0.7973 | best val 0.8225 @ep30 | EMA val 0.7976 | 48s (train 43s, eval 5s) | GPU max 52C | ETA<= 0.2h
+seed 101 epoch 84/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  84/100 | lr 7.70e-06 | train loss 0.0422 | val ROC-AUC 0.7960 | best val 0.8225 @ep30 | EMA val 0.7967 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.2h
+seed 101 epoch 85/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  85/100 | lr 6.84e-06 | train loss 0.0436 | val ROC-AUC 0.7980 | best val 0.8225 @ep30 | EMA val 0.7968 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.2h
+seed 101 epoch 86/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  86/100 | lr 6.03e-06 | train loss 0.0421 | val ROC-AUC 0.7959 | best val 0.8225 @ep30 | EMA val 0.7973 | 48s (train 44s, eval 4s) | GPU max 53C | ETA<= 0.2h
+seed 101 epoch 87/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  87/100 | lr 5.26e-06 | train loss 0.0419 | val ROC-AUC 0.7980 | best val 0.8225 @ep30 | EMA val 0.7974 | 48s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.2h
+seed 101 epoch 88/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  88/100 | lr 4.55e-06 | train loss 0.0419 | val ROC-AUC 0.7928 | best val 0.8225 @ep30 | EMA val 0.7972 | 48s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.2h
+seed 101 epoch 89/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  89/100 | lr 3.89e-06 | train loss 0.0414 | val ROC-AUC 0.7928 | best val 0.8225 @ep30 | EMA val 0.7969 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.1h
+seed 101 epoch 90/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  90/100 | lr 3.27e-06 | train loss 0.0413 | val ROC-AUC 0.7962 | best val 0.8225 @ep30 | EMA val 0.7962 | 48s (train 43s, eval 5s) | GPU max 53C | ETA<= 0.1h
+seed 101 epoch 91/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  91/100 | lr 2.71e-06 | train loss 0.0404 | val ROC-AUC 0.7931 | best val 0.8225 @ep30 | EMA val 0.7953 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.1h
+seed 101 epoch 92/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  92/100 | lr 2.20e-06 | train loss 0.0405 | val ROC-AUC 0.7921 | best val 0.8225 @ep30 | EMA val 0.7948 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.1h
+seed 101 epoch 93/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  93/100 | lr 1.74e-06 | train loss 0.0414 | val ROC-AUC 0.7951 | best val 0.8225 @ep30 | EMA val 0.7946 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.1h
+seed 101 epoch 94/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  94/100 | lr 1.33e-06 | train loss 0.0420 | val ROC-AUC 0.7935 | best val 0.8225 @ep30 | EMA val 0.7945 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.1h
+seed 101 epoch 95/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  95/100 | lr 9.81e-07 | train loss 0.0434 | val ROC-AUC 0.7925 | best val 0.8225 @ep30 | EMA val 0.7942 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.1h
+seed 101 epoch 96/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  96/100 | lr 6.82e-07 | train loss 0.0396 | val ROC-AUC 0.7868 | best val 0.8225 @ep30 | EMA val 0.7940 | 48s (train 43s, eval 5s) | GPU max 53C | ETA<= 0.1h
+seed 101 epoch 97/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  97/100 | lr 4.37e-07 | train loss 0.0402 | val ROC-AUC 0.7959 | best val 0.8225 @ep30 | EMA val 0.7938 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.0h
+seed 101 epoch 98/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  98/100 | lr 2.46e-07 | train loss 0.0406 | val ROC-AUC 0.7890 | best val 0.8225 @ep30 | EMA val 0.7936 | 49s (train 44s, eval 4s) | GPU max 53C | ETA<= 0.0h
+seed 101 epoch 99/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch  99/100 | lr 1.09e-07 | train loss 0.0409 | val ROC-AUC 0.7972 | best val 0.8225 @ep30 | EMA val 0.7935 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.0h
+seed 101 epoch 100/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 101] epoch 100/100 | lr 2.73e-08 | train loss 0.0408 | val ROC-AUC 0.7932 | best val 0.8225 @ep30 | EMA val 0.7934 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.0h
+[seed 101] FINAL TEST (evaluated once): raw epoch 30 val 0.8225 test 0.7840 | EMA epoch 38 val 0.8111 test 0.7927 (ROC-AUC, higher is better)
+[seed 202] new run | params 558,673 | steps/epoch 1029 | GPS (plain) + EMA [arm GPS_ema], 100 epochs | protocol v2_test_once
+seed 202 epoch 1/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch   1/100 | lr 1.00e-10 | train loss 0.7039 | val ROC-AUC 0.5836 | best val 0.5836 @ep1 | EMA val 0.5831 | 48s (train 44s, eval 5s) | GPU max 52C | ETA<= 1.3h
+seed 202 epoch 2/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch   2/100 | lr 2.00e-05 | train loss 0.4806 | val ROC-AUC 0.5875 | best val 0.5875 @ep2 | EMA val 0.5538 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 1.3h
+seed 202 epoch 3/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch   3/100 | lr 4.00e-05 | train loss 0.2034 | val ROC-AUC 0.6746 | best val 0.6746 @ep3 | EMA val 0.6583 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 1.3h
+seed 202 epoch 4/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch   4/100 | lr 6.00e-05 | train loss 0.1556 | val ROC-AUC 0.6915 | best val 0.6915 @ep4 | EMA val 0.7110 | 49s (train 45s, eval 5s) | GPU max 52C | ETA<= 1.3h
+seed 202 epoch 5/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch   5/100 | lr 8.00e-05 | train loss 0.1445 | val ROC-AUC 0.7442 | best val 0.7442 @ep5 | EMA val 0.7385 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 1.3h
+seed 202 epoch 6/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch   6/100 | lr 1.00e-04 | train loss 0.1378 | val ROC-AUC 0.7666 | best val 0.7666 @ep6 | EMA val 0.7637 | 48s (train 44s, eval 5s) | GPU max 52C | ETA<= 1.3h
+seed 202 epoch 7/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch   7/100 | lr 1.00e-04 | train loss 0.1303 | val ROC-AUC 0.7730 | best val 0.7730 @ep7 | EMA val 0.7784 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 1.3h
+seed 202 epoch 8/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch   8/100 | lr 9.99e-05 | train loss 0.1273 | val ROC-AUC 0.7469 | best val 0.7730 @ep7 | EMA val 0.7796 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 1.2h
+seed 202 epoch 9/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch   9/100 | lr 9.98e-05 | train loss 0.1225 | val ROC-AUC 0.7724 | best val 0.7730 @ep7 | EMA val 0.7867 | 48s (train 44s, eval 5s) | GPU max 52C | ETA<= 1.2h
+seed 202 epoch 10/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  10/100 | lr 9.96e-05 | train loss 0.1189 | val ROC-AUC 0.7812 | best val 0.7812 @ep10 | EMA val 0.7897 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 1.2h
+seed 202 epoch 11/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  11/100 | lr 9.93e-05 | train loss 0.1160 | val ROC-AUC 0.7818 | best val 0.7818 @ep11 | EMA val 0.7988 | 48s (train 44s, eval 5s) | GPU max 52C | ETA<= 1.2h
+seed 202 epoch 12/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  12/100 | lr 9.90e-05 | train loss 0.1127 | val ROC-AUC 0.7783 | best val 0.7818 @ep11 | EMA val 0.7998 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 1.2h
+seed 202 epoch 13/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  13/100 | lr 9.87e-05 | train loss 0.1118 | val ROC-AUC 0.7948 | best val 0.7948 @ep13 | EMA val 0.8027 | 49s (train 45s, eval 5s) | GPU max 52C | ETA<= 1.2h
+seed 202 epoch 14/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  14/100 | lr 9.83e-05 | train loss 0.1090 | val ROC-AUC 0.8042 | best val 0.8042 @ep14 | EMA val 0.8034 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 1.2h
+seed 202 epoch 15/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  15/100 | lr 9.78e-05 | train loss 0.1080 | val ROC-AUC 0.8166 | best val 0.8166 @ep15 | EMA val 0.8078 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 1.1h
+seed 202 epoch 16/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  16/100 | lr 9.73e-05 | train loss 0.1051 | val ROC-AUC 0.7986 | best val 0.8166 @ep15 | EMA val 0.8085 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 1.1h
+seed 202 epoch 17/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  17/100 | lr 9.67e-05 | train loss 0.1042 | val ROC-AUC 0.7664 | best val 0.8166 @ep15 | EMA val 0.8028 | 48s (train 44s, eval 4s) | GPU max 53C | ETA<= 1.1h
+seed 202 epoch 18/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  18/100 | lr 9.61e-05 | train loss 0.1024 | val ROC-AUC 0.7811 | best val 0.8166 @ep15 | EMA val 0.8011 | 48s (train 44s, eval 5s) | GPU max 52C | ETA<= 1.1h
+seed 202 epoch 19/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  19/100 | lr 9.55e-05 | train loss 0.0997 | val ROC-AUC 0.7998 | best val 0.8166 @ep15 | EMA val 0.8033 | 49s (train 45s, eval 5s) | GPU max 53C | ETA<= 1.1h
+seed 202 epoch 20/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  20/100 | lr 9.47e-05 | train loss 0.0992 | val ROC-AUC 0.8034 | best val 0.8166 @ep15 | EMA val 0.8057 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 1.1h
+seed 202 epoch 21/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  21/100 | lr 9.40e-05 | train loss 0.0977 | val ROC-AUC 0.7994 | best val 0.8166 @ep15 | EMA val 0.8043 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 1.1h
+seed 202 epoch 22/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  22/100 | lr 9.32e-05 | train loss 0.0973 | val ROC-AUC 0.8009 | best val 0.8166 @ep15 | EMA val 0.8023 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 1.1h
+seed 202 epoch 23/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  23/100 | lr 9.23e-05 | train loss 0.0944 | val ROC-AUC 0.7725 | best val 0.8166 @ep15 | EMA val 0.8038 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 1.0h
+seed 202 epoch 24/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  24/100 | lr 9.14e-05 | train loss 0.0934 | val ROC-AUC 0.7874 | best val 0.8166 @ep15 | EMA val 0.8029 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 1.0h
+seed 202 epoch 25/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  25/100 | lr 9.05e-05 | train loss 0.0904 | val ROC-AUC 0.7811 | best val 0.8166 @ep15 | EMA val 0.8029 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 1.0h
+seed 202 epoch 26/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  26/100 | lr 8.95e-05 | train loss 0.0911 | val ROC-AUC 0.7993 | best val 0.8166 @ep15 | EMA val 0.8000 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 1.0h
+seed 202 epoch 27/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  27/100 | lr 8.84e-05 | train loss 0.0888 | val ROC-AUC 0.7843 | best val 0.8166 @ep15 | EMA val 0.7997 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 1.0h
+seed 202 epoch 28/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  28/100 | lr 8.73e-05 | train loss 0.0875 | val ROC-AUC 0.7955 | best val 0.8166 @ep15 | EMA val 0.7991 | 48s (train 43s, eval 5s) | GPU max 52C | ETA<= 1.0h
+seed 202 epoch 29/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  29/100 | lr 8.62e-05 | train loss 0.0873 | val ROC-AUC 0.7990 | best val 0.8166 @ep15 | EMA val 0.7977 | 48s (train 44s, eval 5s) | GPU max 52C | ETA<= 1.0h
+seed 202 epoch 30/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  30/100 | lr 8.51e-05 | train loss 0.0863 | val ROC-AUC 0.7993 | best val 0.8166 @ep15 | EMA val 0.7955 | 48s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.9h
+seed 202 epoch 31/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  31/100 | lr 8.39e-05 | train loss 0.0822 | val ROC-AUC 0.7539 | best val 0.8166 @ep15 | EMA val 0.7957 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.9h
+seed 202 epoch 32/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  32/100 | lr 8.26e-05 | train loss 0.0836 | val ROC-AUC 0.7896 | best val 0.8166 @ep15 | EMA val 0.7941 | 48s (train 43s, eval 5s) | GPU max 53C | ETA<= 0.9h
+seed 202 epoch 33/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  33/100 | lr 8.14e-05 | train loss 0.0799 | val ROC-AUC 0.7933 | best val 0.8166 @ep15 | EMA val 0.7926 | 48s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.9h
+seed 202 epoch 34/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  34/100 | lr 8.01e-05 | train loss 0.0804 | val ROC-AUC 0.8076 | best val 0.8166 @ep15 | EMA val 0.7954 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.9h
+seed 202 epoch 35/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  35/100 | lr 7.87e-05 | train loss 0.0794 | val ROC-AUC 0.7776 | best val 0.8166 @ep15 | EMA val 0.7990 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.9h
+seed 202 epoch 36/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  36/100 | lr 7.73e-05 | train loss 0.0762 | val ROC-AUC 0.8050 | best val 0.8166 @ep15 | EMA val 0.7995 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.9h
+seed 202 epoch 37/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  37/100 | lr 7.59e-05 | train loss 0.0779 | val ROC-AUC 0.7616 | best val 0.8166 @ep15 | EMA val 0.7963 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.9h
+seed 202 epoch 38/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  38/100 | lr 7.45e-05 | train loss 0.0753 | val ROC-AUC 0.7828 | best val 0.8166 @ep15 | EMA val 0.7941 | 48s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.8h
+seed 202 epoch 39/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  39/100 | lr 7.31e-05 | train loss 0.0754 | val ROC-AUC 0.7646 | best val 0.8166 @ep15 | EMA val 0.7912 | 48s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.8h
+seed 202 epoch 40/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  40/100 | lr 7.16e-05 | train loss 0.0727 | val ROC-AUC 0.7861 | best val 0.8166 @ep15 | EMA val 0.7899 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.8h
+seed 202 epoch 41/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  41/100 | lr 7.01e-05 | train loss 0.0715 | val ROC-AUC 0.7885 | best val 0.8166 @ep15 | EMA val 0.7893 | 48s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.8h
+seed 202 epoch 42/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  42/100 | lr 6.86e-05 | train loss 0.0711 | val ROC-AUC 0.7822 | best val 0.8166 @ep15 | EMA val 0.7894 | 48s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.8h
+seed 202 epoch 43/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  43/100 | lr 6.70e-05 | train loss 0.0726 | val ROC-AUC 0.7755 | best val 0.8166 @ep15 | EMA val 0.7887 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.8h
+seed 202 epoch 44/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  44/100 | lr 6.55e-05 | train loss 0.0680 | val ROC-AUC 0.7873 | best val 0.8166 @ep15 | EMA val 0.7894 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.8h
+seed 202 epoch 45/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  45/100 | lr 6.39e-05 | train loss 0.0681 | val ROC-AUC 0.7945 | best val 0.8166 @ep15 | EMA val 0.7901 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.7h
+seed 202 epoch 46/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  46/100 | lr 6.23e-05 | train loss 0.0685 | val ROC-AUC 0.7846 | best val 0.8166 @ep15 | EMA val 0.7940 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.7h
+seed 202 epoch 47/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  47/100 | lr 6.07e-05 | train loss 0.0660 | val ROC-AUC 0.7878 | best val 0.8166 @ep15 | EMA val 0.7947 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.7h
+seed 202 epoch 48/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  48/100 | lr 5.90e-05 | train loss 0.0659 | val ROC-AUC 0.7903 | best val 0.8166 @ep15 | EMA val 0.7944 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.7h
+seed 202 epoch 49/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  49/100 | lr 5.74e-05 | train loss 0.0664 | val ROC-AUC 0.7874 | best val 0.8166 @ep15 | EMA val 0.7920 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.7h
+seed 202 epoch 50/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  50/100 | lr 5.58e-05 | train loss 0.0663 | val ROC-AUC 0.7760 | best val 0.8166 @ep15 | EMA val 0.7916 | 48s (train 43s, eval 5s) | GPU max 52C | ETA<= 0.7h
+seed 202 epoch 51/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  51/100 | lr 5.41e-05 | train loss 0.0631 | val ROC-AUC 0.7922 | best val 0.8166 @ep15 | EMA val 0.7912 | 48s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.7h
+seed 202 epoch 52/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  52/100 | lr 5.25e-05 | train loss 0.0608 | val ROC-AUC 0.7875 | best val 0.8166 @ep15 | EMA val 0.7914 | 48s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.6h
+seed 202 epoch 53/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  53/100 | lr 5.08e-05 | train loss 0.0629 | val ROC-AUC 0.7815 | best val 0.8166 @ep15 | EMA val 0.7914 | 48s (train 43s, eval 5s) | GPU max 53C | ETA<= 0.6h
+seed 202 epoch 54/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  54/100 | lr 4.92e-05 | train loss 0.0604 | val ROC-AUC 0.7617 | best val 0.8166 @ep15 | EMA val 0.7891 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.6h
+seed 202 epoch 55/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  55/100 | lr 4.75e-05 | train loss 0.0608 | val ROC-AUC 0.7766 | best val 0.8166 @ep15 | EMA val 0.7890 | 48s (train 43s, eval 5s) | GPU max 54C | ETA<= 0.6h
+seed 202 epoch 56/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  56/100 | lr 4.59e-05 | train loss 0.0589 | val ROC-AUC 0.7885 | best val 0.8166 @ep15 | EMA val 0.7894 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.6h
+seed 202 epoch 57/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  57/100 | lr 4.42e-05 | train loss 0.0581 | val ROC-AUC 0.7941 | best val 0.8166 @ep15 | EMA val 0.7897 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.6h
+seed 202 epoch 58/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  58/100 | lr 4.26e-05 | train loss 0.0568 | val ROC-AUC 0.7916 | best val 0.8166 @ep15 | EMA val 0.7915 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.6h
+seed 202 epoch 59/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  59/100 | lr 4.10e-05 | train loss 0.0578 | val ROC-AUC 0.7732 | best val 0.8166 @ep15 | EMA val 0.7908 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.6h
+seed 202 epoch 60/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  60/100 | lr 3.93e-05 | train loss 0.0563 | val ROC-AUC 0.7876 | best val 0.8166 @ep15 | EMA val 0.7901 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.5h
+seed 202 epoch 61/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  61/100 | lr 3.77e-05 | train loss 0.0533 | val ROC-AUC 0.8007 | best val 0.8166 @ep15 | EMA val 0.7903 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.5h
+seed 202 epoch 62/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  62/100 | lr 3.61e-05 | train loss 0.0555 | val ROC-AUC 0.7961 | best val 0.8166 @ep15 | EMA val 0.7913 | 49s (train 45s, eval 5s) | GPU max 52C | ETA<= 0.5h
+seed 202 epoch 63/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  63/100 | lr 3.45e-05 | train loss 0.0526 | val ROC-AUC 0.7951 | best val 0.8166 @ep15 | EMA val 0.7925 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.5h
+seed 202 epoch 64/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  64/100 | lr 3.30e-05 | train loss 0.0502 | val ROC-AUC 0.7945 | best val 0.8166 @ep15 | EMA val 0.7928 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.5h
+seed 202 epoch 65/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  65/100 | lr 3.14e-05 | train loss 0.0517 | val ROC-AUC 0.7838 | best val 0.8166 @ep15 | EMA val 0.7929 | 48s (train 44s, eval 4s) | GPU max 53C | ETA<= 0.5h
+seed 202 epoch 66/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  66/100 | lr 2.99e-05 | train loss 0.0534 | val ROC-AUC 0.7853 | best val 0.8166 @ep15 | EMA val 0.7926 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.5h
+seed 202 epoch 67/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  67/100 | lr 2.84e-05 | train loss 0.0506 | val ROC-AUC 0.7899 | best val 0.8166 @ep15 | EMA val 0.7919 | 48s (train 43s, eval 5s) | GPU max 53C | ETA<= 0.4h
+seed 202 epoch 68/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  68/100 | lr 2.69e-05 | train loss 0.0503 | val ROC-AUC 0.7805 | best val 0.8166 @ep15 | EMA val 0.7914 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.4h
+seed 202 epoch 69/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  69/100 | lr 2.55e-05 | train loss 0.0522 | val ROC-AUC 0.7922 | best val 0.8166 @ep15 | EMA val 0.7913 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.4h
+seed 202 epoch 70/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  70/100 | lr 2.41e-05 | train loss 0.0524 | val ROC-AUC 0.7955 | best val 0.8166 @ep15 | EMA val 0.7910 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.4h
+seed 202 epoch 71/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  71/100 | lr 2.27e-05 | train loss 0.0474 | val ROC-AUC 0.7838 | best val 0.8166 @ep15 | EMA val 0.7913 | 48s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.4h
+seed 202 epoch 72/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  72/100 | lr 2.13e-05 | train loss 0.0494 | val ROC-AUC 0.7955 | best val 0.8166 @ep15 | EMA val 0.7914 | 49s (train 45s, eval 5s) | GPU max 52C | ETA<= 0.4h
+seed 202 epoch 73/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  73/100 | lr 1.99e-05 | train loss 0.0469 | val ROC-AUC 0.7868 | best val 0.8166 @ep15 | EMA val 0.7918 | 49s (train 44s, eval 4s) | GPU max 52C | ETA<= 0.4h
+seed 202 epoch 74/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  74/100 | lr 1.86e-05 | train loss 0.0469 | val ROC-AUC 0.7833 | best val 0.8166 @ep15 | EMA val 0.7919 | 48s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.4h
+seed 202 epoch 75/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  75/100 | lr 1.74e-05 | train loss 0.0472 | val ROC-AUC 0.7839 | best val 0.8166 @ep15 | EMA val 0.7903 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.3h
+seed 202 epoch 76/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  76/100 | lr 1.61e-05 | train loss 0.0472 | val ROC-AUC 0.7834 | best val 0.8166 @ep15 | EMA val 0.7887 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.3h
+seed 202 epoch 77/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  77/100 | lr 1.49e-05 | train loss 0.0454 | val ROC-AUC 0.7873 | best val 0.8166 @ep15 | EMA val 0.7877 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.3h
+seed 202 epoch 78/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  78/100 | lr 1.38e-05 | train loss 0.0451 | val ROC-AUC 0.7734 | best val 0.8166 @ep15 | EMA val 0.7867 | 48s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.3h
+seed 202 epoch 79/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  79/100 | lr 1.27e-05 | train loss 0.0431 | val ROC-AUC 0.7784 | best val 0.8166 @ep15 | EMA val 0.7858 | 48s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.3h
+seed 202 epoch 80/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  80/100 | lr 1.16e-05 | train loss 0.0442 | val ROC-AUC 0.7888 | best val 0.8166 @ep15 | EMA val 0.7855 | 48s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.3h
+seed 202 epoch 81/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  81/100 | lr 1.05e-05 | train loss 0.0449 | val ROC-AUC 0.7820 | best val 0.8166 @ep15 | EMA val 0.7854 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.3h
+seed 202 epoch 82/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  82/100 | lr 9.55e-06 | train loss 0.0455 | val ROC-AUC 0.7929 | best val 0.8166 @ep15 | EMA val 0.7863 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.2h
+seed 202 epoch 83/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  83/100 | lr 8.60e-06 | train loss 0.0429 | val ROC-AUC 0.7825 | best val 0.8166 @ep15 | EMA val 0.7869 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.2h
+seed 202 epoch 84/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  84/100 | lr 7.70e-06 | train loss 0.0447 | val ROC-AUC 0.7901 | best val 0.8166 @ep15 | EMA val 0.7869 | 48s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.2h
+seed 202 epoch 85/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  85/100 | lr 6.84e-06 | train loss 0.0451 | val ROC-AUC 0.7841 | best val 0.8166 @ep15 | EMA val 0.7873 | 48s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.2h
+seed 202 epoch 86/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  86/100 | lr 6.03e-06 | train loss 0.0446 | val ROC-AUC 0.7892 | best val 0.8166 @ep15 | EMA val 0.7872 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.2h
+seed 202 epoch 87/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  87/100 | lr 5.26e-06 | train loss 0.0427 | val ROC-AUC 0.7912 | best val 0.8166 @ep15 | EMA val 0.7878 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.2h
+seed 202 epoch 88/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  88/100 | lr 4.55e-06 | train loss 0.0437 | val ROC-AUC 0.7868 | best val 0.8166 @ep15 | EMA val 0.7881 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.2h
+seed 202 epoch 89/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  89/100 | lr 3.89e-06 | train loss 0.0419 | val ROC-AUC 0.7859 | best val 0.8166 @ep15 | EMA val 0.7875 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.1h
+seed 202 epoch 90/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  90/100 | lr 3.27e-06 | train loss 0.0422 | val ROC-AUC 0.7891 | best val 0.8166 @ep15 | EMA val 0.7870 | 48s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.1h
+seed 202 epoch 91/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  91/100 | lr 2.71e-06 | train loss 0.0417 | val ROC-AUC 0.7916 | best val 0.8166 @ep15 | EMA val 0.7867 | 49s (train 45s, eval 5s) | GPU max 52C | ETA<= 0.1h
+seed 202 epoch 92/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  92/100 | lr 2.20e-06 | train loss 0.0418 | val ROC-AUC 0.7850 | best val 0.8166 @ep15 | EMA val 0.7867 | 48s (train 43s, eval 5s) | GPU max 53C | ETA<= 0.1h
+seed 202 epoch 93/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  93/100 | lr 1.74e-06 | train loss 0.0417 | val ROC-AUC 0.7846 | best val 0.8166 @ep15 | EMA val 0.7866 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.1h
+seed 202 epoch 94/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  94/100 | lr 1.33e-06 | train loss 0.0429 | val ROC-AUC 0.7866 | best val 0.8166 @ep15 | EMA val 0.7866 | 48s (train 43s, eval 5s) | GPU max 53C | ETA<= 0.1h
+seed 202 epoch 95/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  95/100 | lr 9.81e-07 | train loss 0.0441 | val ROC-AUC 0.7866 | best val 0.8166 @ep15 | EMA val 0.7865 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.1h
+seed 202 epoch 96/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  96/100 | lr 6.82e-07 | train loss 0.0429 | val ROC-AUC 0.7879 | best val 0.8166 @ep15 | EMA val 0.7862 | 48s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.1h
+seed 202 epoch 97/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  97/100 | lr 4.37e-07 | train loss 0.0455 | val ROC-AUC 0.7874 | best val 0.8166 @ep15 | EMA val 0.7859 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.0h
+seed 202 epoch 98/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  98/100 | lr 2.46e-07 | train loss 0.0403 | val ROC-AUC 0.7878 | best val 0.8166 @ep15 | EMA val 0.7857 | 49s (train 45s, eval 5s) | GPU max 52C | ETA<= 0.0h
+seed 202 epoch 99/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch  99/100 | lr 1.09e-07 | train loss 0.0432 | val ROC-AUC 0.7831 | best val 0.8166 @ep15 | EMA val 0.7855 | 47s (train 43s, eval 5s) | GPU max 53C | ETA<= 0.0h
+seed 202 epoch 100/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 202] epoch 100/100 | lr 2.73e-08 | train loss 0.0430 | val ROC-AUC 0.7861 | best val 0.8166 @ep15 | EMA val 0.7854 | 48s (train 44s, eval 5s) | GPU max 54C | ETA<= 0.0h
+[seed 202] FINAL TEST (evaluated once): raw epoch 15 val 0.8166 test 0.7669 | EMA epoch 16 val 0.8085 test 0.7774 (ROC-AUC, higher is better)
+[seed 323] new run | params 558,673 | steps/epoch 1029 | GPS (plain) + EMA [arm GPS_ema], 100 epochs | protocol v2_test_once
+seed 323 epoch 1/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch   1/100 | lr 1.00e-10 | train loss 0.6694 | val ROC-AUC 0.5900 | best val 0.5900 @ep1 | EMA val 0.5969 | 49s (train 45s, eval 5s) | GPU max 53C | ETA<= 1.4h
+seed 323 epoch 2/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch   2/100 | lr 2.00e-05 | train loss 0.4481 | val ROC-AUC 0.6442 | best val 0.6442 @ep2 | EMA val 0.5978 | 48s (train 44s, eval 5s) | GPU max 52C | ETA<= 1.3h
+seed 323 epoch 3/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch   3/100 | lr 4.00e-05 | train loss 0.1807 | val ROC-AUC 0.6743 | best val 0.6743 @ep3 | EMA val 0.6911 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 1.3h
+seed 323 epoch 4/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch   4/100 | lr 6.00e-05 | train loss 0.1494 | val ROC-AUC 0.7303 | best val 0.7303 @ep4 | EMA val 0.7274 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 1.3h
+seed 323 epoch 5/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch   5/100 | lr 8.00e-05 | train loss 0.1420 | val ROC-AUC 0.7415 | best val 0.7415 @ep5 | EMA val 0.7477 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 1.3h
+seed 323 epoch 6/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch   6/100 | lr 1.00e-04 | train loss 0.1365 | val ROC-AUC 0.7529 | best val 0.7529 @ep6 | EMA val 0.7447 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 1.3h
+seed 323 epoch 7/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch   7/100 | lr 1.00e-04 | train loss 0.1305 | val ROC-AUC 0.7378 | best val 0.7529 @ep6 | EMA val 0.7452 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 1.3h
+seed 323 epoch 8/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch   8/100 | lr 9.99e-05 | train loss 0.1253 | val ROC-AUC 0.7428 | best val 0.7529 @ep6 | EMA val 0.7405 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 1.2h
+seed 323 epoch 9/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch   9/100 | lr 9.98e-05 | train loss 0.1215 | val ROC-AUC 0.7255 | best val 0.7529 @ep6 | EMA val 0.7489 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 1.2h
+seed 323 epoch 10/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  10/100 | lr 9.96e-05 | train loss 0.1179 | val ROC-AUC 0.7528 | best val 0.7529 @ep6 | EMA val 0.7555 | 49s (train 45s, eval 5s) | GPU max 53C | ETA<= 1.2h
+seed 323 epoch 11/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  11/100 | lr 9.93e-05 | train loss 0.1163 | val ROC-AUC 0.7566 | best val 0.7566 @ep11 | EMA val 0.7596 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 1.2h
+seed 323 epoch 12/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  12/100 | lr 9.90e-05 | train loss 0.1140 | val ROC-AUC 0.7629 | best val 0.7629 @ep12 | EMA val 0.7669 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 1.2h
+seed 323 epoch 13/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  13/100 | lr 9.87e-05 | train loss 0.1127 | val ROC-AUC 0.7794 | best val 0.7794 @ep13 | EMA val 0.7728 | 50s (train 45s, eval 5s) | GPU max 53C | ETA<= 1.2h
+seed 323 epoch 14/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  14/100 | lr 9.83e-05 | train loss 0.1093 | val ROC-AUC 0.7801 | best val 0.7801 @ep14 | EMA val 0.7858 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 1.2h
+seed 323 epoch 15/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  15/100 | lr 9.78e-05 | train loss 0.1075 | val ROC-AUC 0.7792 | best val 0.7801 @ep14 | EMA val 0.7909 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 1.2h
+seed 323 epoch 16/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  16/100 | lr 9.73e-05 | train loss 0.1071 | val ROC-AUC 0.7910 | best val 0.7910 @ep16 | EMA val 0.7874 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 1.1h
+seed 323 epoch 17/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  17/100 | lr 9.67e-05 | train loss 0.1052 | val ROC-AUC 0.7409 | best val 0.7910 @ep16 | EMA val 0.7886 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 1.1h
+seed 323 epoch 18/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  18/100 | lr 9.61e-05 | train loss 0.1030 | val ROC-AUC 0.7732 | best val 0.7910 @ep16 | EMA val 0.7890 | 49s (train 45s, eval 5s) | GPU max 52C | ETA<= 1.1h
+seed 323 epoch 19/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  19/100 | lr 9.55e-05 | train loss 0.1017 | val ROC-AUC 0.8040 | best val 0.8040 @ep19 | EMA val 0.7951 | 49s (train 45s, eval 5s) | GPU max 52C | ETA<= 1.1h
+seed 323 epoch 20/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  20/100 | lr 9.47e-05 | train loss 0.0990 | val ROC-AUC 0.7836 | best val 0.8040 @ep19 | EMA val 0.7984 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 1.1h
+seed 323 epoch 21/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  21/100 | lr 9.40e-05 | train loss 0.0980 | val ROC-AUC 0.7999 | best val 0.8040 @ep19 | EMA val 0.7994 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 1.1h
+seed 323 epoch 22/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  22/100 | lr 9.32e-05 | train loss 0.0970 | val ROC-AUC 0.8058 | best val 0.8058 @ep22 | EMA val 0.7986 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 1.1h
+seed 323 epoch 23/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  23/100 | lr 9.23e-05 | train loss 0.0950 | val ROC-AUC 0.7913 | best val 0.8058 @ep22 | EMA val 0.7983 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 1.0h
+seed 323 epoch 24/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  24/100 | lr 9.14e-05 | train loss 0.0940 | val ROC-AUC 0.8175 | best val 0.8175 @ep24 | EMA val 0.7980 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 1.0h
+seed 323 epoch 25/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  25/100 | lr 9.05e-05 | train loss 0.0930 | val ROC-AUC 0.7581 | best val 0.8175 @ep24 | EMA val 0.7961 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 1.0h
+seed 323 epoch 26/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  26/100 | lr 8.95e-05 | train loss 0.0909 | val ROC-AUC 0.7635 | best val 0.8175 @ep24 | EMA val 0.7946 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 1.0h
+seed 323 epoch 27/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  27/100 | lr 8.84e-05 | train loss 0.0902 | val ROC-AUC 0.7781 | best val 0.8175 @ep24 | EMA val 0.7941 | 48s (train 44s, eval 5s) | GPU max 52C | ETA<= 1.0h
+seed 323 epoch 28/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  28/100 | lr 8.73e-05 | train loss 0.0882 | val ROC-AUC 0.7858 | best val 0.8175 @ep24 | EMA val 0.7977 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 1.0h
+seed 323 epoch 29/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  29/100 | lr 8.62e-05 | train loss 0.0875 | val ROC-AUC 0.7643 | best val 0.8175 @ep24 | EMA val 0.7973 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 1.0h
+seed 323 epoch 30/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  30/100 | lr 8.51e-05 | train loss 0.0855 | val ROC-AUC 0.7836 | best val 0.8175 @ep24 | EMA val 0.7973 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.9h
+seed 323 epoch 31/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  31/100 | lr 8.39e-05 | train loss 0.0852 | val ROC-AUC 0.8017 | best val 0.8175 @ep24 | EMA val 0.7971 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.9h
+seed 323 epoch 32/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  32/100 | lr 8.26e-05 | train loss 0.0835 | val ROC-AUC 0.7892 | best val 0.8175 @ep24 | EMA val 0.7968 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.9h
+seed 323 epoch 33/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  33/100 | lr 8.14e-05 | train loss 0.0805 | val ROC-AUC 0.7961 | best val 0.8175 @ep24 | EMA val 0.7942 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.9h
+seed 323 epoch 34/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  34/100 | lr 8.01e-05 | train loss 0.0811 | val ROC-AUC 0.7744 | best val 0.8175 @ep24 | EMA val 0.7935 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.9h
+seed 323 epoch 35/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  35/100 | lr 7.87e-05 | train loss 0.0799 | val ROC-AUC 0.8002 | best val 0.8175 @ep24 | EMA val 0.7947 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.9h
+seed 323 epoch 36/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  36/100 | lr 7.73e-05 | train loss 0.0793 | val ROC-AUC 0.7885 | best val 0.8175 @ep24 | EMA val 0.7948 | 48s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.9h
+seed 323 epoch 37/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  37/100 | lr 7.59e-05 | train loss 0.0768 | val ROC-AUC 0.7862 | best val 0.8175 @ep24 | EMA val 0.7918 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.8h
+seed 323 epoch 38/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  38/100 | lr 7.45e-05 | train loss 0.0757 | val ROC-AUC 0.7728 | best val 0.8175 @ep24 | EMA val 0.7912 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.8h
+seed 323 epoch 39/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  39/100 | lr 7.31e-05 | train loss 0.0761 | val ROC-AUC 0.7767 | best val 0.8175 @ep24 | EMA val 0.7905 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.8h
+seed 323 epoch 40/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  40/100 | lr 7.16e-05 | train loss 0.0743 | val ROC-AUC 0.7730 | best val 0.8175 @ep24 | EMA val 0.7915 | 48s (train 43s, eval 5s) | GPU max 52C | ETA<= 0.8h
+seed 323 epoch 41/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  41/100 | lr 7.01e-05 | train loss 0.0719 | val ROC-AUC 0.7946 | best val 0.8175 @ep24 | EMA val 0.7929 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.8h
+seed 323 epoch 42/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  42/100 | lr 6.86e-05 | train loss 0.0729 | val ROC-AUC 0.7818 | best val 0.8175 @ep24 | EMA val 0.7942 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.8h
+seed 323 epoch 43/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  43/100 | lr 6.70e-05 | train loss 0.0709 | val ROC-AUC 0.7879 | best val 0.8175 @ep24 | EMA val 0.7950 | 48s (train 43s, eval 5s) | GPU max 53C | ETA<= 0.8h
+seed 323 epoch 44/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  44/100 | lr 6.55e-05 | train loss 0.0705 | val ROC-AUC 0.7795 | best val 0.8175 @ep24 | EMA val 0.7950 | 50s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.8h
+seed 323 epoch 45/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  45/100 | lr 6.39e-05 | train loss 0.0689 | val ROC-AUC 0.7757 | best val 0.8175 @ep24 | EMA val 0.7937 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.7h
+seed 323 epoch 46/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  46/100 | lr 6.23e-05 | train loss 0.0687 | val ROC-AUC 0.7964 | best val 0.8175 @ep24 | EMA val 0.7937 | 49s (train 45s, eval 5s) | GPU max 52C | ETA<= 0.7h
+seed 323 epoch 47/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  47/100 | lr 6.07e-05 | train loss 0.0665 | val ROC-AUC 0.7962 | best val 0.8175 @ep24 | EMA val 0.7962 | 48s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.7h
+seed 323 epoch 48/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  48/100 | lr 5.90e-05 | train loss 0.0655 | val ROC-AUC 0.7843 | best val 0.8175 @ep24 | EMA val 0.7966 | 48s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.7h
+seed 323 epoch 49/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  49/100 | lr 5.74e-05 | train loss 0.0664 | val ROC-AUC 0.7720 | best val 0.8175 @ep24 | EMA val 0.7952 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.7h
+seed 323 epoch 50/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  50/100 | lr 5.58e-05 | train loss 0.0648 | val ROC-AUC 0.7878 | best val 0.8175 @ep24 | EMA val 0.7930 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.7h
+seed 323 epoch 51/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  51/100 | lr 5.41e-05 | train loss 0.0629 | val ROC-AUC 0.7876 | best val 0.8175 @ep24 | EMA val 0.7907 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.7h
+seed 323 epoch 52/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  52/100 | lr 5.25e-05 | train loss 0.0623 | val ROC-AUC 0.7795 | best val 0.8175 @ep24 | EMA val 0.7873 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.6h
+seed 323 epoch 53/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  53/100 | lr 5.08e-05 | train loss 0.0615 | val ROC-AUC 0.7885 | best val 0.8175 @ep24 | EMA val 0.7853 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.6h
+seed 323 epoch 54/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  54/100 | lr 4.92e-05 | train loss 0.0593 | val ROC-AUC 0.7733 | best val 0.8175 @ep24 | EMA val 0.7867 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.6h
+seed 323 epoch 55/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  55/100 | lr 4.75e-05 | train loss 0.0606 | val ROC-AUC 0.7841 | best val 0.8175 @ep24 | EMA val 0.7842 | 49s (train 45s, eval 5s) | GPU max 52C | ETA<= 0.6h
+seed 323 epoch 56/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  56/100 | lr 4.59e-05 | train loss 0.0596 | val ROC-AUC 0.7661 | best val 0.8175 @ep24 | EMA val 0.7828 | 48s (train 43s, eval 5s) | GPU max 53C | ETA<= 0.6h
+seed 323 epoch 57/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  57/100 | lr 4.42e-05 | train loss 0.0579 | val ROC-AUC 0.7694 | best val 0.8175 @ep24 | EMA val 0.7823 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.6h
+seed 323 epoch 58/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  58/100 | lr 4.26e-05 | train loss 0.0552 | val ROC-AUC 0.7673 | best val 0.8175 @ep24 | EMA val 0.7829 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.6h
+seed 323 epoch 59/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  59/100 | lr 4.10e-05 | train loss 0.0573 | val ROC-AUC 0.7769 | best val 0.8175 @ep24 | EMA val 0.7822 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.6h
+seed 323 epoch 60/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  60/100 | lr 3.93e-05 | train loss 0.0542 | val ROC-AUC 0.7738 | best val 0.8175 @ep24 | EMA val 0.7809 | 49s (train 45s, eval 5s) | GPU max 52C | ETA<= 0.5h
+seed 323 epoch 61/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  61/100 | lr 3.77e-05 | train loss 0.0560 | val ROC-AUC 0.7761 | best val 0.8175 @ep24 | EMA val 0.7820 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.5h
+seed 323 epoch 62/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  62/100 | lr 3.61e-05 | train loss 0.0556 | val ROC-AUC 0.7749 | best val 0.8175 @ep24 | EMA val 0.7810 | 48s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.5h
+seed 323 epoch 63/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  63/100 | lr 3.45e-05 | train loss 0.0559 | val ROC-AUC 0.7752 | best val 0.8175 @ep24 | EMA val 0.7799 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.5h
+seed 323 epoch 64/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  64/100 | lr 3.30e-05 | train loss 0.0519 | val ROC-AUC 0.7674 | best val 0.8175 @ep24 | EMA val 0.7788 | 48s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.5h
+seed 323 epoch 65/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  65/100 | lr 3.14e-05 | train loss 0.0508 | val ROC-AUC 0.7889 | best val 0.8175 @ep24 | EMA val 0.7791 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.5h
+seed 323 epoch 66/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  66/100 | lr 2.99e-05 | train loss 0.0523 | val ROC-AUC 0.7907 | best val 0.8175 @ep24 | EMA val 0.7801 | 49s (train 45s, eval 5s) | GPU max 53C | ETA<= 0.5h
+seed 323 epoch 67/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  67/100 | lr 2.84e-05 | train loss 0.0502 | val ROC-AUC 0.7810 | best val 0.8175 @ep24 | EMA val 0.7807 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.4h
+seed 323 epoch 68/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  68/100 | lr 2.69e-05 | train loss 0.0502 | val ROC-AUC 0.7750 | best val 0.8175 @ep24 | EMA val 0.7804 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.4h
+seed 323 epoch 69/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  69/100 | lr 2.55e-05 | train loss 0.0505 | val ROC-AUC 0.7898 | best val 0.8175 @ep24 | EMA val 0.7802 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.4h
+seed 323 epoch 70/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  70/100 | lr 2.41e-05 | train loss 0.0483 | val ROC-AUC 0.7751 | best val 0.8175 @ep24 | EMA val 0.7802 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.4h
+seed 323 epoch 71/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  71/100 | lr 2.27e-05 | train loss 0.0489 | val ROC-AUC 0.7734 | best val 0.8175 @ep24 | EMA val 0.7805 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.4h
+seed 323 epoch 72/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  72/100 | lr 2.13e-05 | train loss 0.0471 | val ROC-AUC 0.7788 | best val 0.8175 @ep24 | EMA val 0.7805 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.4h
+seed 323 epoch 73/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  73/100 | lr 1.99e-05 | train loss 0.0467 | val ROC-AUC 0.7881 | best val 0.8175 @ep24 | EMA val 0.7814 | 49s (train 45s, eval 5s) | GPU max 53C | ETA<= 0.4h
+seed 323 epoch 74/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  74/100 | lr 1.86e-05 | train loss 0.0482 | val ROC-AUC 0.7927 | best val 0.8175 @ep24 | EMA val 0.7824 | 49s (train 45s, eval 5s) | GPU max 53C | ETA<= 0.4h
+seed 323 epoch 75/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  75/100 | lr 1.74e-05 | train loss 0.0450 | val ROC-AUC 0.7799 | best val 0.8175 @ep24 | EMA val 0.7824 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.3h
+seed 323 epoch 76/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  76/100 | lr 1.61e-05 | train loss 0.0457 | val ROC-AUC 0.7809 | best val 0.8175 @ep24 | EMA val 0.7826 | 49s (train 45s, eval 5s) | GPU max 52C | ETA<= 0.3h
+seed 323 epoch 77/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  77/100 | lr 1.49e-05 | train loss 0.0456 | val ROC-AUC 0.7877 | best val 0.8175 @ep24 | EMA val 0.7843 | 48s (train 43s, eval 5s) | GPU max 53C | ETA<= 0.3h
+seed 323 epoch 78/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  78/100 | lr 1.38e-05 | train loss 0.0446 | val ROC-AUC 0.7869 | best val 0.8175 @ep24 | EMA val 0.7847 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.3h
+seed 323 epoch 79/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  79/100 | lr 1.27e-05 | train loss 0.0470 | val ROC-AUC 0.7871 | best val 0.8175 @ep24 | EMA val 0.7852 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.3h
+seed 323 epoch 80/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  80/100 | lr 1.16e-05 | train loss 0.0430 | val ROC-AUC 0.7840 | best val 0.8175 @ep24 | EMA val 0.7857 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.3h
+seed 323 epoch 81/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  81/100 | lr 1.05e-05 | train loss 0.0423 | val ROC-AUC 0.7861 | best val 0.8175 @ep24 | EMA val 0.7854 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.3h
+seed 323 epoch 82/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  82/100 | lr 9.55e-06 | train loss 0.0420 | val ROC-AUC 0.7810 | best val 0.8175 @ep24 | EMA val 0.7853 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.2h
+seed 323 epoch 83/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  83/100 | lr 8.60e-06 | train loss 0.0419 | val ROC-AUC 0.7837 | best val 0.8175 @ep24 | EMA val 0.7856 | 49s (train 45s, eval 5s) | GPU max 53C | ETA<= 0.2h
+seed 323 epoch 84/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  84/100 | lr 7.70e-06 | train loss 0.0449 | val ROC-AUC 0.7860 | best val 0.8175 @ep24 | EMA val 0.7855 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.2h
+seed 323 epoch 85/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  85/100 | lr 6.84e-06 | train loss 0.0433 | val ROC-AUC 0.7852 | best val 0.8175 @ep24 | EMA val 0.7864 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.2h
+seed 323 epoch 86/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  86/100 | lr 6.03e-06 | train loss 0.0423 | val ROC-AUC 0.7881 | best val 0.8175 @ep24 | EMA val 0.7871 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.2h
+seed 323 epoch 87/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  87/100 | lr 5.26e-06 | train loss 0.0428 | val ROC-AUC 0.7869 | best val 0.8175 @ep24 | EMA val 0.7869 | 48s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.2h
+seed 323 epoch 88/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  88/100 | lr 4.55e-06 | train loss 0.0409 | val ROC-AUC 0.7882 | best val 0.8175 @ep24 | EMA val 0.7873 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.2h
+seed 323 epoch 89/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  89/100 | lr 3.89e-06 | train loss 0.0399 | val ROC-AUC 0.7899 | best val 0.8175 @ep24 | EMA val 0.7869 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.1h
+seed 323 epoch 90/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  90/100 | lr 3.27e-06 | train loss 0.0415 | val ROC-AUC 0.7796 | best val 0.8175 @ep24 | EMA val 0.7858 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.1h
+seed 323 epoch 91/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  91/100 | lr 2.71e-06 | train loss 0.0428 | val ROC-AUC 0.7794 | best val 0.8175 @ep24 | EMA val 0.7850 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.1h
+seed 323 epoch 92/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  92/100 | lr 2.20e-06 | train loss 0.0419 | val ROC-AUC 0.7813 | best val 0.8175 @ep24 | EMA val 0.7843 | 50s (train 45s, eval 5s) | GPU max 52C | ETA<= 0.1h
+seed 323 epoch 93/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  93/100 | lr 1.74e-06 | train loss 0.0404 | val ROC-AUC 0.7805 | best val 0.8175 @ep24 | EMA val 0.7838 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.1h
+seed 323 epoch 94/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  94/100 | lr 1.33e-06 | train loss 0.0406 | val ROC-AUC 0.7824 | best val 0.8175 @ep24 | EMA val 0.7835 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.1h
+seed 323 epoch 95/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  95/100 | lr 9.81e-07 | train loss 0.0379 | val ROC-AUC 0.7798 | best val 0.8175 @ep24 | EMA val 0.7830 | 49s (train 44s, eval 5s) | GPU max 54C | ETA<= 0.1h
+seed 323 epoch 96/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  96/100 | lr 6.82e-07 | train loss 0.0392 | val ROC-AUC 0.7803 | best val 0.8175 @ep24 | EMA val 0.7829 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.1h
+seed 323 epoch 97/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  97/100 | lr 4.37e-07 | train loss 0.0408 | val ROC-AUC 0.7784 | best val 0.8175 @ep24 | EMA val 0.7827 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.0h
+seed 323 epoch 98/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  98/100 | lr 2.46e-07 | train loss 0.0407 | val ROC-AUC 0.7826 | best val 0.8175 @ep24 | EMA val 0.7828 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.0h
+seed 323 epoch 99/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch  99/100 | lr 1.09e-07 | train loss 0.0410 | val ROC-AUC 0.7782 | best val 0.8175 @ep24 | EMA val 0.7827 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.0h
+seed 323 epoch 100/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 323] epoch 100/100 | lr 2.73e-08 | train loss 0.0398 | val ROC-AUC 0.7835 | best val 0.8175 @ep24 | EMA val 0.7826 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.0h
+[seed 323] FINAL TEST (evaluated once): raw epoch 24 val 0.8175 test 0.7644 | EMA epoch 21 val 0.7994 test 0.7783 (ROC-AUC, higher is better)
+[seed 432] new run | params 558,673 | steps/epoch 1029 | GPS (plain) + EMA [arm GPS_ema], 100 epochs | protocol v2_test_once
+seed 432 epoch 1/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch   1/100 | lr 1.00e-10 | train loss 0.6140 | val ROC-AUC 0.4950 | best val 0.4950 @ep1 | EMA val 0.4925 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 1.3h
+seed 432 epoch 2/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch   2/100 | lr 2.00e-05 | train loss 0.3224 | val ROC-AUC 0.6420 | best val 0.6420 @ep2 | EMA val 0.6306 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 1.3h
+seed 432 epoch 3/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch   3/100 | lr 4.00e-05 | train loss 0.1594 | val ROC-AUC 0.6955 | best val 0.6955 @ep3 | EMA val 0.7084 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 1.3h
+seed 432 epoch 4/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch   4/100 | lr 6.00e-05 | train loss 0.1462 | val ROC-AUC 0.7048 | best val 0.7048 @ep4 | EMA val 0.7332 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 1.3h
+seed 432 epoch 5/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch   5/100 | lr 8.00e-05 | train loss 0.1393 | val ROC-AUC 0.7547 | best val 0.7547 @ep5 | EMA val 0.7453 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 1.3h
+seed 432 epoch 6/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch   6/100 | lr 1.00e-04 | train loss 0.1320 | val ROC-AUC 0.7492 | best val 0.7547 @ep5 | EMA val 0.7489 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 1.3h
+seed 432 epoch 7/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch   7/100 | lr 1.00e-04 | train loss 0.1273 | val ROC-AUC 0.7481 | best val 0.7547 @ep5 | EMA val 0.7522 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 1.3h
+seed 432 epoch 8/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch   8/100 | lr 9.99e-05 | train loss 0.1218 | val ROC-AUC 0.7415 | best val 0.7547 @ep5 | EMA val 0.7562 | 49s (train 45s, eval 5s) | GPU max 52C | ETA<= 1.3h
+seed 432 epoch 9/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch   9/100 | lr 9.98e-05 | train loss 0.1185 | val ROC-AUC 0.7635 | best val 0.7635 @ep9 | EMA val 0.7666 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 1.2h
+seed 432 epoch 10/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  10/100 | lr 9.96e-05 | train loss 0.1172 | val ROC-AUC 0.7805 | best val 0.7805 @ep10 | EMA val 0.7700 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 1.2h
+seed 432 epoch 11/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  11/100 | lr 9.93e-05 | train loss 0.1148 | val ROC-AUC 0.7628 | best val 0.7805 @ep10 | EMA val 0.7714 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 1.2h
+seed 432 epoch 12/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  12/100 | lr 9.90e-05 | train loss 0.1120 | val ROC-AUC 0.7731 | best val 0.7805 @ep10 | EMA val 0.7734 | 48s (train 44s, eval 5s) | GPU max 52C | ETA<= 1.2h
+seed 432 epoch 13/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  13/100 | lr 9.87e-05 | train loss 0.1095 | val ROC-AUC 0.7789 | best val 0.7805 @ep10 | EMA val 0.7774 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 1.2h
+seed 432 epoch 14/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  14/100 | lr 9.83e-05 | train loss 0.1073 | val ROC-AUC 0.7634 | best val 0.7805 @ep10 | EMA val 0.7796 | 49s (train 45s, eval 5s) | GPU max 52C | ETA<= 1.2h
+seed 432 epoch 15/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  15/100 | lr 9.78e-05 | train loss 0.1059 | val ROC-AUC 0.7989 | best val 0.7989 @ep15 | EMA val 0.7824 | 49s (train 45s, eval 5s) | GPU max 53C | ETA<= 1.2h
+seed 432 epoch 16/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  16/100 | lr 9.73e-05 | train loss 0.1051 | val ROC-AUC 0.7736 | best val 0.7989 @ep15 | EMA val 0.7842 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 1.1h
+seed 432 epoch 17/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  17/100 | lr 9.67e-05 | train loss 0.1036 | val ROC-AUC 0.7705 | best val 0.7989 @ep15 | EMA val 0.7910 | 49s (train 45s, eval 5s) | GPU max 53C | ETA<= 1.1h
+seed 432 epoch 18/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  18/100 | lr 9.61e-05 | train loss 0.0999 | val ROC-AUC 0.7627 | best val 0.7989 @ep15 | EMA val 0.7862 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 1.1h
+seed 432 epoch 19/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  19/100 | lr 9.55e-05 | train loss 0.0992 | val ROC-AUC 0.7655 | best val 0.7989 @ep15 | EMA val 0.7813 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 1.1h
+seed 432 epoch 20/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  20/100 | lr 9.47e-05 | train loss 0.0984 | val ROC-AUC 0.8124 | best val 0.8124 @ep20 | EMA val 0.7784 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 1.1h
+seed 432 epoch 21/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  21/100 | lr 9.40e-05 | train loss 0.0961 | val ROC-AUC 0.7745 | best val 0.8124 @ep20 | EMA val 0.7805 | 51s (train 47s, eval 5s) | GPU max 53C | ETA<= 1.1h
+seed 432 epoch 22/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  22/100 | lr 9.32e-05 | train loss 0.0959 | val ROC-AUC 0.7446 | best val 0.8124 @ep20 | EMA val 0.7776 | 49s (train 45s, eval 5s) | GPU max 52C | ETA<= 1.1h
+seed 432 epoch 23/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  23/100 | lr 9.23e-05 | train loss 0.0938 | val ROC-AUC 0.7511 | best val 0.8124 @ep20 | EMA val 0.7804 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 1.1h
+seed 432 epoch 24/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  24/100 | lr 9.14e-05 | train loss 0.0936 | val ROC-AUC 0.7250 | best val 0.8124 @ep20 | EMA val 0.7756 | 48s (train 43s, eval 5s) | GPU max 52C | ETA<= 1.0h
+seed 432 epoch 25/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  25/100 | lr 9.05e-05 | train loss 0.0902 | val ROC-AUC 0.7528 | best val 0.8124 @ep20 | EMA val 0.7706 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 1.0h
+seed 432 epoch 26/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  26/100 | lr 8.95e-05 | train loss 0.0906 | val ROC-AUC 0.7472 | best val 0.8124 @ep20 | EMA val 0.7720 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 1.0h
+seed 432 epoch 27/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  27/100 | lr 8.84e-05 | train loss 0.0897 | val ROC-AUC 0.7931 | best val 0.8124 @ep20 | EMA val 0.7736 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 1.0h
+seed 432 epoch 28/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  28/100 | lr 8.73e-05 | train loss 0.0865 | val ROC-AUC 0.7640 | best val 0.8124 @ep20 | EMA val 0.7794 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 1.0h
+seed 432 epoch 29/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  29/100 | lr 8.62e-05 | train loss 0.0852 | val ROC-AUC 0.7864 | best val 0.8124 @ep20 | EMA val 0.7824 | 49s (train 45s, eval 5s) | GPU max 52C | ETA<= 1.0h
+seed 432 epoch 30/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  30/100 | lr 8.51e-05 | train loss 0.0842 | val ROC-AUC 0.8087 | best val 0.8124 @ep20 | EMA val 0.7845 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 1.0h
+seed 432 epoch 31/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  31/100 | lr 8.39e-05 | train loss 0.0834 | val ROC-AUC 0.7845 | best val 0.8124 @ep20 | EMA val 0.7855 | 49s (train 45s, eval 5s) | GPU max 52C | ETA<= 0.9h
+seed 432 epoch 32/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  32/100 | lr 8.26e-05 | train loss 0.0826 | val ROC-AUC 0.7950 | best val 0.8124 @ep20 | EMA val 0.7866 | 49s (train 45s, eval 5s) | GPU max 53C | ETA<= 0.9h
+seed 432 epoch 33/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  33/100 | lr 8.14e-05 | train loss 0.0800 | val ROC-AUC 0.7970 | best val 0.8124 @ep20 | EMA val 0.7900 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.9h
+seed 432 epoch 34/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  34/100 | lr 8.01e-05 | train loss 0.0796 | val ROC-AUC 0.7839 | best val 0.8124 @ep20 | EMA val 0.7936 | 48s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.9h
+seed 432 epoch 35/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  35/100 | lr 7.87e-05 | train loss 0.0783 | val ROC-AUC 0.8023 | best val 0.8124 @ep20 | EMA val 0.7930 | 49s (train 45s, eval 5s) | GPU max 52C | ETA<= 0.9h
+seed 432 epoch 36/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  36/100 | lr 7.73e-05 | train loss 0.0780 | val ROC-AUC 0.8000 | best val 0.8124 @ep20 | EMA val 0.7956 | 49s (train 45s, eval 5s) | GPU max 52C | ETA<= 0.9h
+seed 432 epoch 37/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  37/100 | lr 7.59e-05 | train loss 0.0768 | val ROC-AUC 0.7793 | best val 0.8124 @ep20 | EMA val 0.7956 | 49s (train 45s, eval 5s) | GPU max 52C | ETA<= 0.9h
+seed 432 epoch 38/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  38/100 | lr 7.45e-05 | train loss 0.0746 | val ROC-AUC 0.7722 | best val 0.8124 @ep20 | EMA val 0.7954 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.8h
+seed 432 epoch 39/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  39/100 | lr 7.31e-05 | train loss 0.0734 | val ROC-AUC 0.7736 | best val 0.8124 @ep20 | EMA val 0.7915 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.8h
+seed 432 epoch 40/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  40/100 | lr 7.16e-05 | train loss 0.0731 | val ROC-AUC 0.8146 | best val 0.8146 @ep40 | EMA val 0.7885 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.8h
+seed 432 epoch 41/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  41/100 | lr 7.01e-05 | train loss 0.0713 | val ROC-AUC 0.7758 | best val 0.8146 @ep40 | EMA val 0.7900 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.8h
+seed 432 epoch 42/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  42/100 | lr 6.86e-05 | train loss 0.0689 | val ROC-AUC 0.7861 | best val 0.8146 @ep40 | EMA val 0.7905 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.8h
+seed 432 epoch 43/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  43/100 | lr 6.70e-05 | train loss 0.0682 | val ROC-AUC 0.7676 | best val 0.8146 @ep40 | EMA val 0.7959 | 49s (train 45s, eval 5s) | GPU max 52C | ETA<= 0.8h
+seed 432 epoch 44/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  44/100 | lr 6.55e-05 | train loss 0.0686 | val ROC-AUC 0.7854 | best val 0.8146 @ep40 | EMA val 0.7943 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.8h
+seed 432 epoch 45/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  45/100 | lr 6.39e-05 | train loss 0.0676 | val ROC-AUC 0.7953 | best val 0.8146 @ep40 | EMA val 0.7913 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.7h
+seed 432 epoch 46/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  46/100 | lr 6.23e-05 | train loss 0.0654 | val ROC-AUC 0.7776 | best val 0.8146 @ep40 | EMA val 0.7937 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.7h
+seed 432 epoch 47/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  47/100 | lr 6.07e-05 | train loss 0.0662 | val ROC-AUC 0.7935 | best val 0.8146 @ep40 | EMA val 0.7962 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.7h
+seed 432 epoch 48/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  48/100 | lr 5.90e-05 | train loss 0.0627 | val ROC-AUC 0.7901 | best val 0.8146 @ep40 | EMA val 0.7968 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.7h
+seed 432 epoch 49/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  49/100 | lr 5.74e-05 | train loss 0.0636 | val ROC-AUC 0.7835 | best val 0.8146 @ep40 | EMA val 0.7987 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.7h
+seed 432 epoch 50/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  50/100 | lr 5.58e-05 | train loss 0.0621 | val ROC-AUC 0.7807 | best val 0.8146 @ep40 | EMA val 0.7975 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.7h
+seed 432 epoch 51/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  51/100 | lr 5.41e-05 | train loss 0.0632 | val ROC-AUC 0.8024 | best val 0.8146 @ep40 | EMA val 0.7943 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.7h
+seed 432 epoch 52/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  52/100 | lr 5.25e-05 | train loss 0.0633 | val ROC-AUC 0.7970 | best val 0.8146 @ep40 | EMA val 0.7933 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.6h
+seed 432 epoch 53/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  53/100 | lr 5.08e-05 | train loss 0.0614 | val ROC-AUC 0.7786 | best val 0.8146 @ep40 | EMA val 0.7923 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.6h
+seed 432 epoch 54/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  54/100 | lr 4.92e-05 | train loss 0.0595 | val ROC-AUC 0.7785 | best val 0.8146 @ep40 | EMA val 0.7916 | 49s (train 45s, eval 5s) | GPU max 53C | ETA<= 0.6h
+seed 432 epoch 55/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  55/100 | lr 4.75e-05 | train loss 0.0602 | val ROC-AUC 0.7865 | best val 0.8146 @ep40 | EMA val 0.7905 | 48s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.6h
+seed 432 epoch 56/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  56/100 | lr 4.59e-05 | train loss 0.0584 | val ROC-AUC 0.7614 | best val 0.8146 @ep40 | EMA val 0.7896 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.6h
+seed 432 epoch 57/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  57/100 | lr 4.42e-05 | train loss 0.0565 | val ROC-AUC 0.7701 | best val 0.8146 @ep40 | EMA val 0.7861 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.6h
+seed 432 epoch 58/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  58/100 | lr 4.26e-05 | train loss 0.0568 | val ROC-AUC 0.7846 | best val 0.8146 @ep40 | EMA val 0.7836 | 49s (train 45s, eval 5s) | GPU max 52C | ETA<= 0.6h
+seed 432 epoch 59/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  59/100 | lr 4.10e-05 | train loss 0.0539 | val ROC-AUC 0.7817 | best val 0.8146 @ep40 | EMA val 0.7820 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.6h
+seed 432 epoch 60/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  60/100 | lr 3.93e-05 | train loss 0.0567 | val ROC-AUC 0.7893 | best val 0.8146 @ep40 | EMA val 0.7841 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.5h
+seed 432 epoch 61/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  61/100 | lr 3.77e-05 | train loss 0.0525 | val ROC-AUC 0.7754 | best val 0.8146 @ep40 | EMA val 0.7849 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.5h
+seed 432 epoch 62/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  62/100 | lr 3.61e-05 | train loss 0.0532 | val ROC-AUC 0.7889 | best val 0.8146 @ep40 | EMA val 0.7806 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.5h
+seed 432 epoch 63/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  63/100 | lr 3.45e-05 | train loss 0.0522 | val ROC-AUC 0.7875 | best val 0.8146 @ep40 | EMA val 0.7813 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.5h
+seed 432 epoch 64/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  64/100 | lr 3.30e-05 | train loss 0.0520 | val ROC-AUC 0.7786 | best val 0.8146 @ep40 | EMA val 0.7818 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.5h
+seed 432 epoch 65/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  65/100 | lr 3.14e-05 | train loss 0.0502 | val ROC-AUC 0.7763 | best val 0.8146 @ep40 | EMA val 0.7831 | 48s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.5h
+seed 432 epoch 66/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  66/100 | lr 2.99e-05 | train loss 0.0523 | val ROC-AUC 0.7797 | best val 0.8146 @ep40 | EMA val 0.7816 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.5h
+seed 432 epoch 67/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  67/100 | lr 2.84e-05 | train loss 0.0496 | val ROC-AUC 0.7768 | best val 0.8146 @ep40 | EMA val 0.7822 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.4h
+seed 432 epoch 68/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  68/100 | lr 2.69e-05 | train loss 0.0493 | val ROC-AUC 0.7643 | best val 0.8146 @ep40 | EMA val 0.7810 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.4h
+seed 432 epoch 69/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  69/100 | lr 2.55e-05 | train loss 0.0491 | val ROC-AUC 0.7792 | best val 0.8146 @ep40 | EMA val 0.7816 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.4h
+seed 432 epoch 70/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  70/100 | lr 2.41e-05 | train loss 0.0487 | val ROC-AUC 0.7644 | best val 0.8146 @ep40 | EMA val 0.7796 | 49s (train 45s, eval 5s) | GPU max 52C | ETA<= 0.4h
+seed 432 epoch 71/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  71/100 | lr 2.27e-05 | train loss 0.0481 | val ROC-AUC 0.7834 | best val 0.8146 @ep40 | EMA val 0.7778 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.4h
+seed 432 epoch 72/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  72/100 | lr 2.13e-05 | train loss 0.0456 | val ROC-AUC 0.7898 | best val 0.8146 @ep40 | EMA val 0.7799 | 49s (train 45s, eval 5s) | GPU max 52C | ETA<= 0.4h
+seed 432 epoch 73/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  73/100 | lr 1.99e-05 | train loss 0.0461 | val ROC-AUC 0.7808 | best val 0.8146 @ep40 | EMA val 0.7809 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.4h
+seed 432 epoch 74/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  74/100 | lr 1.86e-05 | train loss 0.0461 | val ROC-AUC 0.7914 | best val 0.8146 @ep40 | EMA val 0.7804 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.4h
+seed 432 epoch 75/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  75/100 | lr 1.74e-05 | train loss 0.0436 | val ROC-AUC 0.7817 | best val 0.8146 @ep40 | EMA val 0.7801 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.3h
+seed 432 epoch 76/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  76/100 | lr 1.61e-05 | train loss 0.0446 | val ROC-AUC 0.7814 | best val 0.8146 @ep40 | EMA val 0.7796 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.3h
+seed 432 epoch 77/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  77/100 | lr 1.49e-05 | train loss 0.0439 | val ROC-AUC 0.7708 | best val 0.8146 @ep40 | EMA val 0.7800 | 49s (train 45s, eval 5s) | GPU max 52C | ETA<= 0.3h
+seed 432 epoch 78/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  78/100 | lr 1.38e-05 | train loss 0.0470 | val ROC-AUC 0.7853 | best val 0.8146 @ep40 | EMA val 0.7808 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.3h
+seed 432 epoch 79/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  79/100 | lr 1.27e-05 | train loss 0.0454 | val ROC-AUC 0.7812 | best val 0.8146 @ep40 | EMA val 0.7812 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.3h
+seed 432 epoch 80/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  80/100 | lr 1.16e-05 | train loss 0.0426 | val ROC-AUC 0.7763 | best val 0.8146 @ep40 | EMA val 0.7809 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.3h
+seed 432 epoch 81/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  81/100 | lr 1.05e-05 | train loss 0.0426 | val ROC-AUC 0.7837 | best val 0.8146 @ep40 | EMA val 0.7807 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.3h
+seed 432 epoch 82/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  82/100 | lr 9.55e-06 | train loss 0.0416 | val ROC-AUC 0.7827 | best val 0.8146 @ep40 | EMA val 0.7813 | 49s (train 45s, eval 5s) | GPU max 52C | ETA<= 0.2h
+seed 432 epoch 83/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  83/100 | lr 8.60e-06 | train loss 0.0445 | val ROC-AUC 0.7733 | best val 0.8146 @ep40 | EMA val 0.7808 | 49s (train 45s, eval 5s) | GPU max 52C | ETA<= 0.2h
+seed 432 epoch 84/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  84/100 | lr 7.70e-06 | train loss 0.0414 | val ROC-AUC 0.7820 | best val 0.8146 @ep40 | EMA val 0.7798 | 50s (train 45s, eval 5s) | GPU max 52C | ETA<= 0.2h
+seed 432 epoch 85/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  85/100 | lr 6.84e-06 | train loss 0.0401 | val ROC-AUC 0.7843 | best val 0.8146 @ep40 | EMA val 0.7798 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.2h
+seed 432 epoch 86/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  86/100 | lr 6.03e-06 | train loss 0.0412 | val ROC-AUC 0.7802 | best val 0.8146 @ep40 | EMA val 0.7802 | 49s (train 45s, eval 5s) | GPU max 52C | ETA<= 0.2h
+seed 432 epoch 87/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  87/100 | lr 5.26e-06 | train loss 0.0411 | val ROC-AUC 0.7807 | best val 0.8146 @ep40 | EMA val 0.7800 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.2h
+seed 432 epoch 88/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  88/100 | lr 4.55e-06 | train loss 0.0412 | val ROC-AUC 0.7792 | best val 0.8146 @ep40 | EMA val 0.7797 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.2h
+seed 432 epoch 89/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  89/100 | lr 3.89e-06 | train loss 0.0424 | val ROC-AUC 0.7826 | best val 0.8146 @ep40 | EMA val 0.7796 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.1h
+seed 432 epoch 90/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  90/100 | lr 3.27e-06 | train loss 0.0419 | val ROC-AUC 0.7836 | best val 0.8146 @ep40 | EMA val 0.7805 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.1h
+seed 432 epoch 91/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  91/100 | lr 2.71e-06 | train loss 0.0418 | val ROC-AUC 0.7862 | best val 0.8146 @ep40 | EMA val 0.7815 | 48s (train 43s, eval 5s) | GPU max 53C | ETA<= 0.1h
+seed 432 epoch 92/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  92/100 | lr 2.20e-06 | train loss 0.0403 | val ROC-AUC 0.7795 | best val 0.8146 @ep40 | EMA val 0.7821 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.1h
+seed 432 epoch 93/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  93/100 | lr 1.74e-06 | train loss 0.0390 | val ROC-AUC 0.7826 | best val 0.8146 @ep40 | EMA val 0.7821 | 48s (train 43s, eval 5s) | GPU max 53C | ETA<= 0.1h
+seed 432 epoch 94/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  94/100 | lr 1.33e-06 | train loss 0.0414 | val ROC-AUC 0.7828 | best val 0.8146 @ep40 | EMA val 0.7820 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.1h
+seed 432 epoch 95/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  95/100 | lr 9.81e-07 | train loss 0.0396 | val ROC-AUC 0.7846 | best val 0.8146 @ep40 | EMA val 0.7821 | 50s (train 45s, eval 5s) | GPU max 52C | ETA<= 0.1h
+seed 432 epoch 96/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  96/100 | lr 6.82e-07 | train loss 0.0395 | val ROC-AUC 0.7836 | best val 0.8146 @ep40 | EMA val 0.7825 | 49s (train 45s, eval 5s) | GPU max 53C | ETA<= 0.1h
+seed 432 epoch 97/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  97/100 | lr 4.37e-07 | train loss 0.0397 | val ROC-AUC 0.7807 | best val 0.8146 @ep40 | EMA val 0.7828 | 48s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.0h
+seed 432 epoch 98/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  98/100 | lr 2.46e-07 | train loss 0.0399 | val ROC-AUC 0.7777 | best val 0.8146 @ep40 | EMA val 0.7828 | 48s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.0h
+seed 432 epoch 99/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch  99/100 | lr 1.09e-07 | train loss 0.0398 | val ROC-AUC 0.7829 | best val 0.8146 @ep40 | EMA val 0.7828 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.0h
+seed 432 epoch 100/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 432] epoch 100/100 | lr 2.73e-08 | train loss 0.0401 | val ROC-AUC 0.7854 | best val 0.8146 @ep40 | EMA val 0.7827 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.0h
+[seed 432] FINAL TEST (evaluated once): raw epoch 40 val 0.8146 test 0.7984 | EMA epoch 49 val 0.7987 test 0.8011 (ROC-AUC, higher is better)
+[seed 543] new run | params 558,673 | steps/epoch 1029 | GPS (plain) + EMA [arm GPS_ema], 100 epochs | protocol v2_test_once
+seed 543 epoch 1/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch   1/100 | lr 1.00e-10 | train loss 0.7842 | val ROC-AUC 0.4810 | best val 0.4810 @ep1 | EMA val 0.4646 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 1.3h
+seed 543 epoch 2/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch   2/100 | lr 2.00e-05 | train loss 0.4890 | val ROC-AUC 0.5876 | best val 0.5876 @ep2 | EMA val 0.5860 | 50s (train 45s, eval 4s) | GPU max 52C | ETA<= 1.3h
+seed 543 epoch 3/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch   3/100 | lr 4.00e-05 | train loss 0.1733 | val ROC-AUC 0.6717 | best val 0.6717 @ep3 | EMA val 0.7051 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 1.3h
+seed 543 epoch 4/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch   4/100 | lr 6.00e-05 | train loss 0.1437 | val ROC-AUC 0.7502 | best val 0.7502 @ep4 | EMA val 0.7531 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 1.3h
+seed 543 epoch 5/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch   5/100 | lr 8.00e-05 | train loss 0.1369 | val ROC-AUC 0.7374 | best val 0.7502 @ep4 | EMA val 0.7696 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 1.3h
+seed 543 epoch 6/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch   6/100 | lr 1.00e-04 | train loss 0.1328 | val ROC-AUC 0.7451 | best val 0.7502 @ep4 | EMA val 0.7740 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 1.3h
+seed 543 epoch 7/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch   7/100 | lr 1.00e-04 | train loss 0.1286 | val ROC-AUC 0.7670 | best val 0.7670 @ep7 | EMA val 0.7825 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 1.3h
+seed 543 epoch 8/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch   8/100 | lr 9.99e-05 | train loss 0.1256 | val ROC-AUC 0.8015 | best val 0.8015 @ep8 | EMA val 0.7819 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 1.2h
+seed 543 epoch 9/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch   9/100 | lr 9.98e-05 | train loss 0.1210 | val ROC-AUC 0.7861 | best val 0.8015 @ep8 | EMA val 0.7997 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 1.2h
+seed 543 epoch 10/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  10/100 | lr 9.96e-05 | train loss 0.1182 | val ROC-AUC 0.8125 | best val 0.8125 @ep10 | EMA val 0.8080 | 49s (train 45s, eval 5s) | GPU max 52C | ETA<= 1.2h
+seed 543 epoch 11/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  11/100 | lr 9.93e-05 | train loss 0.1163 | val ROC-AUC 0.8002 | best val 0.8125 @ep10 | EMA val 0.8133 | 49s (train 45s, eval 5s) | GPU max 53C | ETA<= 1.2h
+seed 543 epoch 12/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  12/100 | lr 9.90e-05 | train loss 0.1133 | val ROC-AUC 0.8163 | best val 0.8163 @ep12 | EMA val 0.8140 | 49s (train 45s, eval 5s) | GPU max 52C | ETA<= 1.2h
+seed 543 epoch 13/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  13/100 | lr 9.87e-05 | train loss 0.1111 | val ROC-AUC 0.7968 | best val 0.8163 @ep12 | EMA val 0.8124 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 1.2h
+seed 543 epoch 14/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  14/100 | lr 9.83e-05 | train loss 0.1099 | val ROC-AUC 0.8255 | best val 0.8255 @ep14 | EMA val 0.8123 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 1.2h
+seed 543 epoch 15/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  15/100 | lr 9.78e-05 | train loss 0.1075 | val ROC-AUC 0.8099 | best val 0.8255 @ep14 | EMA val 0.8133 | 48s (train 43s, eval 5s) | GPU max 53C | ETA<= 1.1h
+seed 543 epoch 16/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  16/100 | lr 9.73e-05 | train loss 0.1073 | val ROC-AUC 0.7917 | best val 0.8255 @ep14 | EMA val 0.8172 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 1.1h
+seed 543 epoch 17/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  17/100 | lr 9.67e-05 | train loss 0.1047 | val ROC-AUC 0.7990 | best val 0.8255 @ep14 | EMA val 0.8170 | 48s (train 44s, eval 5s) | GPU max 52C | ETA<= 1.1h
+seed 543 epoch 18/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  18/100 | lr 9.61e-05 | train loss 0.1032 | val ROC-AUC 0.8091 | best val 0.8255 @ep14 | EMA val 0.8186 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 1.1h
+seed 543 epoch 19/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  19/100 | lr 9.55e-05 | train loss 0.1014 | val ROC-AUC 0.8052 | best val 0.8255 @ep14 | EMA val 0.8208 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 1.1h
+seed 543 epoch 20/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  20/100 | lr 9.47e-05 | train loss 0.1004 | val ROC-AUC 0.8020 | best val 0.8255 @ep14 | EMA val 0.8219 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 1.1h
+seed 543 epoch 21/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  21/100 | lr 9.40e-05 | train loss 0.0980 | val ROC-AUC 0.7999 | best val 0.8255 @ep14 | EMA val 0.8198 | 49s (train 45s, eval 5s) | GPU max 52C | ETA<= 1.1h
+seed 543 epoch 22/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  22/100 | lr 9.32e-05 | train loss 0.0952 | val ROC-AUC 0.8226 | best val 0.8255 @ep14 | EMA val 0.8171 | 49s (train 45s, eval 5s) | GPU max 52C | ETA<= 1.1h
+seed 543 epoch 23/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  23/100 | lr 9.23e-05 | train loss 0.0944 | val ROC-AUC 0.7979 | best val 0.8255 @ep14 | EMA val 0.8147 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 1.1h
+seed 543 epoch 24/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  24/100 | lr 9.14e-05 | train loss 0.0951 | val ROC-AUC 0.8053 | best val 0.8255 @ep14 | EMA val 0.8120 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 1.0h
+seed 543 epoch 25/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  25/100 | lr 9.05e-05 | train loss 0.0938 | val ROC-AUC 0.8086 | best val 0.8255 @ep14 | EMA val 0.8128 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 1.0h
+seed 543 epoch 26/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  26/100 | lr 8.95e-05 | train loss 0.0910 | val ROC-AUC 0.8052 | best val 0.8255 @ep14 | EMA val 0.8138 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 1.0h
+seed 543 epoch 27/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  27/100 | lr 8.84e-05 | train loss 0.0900 | val ROC-AUC 0.7864 | best val 0.8255 @ep14 | EMA val 0.8120 | 49s (train 45s, eval 5s) | GPU max 52C | ETA<= 1.0h
+seed 543 epoch 28/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  28/100 | lr 8.73e-05 | train loss 0.0899 | val ROC-AUC 0.7902 | best val 0.8255 @ep14 | EMA val 0.8102 | 50s (train 46s, eval 5s) | GPU max 52C | ETA<= 1.0h
+seed 543 epoch 29/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  29/100 | lr 8.62e-05 | train loss 0.0869 | val ROC-AUC 0.8062 | best val 0.8255 @ep14 | EMA val 0.8102 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 1.0h
+seed 543 epoch 30/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  30/100 | lr 8.51e-05 | train loss 0.0865 | val ROC-AUC 0.7866 | best val 0.8255 @ep14 | EMA val 0.8055 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.9h
+seed 543 epoch 31/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  31/100 | lr 8.39e-05 | train loss 0.0860 | val ROC-AUC 0.7850 | best val 0.8255 @ep14 | EMA val 0.8049 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.9h
+seed 543 epoch 32/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  32/100 | lr 8.26e-05 | train loss 0.0835 | val ROC-AUC 0.8020 | best val 0.8255 @ep14 | EMA val 0.8056 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.9h
+seed 543 epoch 33/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  33/100 | lr 8.14e-05 | train loss 0.0831 | val ROC-AUC 0.7866 | best val 0.8255 @ep14 | EMA val 0.8013 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.9h
+seed 543 epoch 34/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  34/100 | lr 8.01e-05 | train loss 0.0821 | val ROC-AUC 0.7887 | best val 0.8255 @ep14 | EMA val 0.8001 | 48s (train 43s, eval 5s) | GPU max 53C | ETA<= 0.9h
+seed 543 epoch 35/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  35/100 | lr 7.87e-05 | train loss 0.0799 | val ROC-AUC 0.7877 | best val 0.8255 @ep14 | EMA val 0.7987 | 48s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.9h
+seed 543 epoch 36/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  36/100 | lr 7.73e-05 | train loss 0.0791 | val ROC-AUC 0.8035 | best val 0.8255 @ep14 | EMA val 0.7970 | 48s (train 43s, eval 5s) | GPU max 53C | ETA<= 0.9h
+seed 543 epoch 37/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  37/100 | lr 7.59e-05 | train loss 0.0792 | val ROC-AUC 0.7911 | best val 0.8255 @ep14 | EMA val 0.7960 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.8h
+seed 543 epoch 38/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  38/100 | lr 7.45e-05 | train loss 0.0769 | val ROC-AUC 0.8049 | best val 0.8255 @ep14 | EMA val 0.7975 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.8h
+seed 543 epoch 39/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  39/100 | lr 7.31e-05 | train loss 0.0755 | val ROC-AUC 0.7815 | best val 0.8255 @ep14 | EMA val 0.7962 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.8h
+seed 543 epoch 40/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  40/100 | lr 7.16e-05 | train loss 0.0755 | val ROC-AUC 0.7840 | best val 0.8255 @ep14 | EMA val 0.7950 | 49s (train 45s, eval 5s) | GPU max 53C | ETA<= 0.8h
+seed 543 epoch 41/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  41/100 | lr 7.01e-05 | train loss 0.0741 | val ROC-AUC 0.7945 | best val 0.8255 @ep14 | EMA val 0.7935 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.8h
+seed 543 epoch 42/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  42/100 | lr 6.86e-05 | train loss 0.0746 | val ROC-AUC 0.7834 | best val 0.8255 @ep14 | EMA val 0.7946 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.8h
+seed 543 epoch 43/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  43/100 | lr 6.70e-05 | train loss 0.0715 | val ROC-AUC 0.7772 | best val 0.8255 @ep14 | EMA val 0.7959 | 48s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.8h
+seed 543 epoch 44/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  44/100 | lr 6.55e-05 | train loss 0.0698 | val ROC-AUC 0.8032 | best val 0.8255 @ep14 | EMA val 0.7936 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.8h
+seed 543 epoch 45/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  45/100 | lr 6.39e-05 | train loss 0.0693 | val ROC-AUC 0.7861 | best val 0.8255 @ep14 | EMA val 0.7932 | 49s (train 45s, eval 5s) | GPU max 52C | ETA<= 0.7h
+seed 543 epoch 46/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  46/100 | lr 6.23e-05 | train loss 0.0696 | val ROC-AUC 0.8026 | best val 0.8255 @ep14 | EMA val 0.7896 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.7h
+seed 543 epoch 47/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  47/100 | lr 6.07e-05 | train loss 0.0669 | val ROC-AUC 0.7827 | best val 0.8255 @ep14 | EMA val 0.7916 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.7h
+seed 543 epoch 48/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  48/100 | lr 5.90e-05 | train loss 0.0668 | val ROC-AUC 0.7683 | best val 0.8255 @ep14 | EMA val 0.7927 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.7h
+seed 543 epoch 49/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  49/100 | lr 5.74e-05 | train loss 0.0658 | val ROC-AUC 0.7797 | best val 0.8255 @ep14 | EMA val 0.7916 | 49s (train 45s, eval 5s) | GPU max 53C | ETA<= 0.7h
+seed 543 epoch 50/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  50/100 | lr 5.58e-05 | train loss 0.0649 | val ROC-AUC 0.7967 | best val 0.8255 @ep14 | EMA val 0.7934 | 49s (train 45s, eval 5s) | GPU max 53C | ETA<= 0.7h
+seed 543 epoch 51/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  51/100 | lr 5.41e-05 | train loss 0.0645 | val ROC-AUC 0.7973 | best val 0.8255 @ep14 | EMA val 0.7937 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.7h
+seed 543 epoch 52/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  52/100 | lr 5.25e-05 | train loss 0.0632 | val ROC-AUC 0.7866 | best val 0.8255 @ep14 | EMA val 0.7946 | 48s (train 43s, eval 5s) | GPU max 53C | ETA<= 0.6h
+seed 543 epoch 53/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  53/100 | lr 5.08e-05 | train loss 0.0619 | val ROC-AUC 0.7807 | best val 0.8255 @ep14 | EMA val 0.7975 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.6h
+seed 543 epoch 54/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  54/100 | lr 4.92e-05 | train loss 0.0639 | val ROC-AUC 0.8055 | best val 0.8255 @ep14 | EMA val 0.7990 | 49s (train 45s, eval 5s) | GPU max 52C | ETA<= 0.6h
+seed 543 epoch 55/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  55/100 | lr 4.75e-05 | train loss 0.0613 | val ROC-AUC 0.8022 | best val 0.8255 @ep14 | EMA val 0.7997 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.6h
+seed 543 epoch 56/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  56/100 | lr 4.59e-05 | train loss 0.0594 | val ROC-AUC 0.8053 | best val 0.8255 @ep14 | EMA val 0.8021 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.6h
+seed 543 epoch 57/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  57/100 | lr 4.42e-05 | train loss 0.0599 | val ROC-AUC 0.8019 | best val 0.8255 @ep14 | EMA val 0.8031 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.6h
+seed 543 epoch 58/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  58/100 | lr 4.26e-05 | train loss 0.0577 | val ROC-AUC 0.7892 | best val 0.8255 @ep14 | EMA val 0.8039 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.6h
+seed 543 epoch 59/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  59/100 | lr 4.10e-05 | train loss 0.0567 | val ROC-AUC 0.7819 | best val 0.8255 @ep14 | EMA val 0.8027 | 49s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.6h
+seed 543 epoch 60/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  60/100 | lr 3.93e-05 | train loss 0.0584 | val ROC-AUC 0.7979 | best val 0.8255 @ep14 | EMA val 0.7990 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.5h
+seed 543 epoch 61/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  61/100 | lr 3.77e-05 | train loss 0.0546 | val ROC-AUC 0.7868 | best val 0.8255 @ep14 | EMA val 0.7975 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.5h
+seed 543 epoch 62/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  62/100 | lr 3.61e-05 | train loss 0.0584 | val ROC-AUC 0.8034 | best val 0.8255 @ep14 | EMA val 0.7959 | 48s (train 44s, eval 5s) | GPU max 53C | ETA<= 0.5h
+seed 543 epoch 63/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  63/100 | lr 3.45e-05 | train loss 0.0551 | val ROC-AUC 0.8015 | best val 0.8255 @ep14 | EMA val 0.7996 | 49s (train 45s, eval 5s) | GPU max 52C | ETA<= 0.5h
+seed 543 epoch 64/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  64/100 | lr 3.30e-05 | train loss 0.0542 | val ROC-AUC 0.8041 | best val 0.8255 @ep14 | EMA val 0.8018 | 49s (train 45s, eval 5s) | GPU max 52C | ETA<= 0.5h
+seed 543 epoch 65/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  65/100 | lr 3.14e-05 | train loss 0.0527 | val ROC-AUC 0.7985 | best val 0.8255 @ep14 | EMA val 0.8032 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.5h
+seed 543 epoch 66/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  66/100 | lr 2.99e-05 | train loss 0.0539 | val ROC-AUC 0.7842 | best val 0.8255 @ep14 | EMA val 0.8028 | 48s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.5h
+seed 543 epoch 67/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  67/100 | lr 2.84e-05 | train loss 0.0522 | val ROC-AUC 0.8026 | best val 0.8255 @ep14 | EMA val 0.8011 | 48s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.4h
+seed 543 epoch 68/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  68/100 | lr 2.69e-05 | train loss 0.0527 | val ROC-AUC 0.7861 | best val 0.8255 @ep14 | EMA val 0.8001 | 48s (train 43s, eval 5s) | GPU max 52C | ETA<= 0.4h
+seed 543 epoch 69/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  69/100 | lr 2.55e-05 | train loss 0.0511 | val ROC-AUC 0.7961 | best val 0.8255 @ep14 | EMA val 0.7970 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.4h
+seed 543 epoch 70/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  70/100 | lr 2.41e-05 | train loss 0.0497 | val ROC-AUC 0.7761 | best val 0.8255 @ep14 | EMA val 0.7950 | 49s (train 45s, eval 5s) | GPU max 52C | ETA<= 0.4h
+seed 543 epoch 71/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  71/100 | lr 2.27e-05 | train loss 0.0519 | val ROC-AUC 0.7851 | best val 0.8255 @ep14 | EMA val 0.7911 | 49s (train 45s, eval 5s) | GPU max 52C | ETA<= 0.4h
+seed 543 epoch 72/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  72/100 | lr 2.13e-05 | train loss 0.0496 | val ROC-AUC 0.7949 | best val 0.8255 @ep14 | EMA val 0.7913 | 49s (train 45s, eval 5s) | GPU max 52C | ETA<= 0.4h
+seed 543 epoch 73/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  73/100 | lr 1.99e-05 | train loss 0.0478 | val ROC-AUC 0.7848 | best val 0.8255 @ep14 | EMA val 0.7916 | 48s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.4h
+seed 543 epoch 74/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  74/100 | lr 1.86e-05 | train loss 0.0482 | val ROC-AUC 0.8026 | best val 0.8255 @ep14 | EMA val 0.7940 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.4h
+seed 543 epoch 75/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  75/100 | lr 1.74e-05 | train loss 0.0487 | val ROC-AUC 0.7921 | best val 0.8255 @ep14 | EMA val 0.7954 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.3h
+seed 543 epoch 76/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  76/100 | lr 1.61e-05 | train loss 0.0480 | val ROC-AUC 0.7895 | best val 0.8255 @ep14 | EMA val 0.7944 | 49s (train 44s, eval 5s) | GPU max 52C | ETA<= 0.3h
+seed 543 epoch 77/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  77/100 | lr 1.49e-05 | train loss 0.0481 | val ROC-AUC 0.7917 | best val 0.8255 @ep14 | EMA val 0.7946 | 50s (train 45s, eval 5s) | GPU max 51C | ETA<= 0.3h
+seed 543 epoch 78/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  78/100 | lr 1.38e-05 | train loss 0.0455 | val ROC-AUC 0.7907 | best val 0.8255 @ep14 | EMA val 0.7948 | 49s (train 44s, eval 5s) | GPU max 51C | ETA<= 0.3h
+seed 543 epoch 79/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  79/100 | lr 1.27e-05 | train loss 0.0461 | val ROC-AUC 0.7950 | best val 0.8255 @ep14 | EMA val 0.7953 | 49s (train 44s, eval 5s) | GPU max 51C | ETA<= 0.3h
+seed 543 epoch 80/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  80/100 | lr 1.16e-05 | train loss 0.0484 | val ROC-AUC 0.7942 | best val 0.8255 @ep14 | EMA val 0.7960 | 49s (train 44s, eval 5s) | GPU max 51C | ETA<= 0.3h
+seed 543 epoch 81/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  81/100 | lr 1.05e-05 | train loss 0.0439 | val ROC-AUC 0.7920 | best val 0.8255 @ep14 | EMA val 0.7956 | 49s (train 44s, eval 5s) | GPU max 51C | ETA<= 0.3h
+seed 543 epoch 82/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  82/100 | lr 9.55e-06 | train loss 0.0469 | val ROC-AUC 0.7921 | best val 0.8255 @ep14 | EMA val 0.7954 | 49s (train 44s, eval 5s) | GPU max 51C | ETA<= 0.2h
+seed 543 epoch 83/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  83/100 | lr 8.60e-06 | train loss 0.0474 | val ROC-AUC 0.7953 | best val 0.8255 @ep14 | EMA val 0.7959 | 49s (train 45s, eval 5s) | GPU max 51C | ETA<= 0.2h
+seed 543 epoch 84/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  84/100 | lr 7.70e-06 | train loss 0.0439 | val ROC-AUC 0.7962 | best val 0.8255 @ep14 | EMA val 0.7962 | 49s (train 44s, eval 5s) | GPU max 51C | ETA<= 0.2h
+seed 543 epoch 85/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  85/100 | lr 6.84e-06 | train loss 0.0438 | val ROC-AUC 0.7982 | best val 0.8255 @ep14 | EMA val 0.7958 | 49s (train 45s, eval 5s) | GPU max 51C | ETA<= 0.2h
+seed 543 epoch 86/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  86/100 | lr 6.03e-06 | train loss 0.0428 | val ROC-AUC 0.7977 | best val 0.8255 @ep14 | EMA val 0.7964 | 49s (train 44s, eval 5s) | GPU max 51C | ETA<= 0.2h
+seed 543 epoch 87/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  87/100 | lr 5.26e-06 | train loss 0.0444 | val ROC-AUC 0.7922 | best val 0.8255 @ep14 | EMA val 0.7966 | 48s (train 44s, eval 5s) | GPU max 51C | ETA<= 0.2h
+seed 543 epoch 88/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  88/100 | lr 4.55e-06 | train loss 0.0442 | val ROC-AUC 0.7931 | best val 0.8255 @ep14 | EMA val 0.7974 | 49s (train 44s, eval 5s) | GPU max 51C | ETA<= 0.2h
+seed 543 epoch 89/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  89/100 | lr 3.89e-06 | train loss 0.0422 | val ROC-AUC 0.7985 | best val 0.8255 @ep14 | EMA val 0.7977 | 49s (train 44s, eval 5s) | GPU max 51C | ETA<= 0.1h
+seed 543 epoch 90/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  90/100 | lr 3.27e-06 | train loss 0.0440 | val ROC-AUC 0.7935 | best val 0.8255 @ep14 | EMA val 0.7978 | 49s (train 44s, eval 5s) | GPU max 51C | ETA<= 0.1h
+seed 543 epoch 91/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  91/100 | lr 2.71e-06 | train loss 0.0447 | val ROC-AUC 0.7965 | best val 0.8255 @ep14 | EMA val 0.7977 | 49s (train 45s, eval 5s) | GPU max 51C | ETA<= 0.1h
+seed 543 epoch 92/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  92/100 | lr 2.20e-06 | train loss 0.0440 | val ROC-AUC 0.7926 | best val 0.8255 @ep14 | EMA val 0.7975 | 49s (train 45s, eval 5s) | GPU max 51C | ETA<= 0.1h
+seed 543 epoch 93/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  93/100 | lr 1.74e-06 | train loss 0.0433 | val ROC-AUC 0.7877 | best val 0.8255 @ep14 | EMA val 0.7971 | 49s (train 44s, eval 5s) | GPU max 51C | ETA<= 0.1h
+seed 543 epoch 94/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  94/100 | lr 1.33e-06 | train loss 0.0429 | val ROC-AUC 0.7989 | best val 0.8255 @ep14 | EMA val 0.7970 | 48s (train 44s, eval 5s) | GPU max 51C | ETA<= 0.1h
+seed 543 epoch 95/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  95/100 | lr 9.81e-07 | train loss 0.0431 | val ROC-AUC 0.7956 | best val 0.8255 @ep14 | EMA val 0.7968 | 49s (train 44s, eval 5s) | GPU max 51C | ETA<= 0.1h
+seed 543 epoch 96/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  96/100 | lr 6.82e-07 | train loss 0.0426 | val ROC-AUC 0.7962 | best val 0.8255 @ep14 | EMA val 0.7966 | 49s (train 44s, eval 5s) | GPU max 51C | ETA<= 0.1h
+seed 543 epoch 97/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  97/100 | lr 4.37e-07 | train loss 0.0420 | val ROC-AUC 0.7894 | best val 0.8255 @ep14 | EMA val 0.7966 | 49s (train 45s, eval 5s) | GPU max 51C | ETA<= 0.0h
+seed 543 epoch 98/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  98/100 | lr 2.46e-07 | train loss 0.0427 | val ROC-AUC 0.7940 | best val 0.8255 @ep14 | EMA val 0.7965 | 49s (train 44s, eval 5s) | GPU max 51C | ETA<= 0.0h
+seed 543 epoch 99/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch  99/100 | lr 1.09e-07 | train loss 0.0415 | val ROC-AUC 0.7991 | best val 0.8255 @ep14 | EMA val 0.7965 | 49s (train 44s, eval 5s) | GPU max 51C | ETA<= 0.0h
+seed 543 epoch 100/100:   0%|          | 0/1029 [00:00<?, ?it/s]
+[seed 543] epoch 100/100 | lr 2.73e-08 | train loss 0.0424 | val ROC-AUC 0.7915 | best val 0.8255 @ep14 | EMA val 0.7964 | 49s (train 44s, eval 5s) | GPU max 51C | ETA<= 0.0h
+[seed 543] FINAL TEST (evaluated once): raw epoch 14 val 0.8255 test 0.7734 | EMA epoch 20 val 0.8219 test 0.7782 (ROC-AUC, higher is better)
+--- cell 17 ---
+GPS + EMA | gps_conf_GPS_ema_ep100_molhiv | ROC-AUC (higher is better)
+ seed  epochs  raw_epoch  raw_val  raw_test  ema_epoch  ema_val  ema_test  hours  train_s_per_epoch  total_s_per_epoch
+  101 100/100         30   0.8225    0.7840         38   0.8111    0.7927 1.3385            43.6222            48.1855
+  202 100/100         15   0.8166    0.7669         16   0.8085    0.7774 1.3481            43.9524            48.5310
+  323 100/100         24   0.8175    0.7644         21   0.7994    0.7783 1.3530            44.1291            48.7094
+  432 100/100         40   0.8146    0.7984         49   0.7987    0.8011 1.3573            44.2799            48.8643
+  543 100/100         14   0.8255    0.7734         20   0.8219    0.7782 1.3555            44.2190            48.7997
+
+mean ± sample SD (ddof=1) over 5 seed(s): raw test 0.7774 ± 0.0140 | EMA test 0.7855 ± 0.0108
+A mean ± SD over fewer than 3 seeds is only a description; do not call it a confidence interval.
+run manifest: 5 row(s) -> ~/thesis/outputs/pairhgt/outputs/confirmatory_molhiv/run_manifest.csv
+    model              gpu  seeds  params  train_s_per_epoch  val_eval_s_per_epoch  total_s_per_epoch  hours_per_seed  time_vs_GPS+EMA
+GPS + EMA NVIDIA RTX A4000      5  558673              44.04                  4.56              48.62            1.35              1.0
+train = training steps incl. EMA update; val_eval = validation of raw + EMA weights; no test pass inside an epoch (protocol v2). For the thesis cost table use only seeds that had the GPU alone.
+--- cell 19 ---
+
+=== PairHGT  minus  GPS + EMA   (ogbg-molhiv, ROC-AUC, higher is better; matched seeds) ===
+  no matched finished seeds with a final test result yet
+GPS sanity line (ogbg-molhiv, raw weights, 5 seed(s)): ours 0.7774 ± 0.0140 vs published 0.7880 ± 0.0101 (10 seeds): gap -0.0106 = -1.05 published SDs  (within 2 published SDs)
+--- cell 21 ---
+        dataset  metric weights  n_seeds  gps_mean  pairhgt_mean  diff_mean  ci_lo  ci_hi  seeds_in_favour  diff_in_published_sd
+   ogbg-molpcba      AP     raw        5    0.2904        0.2963     0.0059 0.0021 0.0097              5.0                2.1143
+   ogbg-molpcba      AP     EMA        5    0.2980        0.3061     0.0082 0.0039 0.0124              5.0                2.9111
+  Peptides-func      AP     raw        0       NaN           NaN        NaN    NaN    NaN              NaN                   NaN
+  Peptides-func      AP     EMA        0       NaN           NaN        NaN    NaN    NaN              NaN                   NaN
+Peptides-struct     MAE     raw        0       NaN           NaN        NaN    NaN    NaN              NaN                   NaN
+Peptides-struct     MAE     EMA        0       NaN           NaN        NaN    NaN    NaN              NaN                   NaN
+    ogbg-molhiv ROC-AUC     raw        0       NaN           NaN        NaN    NaN    NaN              NaN                   NaN
+    ogbg-molhiv ROC-AUC     EMA        0       NaN           NaN        NaN    NaN    NaN              NaN                   NaN
+-> ~/thesis/outputs/pairhgt/outputs/confirmatory_all_datasets/summary_all_datasets.csv and .tex (molpcba read from ~/thesis/outputs/pairhgt/checkpoints, read only)
+--- cell 23 ---
+===== 2026-11-23 08:26:47 notebook run ended (exit 0); executed notebook: ~/thesis/outputs/lab_runs/notebooks_gen/molhiv_GPS_ema_20261123_014004.ipynb =====

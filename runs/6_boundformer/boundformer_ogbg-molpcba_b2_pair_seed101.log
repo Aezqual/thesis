@@ -1,0 +1,429 @@
+
+===== 2026-11-13 08:58:43 turn 1 (6-hour slot) =====
+[b2_pair] ogbg-molpcba seed 101 | params 9,783,668 | NVIDIA RTX A4000 | amp none | steps/epoch 685 | splits {'train': 350343, 'valid': 43793, 'test': 43793} | test peek every 5 | EMA half-life 2 epochs (decay 0.999494; reported weights: EMA)
+  epoch 0 step 200/685 loss 0.6966 lr 5.00e-10 1117 graphs/s
+  epoch 0 step 400/685 loss 0.6966 lr 5.00e-10 1115 graphs/s
+  epoch 0 step 600/685 loss 0.6966 lr 5.00e-10 1113 graphs/s
+[b2_pair s101] epoch 0 loss 0.6966 val 0.0255 (raw 0.0255) | best 0.0255 (epoch 0) | 315s + eval 34s | remaining ~8.7 h
+  epoch 1 step 200/685 loss 0.5537 lr 1.00e-04 1112 graphs/s
+  epoch 1 step 400/685 loss 0.4648 lr 1.00e-04 1110 graphs/s
+  epoch 1 step 600/685 loss 0.3844 lr 1.00e-04 1110 graphs/s
+[b2_pair s101] epoch 1 loss 0.3564 val 0.0401 (raw 0.0403) | best 0.0401 (epoch 1) | 316s + eval 34s | remaining ~8.6 h
+  epoch 2 step 200/685 loss 0.0975 lr 2.00e-04 1110 graphs/s
+  epoch 2 step 400/685 loss 0.0822 lr 2.00e-04 1108 graphs/s
+  epoch 2 step 600/685 loss 0.0735 lr 2.00e-04 1111 graphs/s
+[b2_pair s101] epoch 2 loss 0.0710 val 0.0663 (raw 0.0725) | best 0.0663 (epoch 2) | 316s + eval 34s | remaining ~8.5 h
+  epoch 3 step 200/685 loss 0.0511 lr 3.00e-04 1106 graphs/s
+  epoch 3 step 400/685 loss 0.0499 lr 3.00e-04 1108 graphs/s
+  epoch 3 step 600/685 loss 0.0492 lr 3.00e-04 1110 graphs/s
+[b2_pair s101] epoch 3 loss 0.0488 val 0.1022 (raw 0.1089) | best 0.1022 (epoch 3) | 316s + eval 34s | remaining ~8.4 h
+  epoch 4 step 200/685 loss 0.0461 lr 4.00e-04 1112 graphs/s
+  epoch 4 step 400/685 loss 0.0458 lr 4.00e-04 1113 graphs/s
+  epoch 4 step 600/685 loss 0.0455 lr 4.00e-04 1112 graphs/s
+[test peek] epoch 4: best validation 0.1325 (epoch 4) -> test 0.1312  (screening look only: never used for any choice (validation decides))
+[b2_pair s101] epoch 4 loss 0.0452 val 0.1325 (raw 0.1377) | best 0.1325 (epoch 4) | 315s + eval 34s | remaining ~8.3 h
+  epoch 5 step 200/685 loss 0.0436 lr 5.00e-04 1111 graphs/s
+  epoch 5 step 400/685 loss 0.0435 lr 5.00e-04 1111 graphs/s
+  epoch 5 step 600/685 loss 0.0432 lr 5.00e-04 1110 graphs/s
+[b2_pair s101] epoch 5 loss 0.0431 val 0.1558 (raw 0.1597) | best 0.1558 (epoch 5) | 316s + eval 34s | remaining ~8.2 h
+  epoch 6 step 200/685 loss 0.0420 lr 5.00e-04 1103 graphs/s
+  epoch 6 step 400/685 loss 0.0419 lr 5.00e-04 1105 graphs/s
+  epoch 6 step 600/685 loss 0.0416 lr 5.00e-04 1107 graphs/s
+[b2_pair s101] epoch 6 loss 0.0415 val 0.1749 (raw 0.1717) | best 0.1749 (epoch 6) | 316s + eval 34s | remaining ~8.2 h
+  epoch 7 step 200/685 loss 0.0404 lr 4.99e-04 1109 graphs/s
+  epoch 7 step 400/685 loss 0.0404 lr 4.99e-04 1111 graphs/s
+  epoch 7 step 600/685 loss 0.0403 lr 4.99e-04 1111 graphs/s
+[b2_pair s101] epoch 7 loss 0.0402 val 0.1912 (raw 0.1864) | best 0.1912 (epoch 7) | 316s + eval 34s | remaining ~8.1 h
+  epoch 8 step 200/685 loss 0.0393 lr 4.99e-04 1112 graphs/s
+  epoch 8 step 400/685 loss 0.0393 lr 4.99e-04 1111 graphs/s
+  epoch 8 step 600/685 loss 0.0392 lr 4.99e-04 1111 graphs/s
+[b2_pair s101] epoch 8 loss 0.0392 val 0.2038 (raw 0.1934) | best 0.2038 (epoch 8) | 316s + eval 34s | remaining ~8.0 h
+  epoch 9 step 200/685 loss 0.0387 lr 4.98e-04 1109 graphs/s
+  epoch 9 step 400/685 loss 0.0384 lr 4.98e-04 1110 graphs/s
+  epoch 9 step 600/685 loss 0.0383 lr 4.98e-04 1111 graphs/s
+[test peek] epoch 9: best validation 0.2144 (epoch 9) -> test 0.2096  (screening look only: never used for any choice (validation decides))
+[b2_pair s101] epoch 9 loss 0.0383 val 0.2144 (raw 0.2040) | best 0.2144 (epoch 9) | 316s + eval 35s | remaining ~7.9 h
+  epoch 10 step 200/685 loss 0.0377 lr 4.97e-04 1114 graphs/s
+  epoch 10 step 400/685 loss 0.0374 lr 4.97e-04 1113 graphs/s
+  epoch 10 step 600/685 loss 0.0374 lr 4.97e-04 1112 graphs/s
+[b2_pair s101] epoch 10 loss 0.0374 val 0.2251 (raw 0.2174) | best 0.2251 (epoch 10) | 315s + eval 34s | remaining ~7.8 h
+  epoch 11 step 200/685 loss 0.0370 lr 4.95e-04 1114 graphs/s
+  epoch 11 step 400/685 loss 0.0368 lr 4.95e-04 1111 graphs/s
+  epoch 11 step 600/685 loss 0.0368 lr 4.95e-04 1111 graphs/s
+[b2_pair s101] epoch 11 loss 0.0367 val 0.2355 (raw 0.2213) | best 0.2355 (epoch 11) | 315s + eval 34s | remaining ~7.7 h
+  epoch 12 step 200/685 loss 0.0358 lr 4.93e-04 1111 graphs/s
+  epoch 12 step 400/685 loss 0.0360 lr 4.93e-04 1110 graphs/s
+  epoch 12 step 600/685 loss 0.0360 lr 4.93e-04 1112 graphs/s
+[b2_pair s101] epoch 12 loss 0.0360 val 0.2450 (raw 0.2309) | best 0.2450 (epoch 12) | 315s + eval 34s | remaining ~7.6 h
+  epoch 13 step 200/685 loss 0.0352 lr 4.91e-04 1111 graphs/s
+  epoch 13 step 400/685 loss 0.0351 lr 4.91e-04 1111 graphs/s
+  epoch 13 step 600/685 loss 0.0353 lr 4.91e-04 1112 graphs/s
+[b2_pair s101] epoch 13 loss 0.0353 val 0.2540 (raw 0.2413) | best 0.2540 (epoch 13) | 315s + eval 34s | remaining ~7.5 h
+  epoch 14 step 200/685 loss 0.0345 lr 4.89e-04 1110 graphs/s
+  epoch 14 step 400/685 loss 0.0346 lr 4.89e-04 1113 graphs/s
+  epoch 14 step 600/685 loss 0.0347 lr 4.89e-04 1112 graphs/s
+[test peek] epoch 14: best validation 0.2598 (epoch 14) -> test 0.2559  (screening look only: never used for any choice (validation decides))
+[b2_pair s101] epoch 14 loss 0.0347 val 0.2598 (raw 0.2490) | best 0.2598 (epoch 14) | 315s + eval 34s | remaining ~7.4 h
+  epoch 15 step 200/685 loss 0.0340 lr 4.86e-04 1113 graphs/s
+  epoch 15 step 400/685 loss 0.0346 lr 4.86e-04 1113 graphs/s
+  epoch 15 step 600/685 loss 0.0359 lr 4.86e-04 1112 graphs/s
+[b2_pair s101] epoch 15 loss 0.0362 val 0.2284 (raw 0.2175) | best 0.2598 (epoch 14) | 315s + eval 34s | remaining ~7.4 h
+  epoch 16 step 200/685 loss 0.0377 lr 4.84e-04 1112 graphs/s
+  epoch 16 step 400/685 loss 0.0375 lr 4.84e-04 1111 graphs/s
+  epoch 16 step 600/685 loss 0.0370 lr 4.84e-04 1112 graphs/s
+[b2_pair s101] epoch 16 loss 0.0369 val 0.1713 (raw 0.2441) | best 0.2598 (epoch 14) | 315s + eval 34s | remaining ~7.3 h
+  epoch 17 step 200/685 loss 0.0354 lr 4.81e-04 1106 graphs/s
+  epoch 17 step 400/685 loss 0.0357 lr 4.81e-04 1112 graphs/s
+  epoch 17 step 600/685 loss 0.0357 lr 4.81e-04 1111 graphs/s
+[b2_pair s101] epoch 17 loss 0.0358 val 0.1933 (raw 0.2475) | best 0.2598 (epoch 14) | 315s + eval 34s | remaining ~7.2 h
+  epoch 18 step 200/685 loss 0.0361 lr 4.77e-04 1110 graphs/s
+  epoch 18 step 400/685 loss 0.0355 lr 4.77e-04 1113 graphs/s
+  epoch 18 step 600/685 loss 0.0355 lr 4.77e-04 1112 graphs/s
+[b2_pair s101] epoch 18 loss 0.0354 val 0.2004 (raw 0.2465) | best 0.2598 (epoch 14) | 315s + eval 34s | remaining ~7.1 h
+  epoch 19 step 200/685 loss 0.0342 lr 4.74e-04 1112 graphs/s
+  epoch 19 step 400/685 loss 0.0343 lr 4.74e-04 1112 graphs/s
+  epoch 19 step 600/685 loss 0.0342 lr 4.74e-04 1112 graphs/s
+[test peek] epoch 19: best validation 0.2598 (epoch 14) -> test 0.2559  (screening look only: never used for any choice (validation decides))
+[b2_pair s101] epoch 19 loss 0.0342 val 0.2263 (raw 0.2590) | best 0.2598 (epoch 14) | 315s + eval 34s | remaining ~7.0 h
+  epoch 20 step 200/685 loss 0.0336 lr 4.70e-04 1112 graphs/s
+  epoch 20 step 400/685 loss 0.0336 lr 4.70e-04 1114 graphs/s
+  epoch 20 step 600/685 loss 0.0337 lr 4.70e-04 1114 graphs/s
+[b2_pair s101] epoch 20 loss 0.0337 val 0.2407 (raw 0.2542) | best 0.2598 (epoch 14) | 315s + eval 34s | remaining ~6.9 h
+  epoch 21 step 200/685 loss 0.0332 lr 4.66e-04 1111 graphs/s
+  epoch 21 step 400/685 loss 0.0334 lr 4.66e-04 1114 graphs/s
+  epoch 21 step 600/685 loss 0.0338 lr 4.66e-04 1114 graphs/s
+[b2_pair s101] epoch 21 loss 0.0341 val 0.2418 (raw 0.2375) | best 0.2598 (epoch 14) | 315s + eval 34s | remaining ~6.8 h
+  epoch 22 step 200/685 loss 0.0348 lr 4.62e-04 1110 graphs/s
+  epoch 22 step 400/685 loss 0.0347 lr 4.62e-04 1114 graphs/s
+  epoch 22 step 600/685 loss 0.0345 lr 4.62e-04 1114 graphs/s
+[b2_pair s101] epoch 22 loss 0.0344 val 0.2308 (raw 0.2624) | best 0.2598 (epoch 14) | 315s + eval 34s | remaining ~6.7 h
+  epoch 23 step 200/685 loss 0.0333 lr 4.57e-04 1110 graphs/s
+  epoch 23 step 400/685 loss 0.0333 lr 4.57e-04 1112 graphs/s
+  epoch 23 step 600/685 loss 0.0334 lr 4.57e-04 1110 graphs/s
+[b2_pair s101] epoch 23 loss 0.0334 val 0.2413 (raw 0.2631) | best 0.2598 (epoch 14) | 316s + eval 34s | remaining ~6.7 h
+  epoch 24 step 200/685 loss 0.0331 lr 4.52e-04 1113 graphs/s
+  epoch 24 step 400/685 loss 0.0331 lr 4.52e-04 1114 graphs/s
+  epoch 24 step 600/685 loss 0.0333 lr 4.52e-04 1113 graphs/s
+[test peek] epoch 24: best validation 0.2598 (epoch 14) -> test 0.2559  (screening look only: never used for any choice (validation decides))
+[b2_pair s101] epoch 24 loss 0.0333 val 0.2472 (raw 0.2617) | best 0.2598 (epoch 14) | 315s + eval 34s | remaining ~6.6 h
+  epoch 25 step 200/685 loss 0.0327 lr 4.47e-04 1109 graphs/s
+  epoch 25 step 400/685 loss 0.0330 lr 4.47e-04 1112 graphs/s
+  epoch 25 step 600/685 loss 0.0331 lr 4.47e-04 1113 graphs/s
+[b2_pair s101] epoch 25 loss 0.0331 val 0.2528 (raw 0.2726) | best 0.2598 (epoch 14) | 315s + eval 34s | remaining ~6.5 h
+  epoch 26 step 200/685 loss 0.0328 lr 4.42e-04 1111 graphs/s
+  epoch 26 step 400/685 loss 0.0328 lr 4.42e-04 1110 graphs/s
+  epoch 26 step 600/685 loss 0.0330 lr 4.42e-04 1110 graphs/s
+[b2_pair s101] epoch 26 loss 0.0331 val 0.2530 (raw 0.2703) | best 0.2598 (epoch 14) | 315s + eval 34s | remaining ~6.4 h
+  epoch 27 step 200/685 loss 0.0325 lr 4.37e-04 1111 graphs/s
+  epoch 27 step 400/685 loss 0.0326 lr 4.37e-04 1111 graphs/s
+  epoch 27 step 600/685 loss 0.0326 lr 4.37e-04 1112 graphs/s
+[b2_pair s101] epoch 27 loss 0.0327 val 0.2562 (raw 0.2740) | best 0.2598 (epoch 14) | 315s + eval 34s | remaining ~6.3 h
+  epoch 28 step 200/685 loss 0.0323 lr 4.31e-04 1109 graphs/s
+  epoch 28 step 400/685 loss 0.0322 lr 4.31e-04 1110 graphs/s
+  epoch 28 step 600/685 loss 0.0323 lr 4.31e-04 1110 graphs/s
+[b2_pair s101] epoch 28 loss 0.0323 val 0.2680 (raw 0.2757) | best 0.2680 (epoch 28) | 315s + eval 34s | remaining ~6.2 h
+  epoch 29 step 200/685 loss 0.0320 lr 4.25e-04 1112 graphs/s
+  epoch 29 step 400/685 loss 0.0320 lr 4.25e-04 1112 graphs/s
+  epoch 29 step 600/685 loss 0.0319 lr 4.25e-04 1110 graphs/s
+[test peek] epoch 29: best validation 0.2726 (epoch 29) -> test 0.2716  (screening look only: never used for any choice (validation decides))
+[b2_pair s101] epoch 29 loss 0.0320 val 0.2726 (raw 0.2811) | best 0.2726 (epoch 29) | 316s + eval 34s | remaining ~6.1 h
+  epoch 30 step 200/685 loss 0.0316 lr 4.19e-04 1108 graphs/s
+  epoch 30 step 400/685 loss 0.0315 lr 4.19e-04 1109 graphs/s
+  epoch 30 step 600/685 loss 0.0316 lr 4.19e-04 1109 graphs/s
+[b2_pair s101] epoch 30 loss 0.0316 val 0.2771 (raw 0.2786) | best 0.2771 (epoch 30) | 316s + eval 34s | remaining ~6.0 h
+  epoch 31 step 200/685 loss 0.0312 lr 4.13e-04 1111 graphs/s
+  epoch 31 step 400/685 loss 0.0314 lr 4.13e-04 1110 graphs/s
+  epoch 31 step 600/685 loss 0.0315 lr 4.13e-04 1110 graphs/s
+[b2_pair s101] epoch 31 loss 0.0316 val 0.2771 (raw 0.2853) | best 0.2771 (epoch 30) | 316s + eval 35s | remaining ~6.0 h
+  epoch 32 step 200/685 loss 0.0313 lr 4.07e-04 1105 graphs/s
+  epoch 32 step 400/685 loss 0.0314 lr 4.07e-04 1106 graphs/s
+  epoch 32 step 600/685 loss 0.0315 lr 4.07e-04 1107 graphs/s
+[b2_pair s101] epoch 32 loss 0.0315 val 0.2753 (raw 0.2779) | best 0.2771 (epoch 30) | 316s + eval 34s | remaining ~5.9 h
+  epoch 33 step 200/685 loss 0.0311 lr 4.00e-04 1107 graphs/s
+  epoch 33 step 400/685 loss 0.0311 lr 4.00e-04 1108 graphs/s
+  epoch 33 step 600/685 loss 0.0311 lr 4.00e-04 1109 graphs/s
+[b2_pair s101] epoch 33 loss 0.0311 val 0.2802 (raw 0.2889) | best 0.2802 (epoch 33) | 316s + eval 34s | remaining ~5.8 h
+  epoch 34 step 200/685 loss 0.0309 lr 3.94e-04 1101 graphs/s
+  epoch 34 step 400/685 loss 0.0307 lr 3.94e-04 1104 graphs/s
+  epoch 34 step 600/685 loss 0.0306 lr 3.94e-04 1107 graphs/s
+[test peek] epoch 34: best validation 0.2832 (epoch 34) -> test 0.2821  (screening look only: never used for any choice (validation decides))
+[b2_pair s101] epoch 34 loss 0.0307 val 0.2832 (raw 0.2816) | best 0.2832 (epoch 34) | 317s + eval 34s | remaining ~5.7 h
+  epoch 35 step 200/685 loss 0.0301 lr 3.87e-04 1109 graphs/s
+  epoch 35 step 400/685 loss 0.0304 lr 3.87e-04 1110 graphs/s
+  epoch 35 step 600/685 loss 0.0306 lr 3.87e-04 1109 graphs/s
+[b2_pair s101] epoch 35 loss 0.0305 val 0.2858 (raw 0.2849) | best 0.2858 (epoch 35) | 316s + eval 34s | remaining ~5.6 h
+  epoch 36 step 200/685 loss 0.0304 lr 3.80e-04 1109 graphs/s
+  epoch 36 step 400/685 loss 0.0306 lr 3.80e-04 1110 graphs/s
+  epoch 36 step 600/685 loss 0.0305 lr 3.80e-04 1110 graphs/s
+[b2_pair s101] epoch 36 loss 0.0305 val 0.2886 (raw 0.2904) | best 0.2886 (epoch 36) | 316s + eval 34s | remaining ~5.5 h
+  epoch 37 step 200/685 loss 0.0304 lr 3.73e-04 1106 graphs/s
+  epoch 37 step 400/685 loss 0.0303 lr 3.73e-04 1107 graphs/s
+  epoch 37 step 600/685 loss 0.0303 lr 3.73e-04 1107 graphs/s
+[b2_pair s101] epoch 37 loss 0.0303 val 0.2909 (raw 0.2893) | best 0.2909 (epoch 37) | 316s + eval 35s | remaining ~5.4 h
+  epoch 38 step 200/685 loss 0.0296 lr 3.65e-04 1108 graphs/s
+  epoch 38 step 400/685 loss 0.0296 lr 3.65e-04 1109 graphs/s
+  epoch 38 step 600/685 loss 0.0298 lr 3.65e-04 1109 graphs/s
+[b2_pair s101] epoch 38 loss 0.0298 val 0.2955 (raw 0.2898) | best 0.2955 (epoch 38) | 316s + eval 35s | remaining ~5.3 h
+  epoch 39 step 200/685 loss 0.0294 lr 3.58e-04 1106 graphs/s
+  epoch 39 step 400/685 loss 0.0295 lr 3.58e-04 1108 graphs/s
+  epoch 39 step 600/685 loss 0.0296 lr 3.58e-04 1108 graphs/s
+[test peek] epoch 39: best validation 0.2983 (epoch 39) -> test 0.2922  (screening look only: never used for any choice (validation decides))
+[b2_pair s101] epoch 39 loss 0.0297 val 0.2983 (raw 0.2938) | best 0.2983 (epoch 39) | 316s + eval 34s | remaining ~5.3 h
+  epoch 40 step 200/685 loss 0.0294 lr 3.50e-04 1109 graphs/s
+  epoch 40 step 400/685 loss 0.0293 lr 3.50e-04 1109 graphs/s
+  epoch 40 step 600/685 loss 0.0295 lr 3.50e-04 1109 graphs/s
+[b2_pair s101] epoch 40 loss 0.0296 val 0.2975 (raw 0.2936) | best 0.2983 (epoch 39) | 316s + eval 34s | remaining ~5.2 h
+  epoch 41 step 200/685 loss 0.0291 lr 3.43e-04 1110 graphs/s
+  epoch 41 step 400/685 loss 0.0292 lr 3.43e-04 1110 graphs/s
+  epoch 41 step 600/685 loss 0.0293 lr 3.43e-04 1109 graphs/s
+[b2_pair s101] epoch 41 loss 0.0293 val 0.2989 (raw 0.2935) | best 0.2989 (epoch 41) | 316s + eval 35s | remaining ~5.1 h
+  epoch 42 step 200/685 loss 0.0287 lr 3.35e-04 1108 graphs/s
+  epoch 42 step 400/685 loss 0.0291 lr 3.35e-04 1108 graphs/s
+  epoch 42 step 600/685 loss 0.0291 lr 3.35e-04 1107 graphs/s
+[b2_pair s101] epoch 42 loss 0.0290 val 0.3007 (raw 0.2970) | best 0.3007 (epoch 42) | 316s + eval 34s | remaining ~5.0 h
+  epoch 43 step 200/685 loss 0.0286 lr 3.27e-04 1109 graphs/s
+  epoch 43 step 400/685 loss 0.0288 lr 3.27e-04 1109 graphs/s
+  epoch 43 step 600/685 loss 0.0289 lr 3.27e-04 1107 graphs/s
+[b2_pair s101] epoch 43 loss 0.0289 val 0.3014 (raw 0.2988) | best 0.3014 (epoch 43) | 317s + eval 35s | remaining ~4.9 h
+  epoch 44 step 200/685 loss 0.0282 lr 3.19e-04 1110 graphs/s
+  epoch 44 step 400/685 loss 0.0285 lr 3.19e-04 1109 graphs/s
+  epoch 44 step 600/685 loss 0.0286 lr 3.19e-04 1108 graphs/s
+[test peek] epoch 44: best validation 0.3020 (epoch 44) -> test 0.2967  (screening look only: never used for any choice (validation decides))
+[b2_pair s101] epoch 44 loss 0.0286 val 0.3020 (raw 0.2934) | best 0.3020 (epoch 44) | 316s + eval 34s | remaining ~4.8 h
+  epoch 45 step 200/685 loss 0.0283 lr 3.11e-04 1108 graphs/s
+  epoch 45 step 400/685 loss 0.0283 lr 3.11e-04 1109 graphs/s
+  epoch 45 step 600/685 loss 0.0283 lr 3.11e-04 1108 graphs/s
+[b2_pair s101] epoch 45 loss 0.0283 val 0.3038 (raw 0.2988) | best 0.3038 (epoch 45) | 316s + eval 35s | remaining ~4.7 h
+  epoch 46 step 200/685 loss 0.0278 lr 3.03e-04 1107 graphs/s
+  epoch 46 step 400/685 loss 0.0281 lr 3.03e-04 1107 graphs/s
+  epoch 46 step 600/685 loss 0.0282 lr 3.03e-04 1109 graphs/s
+[b2_pair s101] epoch 46 loss 0.0282 val 0.3044 (raw 0.2906) | best 0.3044 (epoch 46) | 316s + eval 34s | remaining ~4.6 h
+  epoch 47 step 200/685 loss 0.0277 lr 2.95e-04 1109 graphs/s
+  epoch 47 step 400/685 loss 0.0279 lr 2.95e-04 1109 graphs/s
+  epoch 47 step 600/685 loss 0.0280 lr 2.95e-04 1108 graphs/s
+[b2_pair s101] epoch 47 loss 0.0280 val 0.3055 (raw 0.3018) | best 0.3055 (epoch 47) | 316s + eval 34s | remaining ~4.6 h
+  epoch 48 step 200/685 loss 0.0278 lr 2.87e-04 1112 graphs/s
+  epoch 48 step 400/685 loss 0.0278 lr 2.87e-04 1111 graphs/s
+  epoch 48 step 600/685 loss 0.0278 lr 2.87e-04 1109 graphs/s
+[b2_pair s101] epoch 48 loss 0.0279 val 0.3060 (raw 0.3007) | best 0.3060 (epoch 48) | 316s + eval 34s | remaining ~4.5 h
+  epoch 49 step 200/685 loss 0.0273 lr 2.79e-04 1105 graphs/s
+  epoch 49 step 400/685 loss 0.0275 lr 2.79e-04 1106 graphs/s
+  epoch 49 step 600/685 loss 0.0276 lr 2.79e-04 1108 graphs/s
+[test peek] epoch 49: best validation 0.3073 (epoch 49) -> test 0.2998  (screening look only: never used for any choice (validation decides))
+[b2_pair s101] epoch 49 loss 0.0276 val 0.3073 (raw 0.3033) | best 0.3073 (epoch 49) | 316s + eval 34s | remaining ~4.4 h
+  epoch 50 step 200/685 loss 0.0273 lr 2.71e-04 1112 graphs/s
+  epoch 50 step 400/685 loss 0.0273 lr 2.71e-04 1109 graphs/s
+  epoch 50 step 600/685 loss 0.0274 lr 2.71e-04 1109 graphs/s
+[b2_pair s101] epoch 50 loss 0.0275 val 0.3088 (raw 0.3054) | best 0.3088 (epoch 50) | 316s + eval 35s | remaining ~4.3 h
+  epoch 51 step 200/685 loss 0.0273 lr 2.62e-04 1100 graphs/s
+  epoch 51 step 400/685 loss 0.0273 lr 2.62e-04 1105 graphs/s
+  epoch 51 step 600/685 loss 0.0273 lr 2.62e-04 1105 graphs/s
+[b2_pair s101] epoch 51 loss 0.0274 val 0.3095 (raw 0.3035) | best 0.3095 (epoch 51) | 317s + eval 34s | remaining ~4.2 h
+  epoch 52 step 200/685 loss 0.0270 lr 2.54e-04 1111 graphs/s
+  epoch 52 step 400/685 loss 0.0272 lr 2.54e-04 1109 graphs/s
+  epoch 52 step 600/685 loss 0.0271 lr 2.54e-04 1109 graphs/s
+[b2_pair s101] epoch 52 loss 0.0272 val 0.3094 (raw 0.3031) | best 0.3095 (epoch 51) | 316s + eval 34s | remaining ~4.1 h
+  epoch 53 step 200/685 loss 0.0267 lr 2.46e-04 1109 graphs/s
+  epoch 53 step 400/685 loss 0.0268 lr 2.46e-04 1109 graphs/s
+  epoch 53 step 600/685 loss 0.0269 lr 2.46e-04 1109 graphs/s
+[b2_pair s101] epoch 53 loss 0.0269 val 0.3102 (raw 0.3031) | best 0.3102 (epoch 53) | 316s + eval 34s | remaining ~4.0 h
+  epoch 54 step 200/685 loss 0.0267 lr 2.38e-04 1105 graphs/s
+  epoch 54 step 400/685 loss 0.0268 lr 2.38e-04 1108 graphs/s
+  epoch 54 step 600/685 loss 0.0268 lr 2.38e-04 1108 graphs/s
+[test peek] epoch 54: best validation 0.3115 (epoch 54) -> test 0.3004  (screening look only: never used for any choice (validation decides))
+[b2_pair s101] epoch 54 loss 0.0268 val 0.3115 (raw 0.3076) | best 0.3115 (epoch 54) | 316s + eval 34s | remaining ~3.9 h
+  epoch 55 step 200/685 loss 0.0264 lr 2.29e-04 1105 graphs/s
+  epoch 55 step 400/685 loss 0.0266 lr 2.29e-04 1107 graphs/s
+  epoch 55 step 600/685 loss 0.0267 lr 2.29e-04 1108 graphs/s
+[b2_pair s101] epoch 55 loss 0.0267 val 0.3124 (raw 0.3090) | best 0.3124 (epoch 55) | 316s + eval 34s | remaining ~3.9 h
+  epoch 56 step 200/685 loss 0.0264 lr 2.21e-04 1109 graphs/s
+  epoch 56 step 400/685 loss 0.0265 lr 2.21e-04 1108 graphs/s
+  epoch 56 step 600/685 loss 0.0265 lr 2.21e-04 1109 graphs/s
+[b2_pair s101] epoch 56 loss 0.0265 val 0.3131 (raw 0.3036) | best 0.3131 (epoch 56) | 316s + eval 34s | remaining ~3.8 h
+  epoch 57 step 200/685 loss 0.0264 lr 2.13e-04 1110 graphs/s
+  epoch 57 step 400/685 loss 0.0263 lr 2.13e-04 1108 graphs/s
+  epoch 57 step 600/685 loss 0.0263 lr 2.13e-04 1108 graphs/s
+[b2_pair s101] epoch 57 loss 0.0263 val 0.3133 (raw 0.3037) | best 0.3133 (epoch 57) | 316s + eval 34s | remaining ~3.7 h
+  epoch 58 step 200/685 loss 0.0260 lr 2.05e-04 1108 graphs/s
+  epoch 58 step 400/685 loss 0.0260 lr 2.05e-04 1107 graphs/s
+  epoch 58 step 600/685 loss 0.0261 lr 2.05e-04 1108 graphs/s
+[b2_pair s101] epoch 58 loss 0.0261 val 0.3136 (raw 0.3061) | best 0.3136 (epoch 58) | 316s + eval 35s | remaining ~3.6 h
+  epoch 59 step 200/685 loss 0.0258 lr 1.97e-04 1109 graphs/s
+  epoch 59 step 400/685 loss 0.0259 lr 1.97e-04 1108 graphs/s
+  epoch 59 step 600/685 loss 0.0261 lr 1.97e-04 1107 graphs/s
+[test peek] epoch 59: best validation 0.3136 (epoch 58) -> test 0.3000  (screening look only: never used for any choice (validation decides))
+[b2_pair s101] epoch 59 loss 0.0261 val 0.3130 (raw 0.3074) | best 0.3136 (epoch 58) | 316s + eval 34s | remaining ~3.5 h
+  epoch 60 step 200/685 loss 0.0257 lr 1.89e-04 1106 graphs/s
+  epoch 60 step 400/685 loss 0.0258 lr 1.89e-04 1106 graphs/s
+  epoch 60 step 600/685 loss 0.0258 lr 1.89e-04 1107 graphs/s
+[b2_pair s101] epoch 60 loss 0.0259 val 0.3137 (raw 0.3077) | best 0.3137 (epoch 60) | 316s + eval 34s | remaining ~3.4 h
+[pause] b2_pair seed 101 at epoch 61 batch 83 (deadline); state committed, run the same command to continue
+
+===== 2026-11-16 01:14:22 turn 2 (6-hour slot) =====
+[resume] b2_pair seed 101: epoch 61 batch 83; best validation 0.3137 at epoch 60
+[b2_pair] ogbg-molpcba seed 101 | params 9,783,668 | NVIDIA RTX A4000 | amp none | steps/epoch 685 | splits {'train': 350343, 'valid': 43793, 'test': 43793} | test peek every 5 | EMA half-life 2 epochs (decay 0.999494; reported weights: EMA)
+  epoch 61 step 200/685 loss 0.0256 lr 1.81e-04 1869 graphs/s
+  epoch 61 step 400/685 loss 0.0256 lr 1.81e-04 1398 graphs/s
+  epoch 61 step 600/685 loss 0.0257 lr 1.81e-04 1287 graphs/s
+[b2_pair s101] epoch 61 loss 0.0258 val 0.3124 (raw 0.3021) | best 0.3137 (epoch 60) | 316s + eval 34s | remaining ~3.3 h
+  epoch 62 step 200/685 loss 0.0256 lr 1.73e-04 1110 graphs/s
+  epoch 62 step 400/685 loss 0.0257 lr 1.73e-04 1111 graphs/s
+  epoch 62 step 600/685 loss 0.0257 lr 1.73e-04 1111 graphs/s
+[b2_pair s101] epoch 62 loss 0.0257 val 0.3108 (raw 0.3040) | best 0.3137 (epoch 60) | 315s + eval 34s | remaining ~3.2 h
+  epoch 63 step 200/685 loss 0.0252 lr 1.65e-04 1110 graphs/s
+  epoch 63 step 400/685 loss 0.0254 lr 1.65e-04 1110 graphs/s
+  epoch 63 step 600/685 loss 0.0255 lr 1.65e-04 1111 graphs/s
+[b2_pair s101] epoch 63 loss 0.0255 val 0.3110 (raw 0.3027) | best 0.3137 (epoch 60) | 315s + eval 34s | remaining ~3.2 h
+  epoch 64 step 200/685 loss 0.0251 lr 1.57e-04 1108 graphs/s
+  epoch 64 step 400/685 loss 0.0253 lr 1.57e-04 1110 graphs/s
+  epoch 64 step 600/685 loss 0.0253 lr 1.57e-04 1110 graphs/s
+[test peek] epoch 64: best validation 0.3137 (epoch 60) -> test 0.2997  (screening look only: never used for any choice (validation decides))
+[b2_pair s101] epoch 64 loss 0.0253 val 0.3106 (raw 0.3054) | best 0.3137 (epoch 60) | 316s + eval 35s | remaining ~3.1 h
+  epoch 65 step 200/685 loss 0.0251 lr 1.50e-04 1116 graphs/s
+  epoch 65 step 400/685 loss 0.0252 lr 1.50e-04 1113 graphs/s
+  epoch 65 step 600/685 loss 0.0253 lr 1.50e-04 1112 graphs/s
+[b2_pair s101] epoch 65 loss 0.0253 val 0.3096 (raw 0.3081) | best 0.3137 (epoch 60) | 315s + eval 34s | remaining ~3.0 h
+  epoch 66 step 200/685 loss 0.0249 lr 1.42e-04 1114 graphs/s
+  epoch 66 step 400/685 loss 0.0251 lr 1.42e-04 1113 graphs/s
+  epoch 66 step 600/685 loss 0.0251 lr 1.42e-04 1113 graphs/s
+[b2_pair s101] epoch 66 loss 0.0251 val 0.3102 (raw 0.3091) | best 0.3137 (epoch 60) | 315s + eval 34s | remaining ~2.9 h
+  epoch 67 step 200/685 loss 0.0246 lr 1.35e-04 1110 graphs/s
+  epoch 67 step 400/685 loss 0.0248 lr 1.35e-04 1111 graphs/s
+  epoch 67 step 600/685 loss 0.0249 lr 1.35e-04 1112 graphs/s
+[b2_pair s101] epoch 67 loss 0.0250 val 0.3116 (raw 0.3057) | best 0.3137 (epoch 60) | 315s + eval 34s | remaining ~2.8 h
+  epoch 68 step 200/685 loss 0.0247 lr 1.27e-04 1109 graphs/s
+  epoch 68 step 400/685 loss 0.0247 lr 1.27e-04 1110 graphs/s
+  epoch 68 step 600/685 loss 0.0248 lr 1.27e-04 1110 graphs/s
+[b2_pair s101] epoch 68 loss 0.0248 val 0.3110 (raw 0.3063) | best 0.3137 (epoch 60) | 316s + eval 34s | remaining ~2.7 h
+  epoch 69 step 200/685 loss 0.0244 lr 1.20e-04 1111 graphs/s
+  epoch 69 step 400/685 loss 0.0247 lr 1.20e-04 1111 graphs/s
+  epoch 69 step 600/685 loss 0.0247 lr 1.20e-04 1111 graphs/s
+[test peek] epoch 69: best validation 0.3137 (epoch 60) -> test 0.2997  (screening look only: never used for any choice (validation decides))
+[b2_pair s101] epoch 69 loss 0.0247 val 0.3104 (raw 0.3064) | best 0.3137 (epoch 60) | 315s + eval 34s | remaining ~2.6 h
+  epoch 70 step 200/685 loss 0.0245 lr 1.13e-04 1109 graphs/s
+  epoch 70 step 400/685 loss 0.0246 lr 1.13e-04 1110 graphs/s
+  epoch 70 step 600/685 loss 0.0246 lr 1.13e-04 1110 graphs/s
+[b2_pair s101] epoch 70 loss 0.0246 val 0.3109 (raw 0.3073) | best 0.3137 (epoch 60) | 316s + eval 34s | remaining ~2.5 h
+  epoch 71 step 200/685 loss 0.0245 lr 1.06e-04 1104 graphs/s
+  epoch 71 step 400/685 loss 0.0244 lr 1.06e-04 1108 graphs/s
+  epoch 71 step 600/685 loss 0.0245 lr 1.06e-04 1110 graphs/s
+[b2_pair s101] epoch 71 loss 0.0245 val 0.3105 (raw 0.3062) | best 0.3137 (epoch 60) | 316s + eval 34s | remaining ~2.5 h
+  epoch 72 step 200/685 loss 0.0243 lr 9.97e-05 1111 graphs/s
+  epoch 72 step 400/685 loss 0.0244 lr 9.97e-05 1110 graphs/s
+  epoch 72 step 600/685 loss 0.0244 lr 9.97e-05 1113 graphs/s
+[b2_pair s101] epoch 72 loss 0.0244 val 0.3112 (raw 0.3084) | best 0.3137 (epoch 60) | 315s + eval 34s | remaining ~2.4 h
+  epoch 73 step 200/685 loss 0.0241 lr 9.32e-05 1113 graphs/s
+  epoch 73 step 400/685 loss 0.0242 lr 9.32e-05 1110 graphs/s
+  epoch 73 step 600/685 loss 0.0243 lr 9.32e-05 1107 graphs/s
+[b2_pair s101] epoch 73 loss 0.0243 val 0.3121 (raw 0.3093) | best 0.3137 (epoch 60) | 316s + eval 34s | remaining ~2.3 h
+  epoch 74 step 200/685 loss 0.0241 lr 8.69e-05 1109 graphs/s
+  epoch 74 step 400/685 loss 0.0241 lr 8.69e-05 1110 graphs/s
+  epoch 74 step 600/685 loss 0.0242 lr 8.69e-05 1111 graphs/s
+[test peek] epoch 74: best validation 0.3137 (epoch 60) -> test 0.2997  (screening look only: never used for any choice (validation decides))
+[b2_pair s101] epoch 74 loss 0.0242 val 0.3118 (raw 0.3068) | best 0.3137 (epoch 60) | 315s + eval 34s | remaining ~2.2 h
+  epoch 75 step 200/685 loss 0.0240 lr 8.07e-05 1114 graphs/s
+  epoch 75 step 400/685 loss 0.0240 lr 8.07e-05 1112 graphs/s
+  epoch 75 step 600/685 loss 0.0241 lr 8.07e-05 1112 graphs/s
+[b2_pair s101] epoch 75 loss 0.0242 val 0.3108 (raw 0.3079) | best 0.3137 (epoch 60) | 315s + eval 34s | remaining ~2.1 h
+  epoch 76 step 200/685 loss 0.0241 lr 7.47e-05 1110 graphs/s
+  epoch 76 step 400/685 loss 0.0241 lr 7.47e-05 1112 graphs/s
+  epoch 76 step 600/685 loss 0.0241 lr 7.47e-05 1111 graphs/s
+[b2_pair s101] epoch 76 loss 0.0241 val 0.3106 (raw 0.3072) | best 0.3137 (epoch 60) | 315s + eval 34s | remaining ~2.0 h
+  epoch 77 step 200/685 loss 0.0239 lr 6.89e-05 1110 graphs/s
+  epoch 77 step 400/685 loss 0.0240 lr 6.89e-05 1111 graphs/s
+  epoch 77 step 600/685 loss 0.0240 lr 6.89e-05 1111 graphs/s
+[b2_pair s101] epoch 77 loss 0.0240 val 0.3099 (raw 0.3094) | best 0.3137 (epoch 60) | 315s + eval 34s | remaining ~1.9 h
+  epoch 78 step 200/685 loss 0.0239 lr 6.33e-05 1110 graphs/s
+  epoch 78 step 400/685 loss 0.0240 lr 6.33e-05 1111 graphs/s
+  epoch 78 step 600/685 loss 0.0239 lr 6.33e-05 1111 graphs/s
+[b2_pair s101] epoch 78 loss 0.0239 val 0.3099 (raw 0.3081) | best 0.3137 (epoch 60) | 316s + eval 34s | remaining ~1.8 h
+  epoch 79 step 200/685 loss 0.0236 lr 5.79e-05 1103 graphs/s
+  epoch 79 step 400/685 loss 0.0237 lr 5.79e-05 1108 graphs/s
+  epoch 79 step 600/685 loss 0.0238 lr 5.79e-05 1110 graphs/s
+[test peek] epoch 79: best validation 0.3137 (epoch 60) -> test 0.2997  (screening look only: never used for any choice (validation decides))
+[b2_pair s101] epoch 79 loss 0.0238 val 0.3100 (raw 0.3083) | best 0.3137 (epoch 60) | 317s + eval 34s | remaining ~1.8 h
+  epoch 80 step 200/685 loss 0.0236 lr 5.27e-05 1110 graphs/s
+  epoch 80 step 400/685 loss 0.0237 lr 5.27e-05 1111 graphs/s
+  epoch 80 step 600/685 loss 0.0237 lr 5.27e-05 1112 graphs/s
+[b2_pair s101] epoch 80 loss 0.0238 val 0.3096 (raw 0.3086) | best 0.3137 (epoch 60) | 315s + eval 34s | remaining ~1.7 h
+  epoch 81 step 200/685 loss 0.0236 lr 4.77e-05 1108 graphs/s
+  epoch 81 step 400/685 loss 0.0236 lr 4.77e-05 1111 graphs/s
+  epoch 81 step 600/685 loss 0.0237 lr 4.77e-05 1111 graphs/s
+[b2_pair s101] epoch 81 loss 0.0237 val 0.3096 (raw 0.3075) | best 0.3137 (epoch 60) | 315s + eval 34s | remaining ~1.6 h
+  epoch 82 step 200/685 loss 0.0235 lr 4.30e-05 1114 graphs/s
+  epoch 82 step 400/685 loss 0.0236 lr 4.30e-05 1109 graphs/s
+  epoch 82 step 600/685 loss 0.0236 lr 4.30e-05 1110 graphs/s
+[b2_pair s101] epoch 82 loss 0.0236 val 0.3095 (raw 0.3067) | best 0.3137 (epoch 60) | 316s + eval 35s | remaining ~1.5 h
+  epoch 83 step 200/685 loss 0.0236 lr 3.85e-05 1113 graphs/s
+  epoch 83 step 400/685 loss 0.0236 lr 3.85e-05 1111 graphs/s
+  epoch 83 step 600/685 loss 0.0236 lr 3.85e-05 1110 graphs/s
+[b2_pair s101] epoch 83 loss 0.0236 val 0.3093 (raw 0.3079) | best 0.3137 (epoch 60) | 316s + eval 34s | remaining ~1.4 h
+  epoch 84 step 200/685 loss 0.0233 lr 3.42e-05 1112 graphs/s
+  epoch 84 step 400/685 loss 0.0234 lr 3.42e-05 1111 graphs/s
+  epoch 84 step 600/685 loss 0.0235 lr 3.42e-05 1111 graphs/s
+[test peek] epoch 84: best validation 0.3137 (epoch 60) -> test 0.2997  (screening look only: never used for any choice (validation decides))
+[b2_pair s101] epoch 84 loss 0.0235 val 0.3094 (raw 0.3081) | best 0.3137 (epoch 60) | 315s + eval 34s | remaining ~1.3 h
+  epoch 85 step 200/685 loss 0.0235 lr 3.01e-05 1109 graphs/s
+  epoch 85 step 400/685 loss 0.0235 lr 3.01e-05 1110 graphs/s
+  epoch 85 step 600/685 loss 0.0235 lr 3.01e-05 1110 graphs/s
+[b2_pair s101] epoch 85 loss 0.0235 val 0.3092 (raw 0.3083) | best 0.3137 (epoch 60) | 316s + eval 35s | remaining ~1.2 h
+  epoch 86 step 200/685 loss 0.0232 lr 2.63e-05 1111 graphs/s
+  epoch 86 step 400/685 loss 0.0233 lr 2.63e-05 1112 graphs/s
+  epoch 86 step 600/685 loss 0.0234 lr 2.63e-05 1112 graphs/s
+[b2_pair s101] epoch 86 loss 0.0234 val 0.3086 (raw 0.3089) | best 0.3137 (epoch 60) | 315s + eval 34s | remaining ~1.1 h
+  epoch 87 step 200/685 loss 0.0232 lr 2.27e-05 1112 graphs/s
+  epoch 87 step 400/685 loss 0.0233 lr 2.27e-05 1114 graphs/s
+  epoch 87 step 600/685 loss 0.0233 lr 2.27e-05 1112 graphs/s
+[b2_pair s101] epoch 87 loss 0.0234 val 0.3085 (raw 0.3094) | best 0.3137 (epoch 60) | 315s + eval 34s | remaining ~1.1 h
+  epoch 88 step 200/685 loss 0.0233 lr 1.94e-05 1105 graphs/s
+  epoch 88 step 400/685 loss 0.0234 lr 1.94e-05 1109 graphs/s
+  epoch 88 step 600/685 loss 0.0234 lr 1.94e-05 1109 graphs/s
+[b2_pair s101] epoch 88 loss 0.0234 val 0.3091 (raw 0.3086) | best 0.3137 (epoch 60) | 316s + eval 34s | remaining ~1.0 h
+  epoch 89 step 200/685 loss 0.0234 lr 1.64e-05 1114 graphs/s
+  epoch 89 step 400/685 loss 0.0233 lr 1.64e-05 1110 graphs/s
+  epoch 89 step 600/685 loss 0.0233 lr 1.64e-05 1111 graphs/s
+[test peek] epoch 89: best validation 0.3137 (epoch 60) -> test 0.2997  (screening look only: never used for any choice (validation decides))
+[b2_pair s101] epoch 89 loss 0.0233 val 0.3096 (raw 0.3083) | best 0.3137 (epoch 60) | 315s + eval 34s | remaining ~0.9 h
+  epoch 90 step 200/685 loss 0.0234 lr 1.35e-05 1110 graphs/s
+  epoch 90 step 400/685 loss 0.0233 lr 1.35e-05 1110 graphs/s
+  epoch 90 step 600/685 loss 0.0233 lr 1.35e-05 1111 graphs/s
+[b2_pair s101] epoch 90 loss 0.0233 val 0.3093 (raw 0.3068) | best 0.3137 (epoch 60) | 315s + eval 34s | remaining ~0.8 h
+  epoch 91 step 200/685 loss 0.0232 lr 1.10e-05 1110 graphs/s
+  epoch 91 step 400/685 loss 0.0232 lr 1.10e-05 1113 graphs/s
+  epoch 91 step 600/685 loss 0.0232 lr 1.10e-05 1111 graphs/s
+[b2_pair s101] epoch 91 loss 0.0232 val 0.3089 (raw 0.3090) | best 0.3137 (epoch 60) | 316s + eval 35s | remaining ~0.7 h
+  epoch 92 step 200/685 loss 0.0233 lr 8.70e-06 1111 graphs/s
+  epoch 92 step 400/685 loss 0.0233 lr 8.70e-06 1111 graphs/s
+  epoch 92 step 600/685 loss 0.0232 lr 8.70e-06 1112 graphs/s
+[b2_pair s101] epoch 92 loss 0.0233 val 0.3090 (raw 0.3107) | best 0.3137 (epoch 60) | 315s + eval 34s | remaining ~0.6 h
+  epoch 93 step 200/685 loss 0.0232 lr 6.67e-06 1112 graphs/s
+  epoch 93 step 400/685 loss 0.0232 lr 6.67e-06 1112 graphs/s
+  epoch 93 step 600/685 loss 0.0232 lr 6.67e-06 1113 graphs/s
+[b2_pair s101] epoch 93 loss 0.0232 val 0.3089 (raw 0.3103) | best 0.3137 (epoch 60) | 315s + eval 34s | remaining ~0.5 h
+  epoch 94 step 200/685 loss 0.0232 lr 4.91e-06 1107 graphs/s
+  epoch 94 step 400/685 loss 0.0232 lr 4.91e-06 1108 graphs/s
+  epoch 94 step 600/685 loss 0.0232 lr 4.91e-06 1109 graphs/s
+[test peek] epoch 94: best validation 0.3137 (epoch 60) -> test 0.2997  (screening look only: never used for any choice (validation decides))
+[b2_pair s101] epoch 94 loss 0.0232 val 0.3091 (raw 0.3057) | best 0.3137 (epoch 60) | 316s + eval 34s | remaining ~0.4 h
+  epoch 95 step 200/685 loss 0.0231 lr 3.41e-06 1111 graphs/s
+  epoch 95 step 400/685 loss 0.0232 lr 3.41e-06 1109 graphs/s
+  epoch 95 step 600/685 loss 0.0232 lr 3.41e-06 1110 graphs/s
+[b2_pair s101] epoch 95 loss 0.0232 val 0.3091 (raw 0.3097) | best 0.3137 (epoch 60) | 316s + eval 34s | remaining ~0.4 h
+  epoch 96 step 200/685 loss 0.0230 lr 2.18e-06 1110 graphs/s
+  epoch 96 step 400/685 loss 0.0231 lr 2.18e-06 1111 graphs/s
+  epoch 96 step 600/685 loss 0.0231 lr 2.18e-06 1112 graphs/s
+[b2_pair s101] epoch 96 loss 0.0231 val 0.3091 (raw 0.3089) | best 0.3137 (epoch 60) | 315s + eval 36s | remaining ~0.3 h
+  epoch 97 step 200/685 loss 0.0231 lr 1.23e-06 1111 graphs/s
+  epoch 97 step 400/685 loss 0.0231 lr 1.23e-06 1112 graphs/s
+  epoch 97 step 600/685 loss 0.0232 lr 1.23e-06 1112 graphs/s
+[b2_pair s101] epoch 97 loss 0.0232 val 0.3091 (raw 0.3067) | best 0.3137 (epoch 60) | 315s + eval 34s | remaining ~0.2 h
+  epoch 98 step 200/685 loss 0.0231 lr 5.47e-07 1109 graphs/s
+  epoch 98 step 400/685 loss 0.0232 lr 5.47e-07 1111 graphs/s
+  epoch 98 step 600/685 loss 0.0232 lr 5.47e-07 1111 graphs/s
+[b2_pair s101] epoch 98 loss 0.0232 val 0.3091 (raw 0.3075) | best 0.3137 (epoch 60) | 315s + eval 34s | remaining ~0.1 h
+  epoch 99 step 200/685 loss 0.0232 lr 1.37e-07 1111 graphs/s
+  epoch 99 step 400/685 loss 0.0231 lr 1.37e-07 1111 graphs/s
+  epoch 99 step 600/685 loss 0.0232 lr 1.37e-07 1111 graphs/s
+[test peek] epoch 99: best validation 0.3137 (epoch 60) -> test 0.2997  (screening look only: never used for any choice (validation decides))
+[b2_pair s101] epoch 99 loss 0.0232 val 0.3089 (raw 0.3102) | best 0.3137 (epoch 60) | 316s + eval 34s | remaining ~0.0 h
+[done] b2_pair seed 101: best validation 0.3137 at epoch 60 (EMA weights); raw weights 0.3107 at epoch 92; test at the best epoch (viewed during training) 0.2997 (8.77 h of training over 2 session(s))

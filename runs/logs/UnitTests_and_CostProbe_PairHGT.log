@@ -1,0 +1,225 @@
+
+===== 2026-11-09 13:26:41 notebook turn: arm PairHGT, seed 101, budget 60 min, DEBUG ONLY =====
+===== 2026-11-09 13:26:42 notebook turn ended (exit 0); executed notebook: ~/thesis/outputs/lab_runs/notebooks/measure_PairHGT_debug.ipynb =====
+
+===== 2026-11-09 13:28:55 notebook turn: arm PairHGT, seed 101, budget 60 min, DEBUG ONLY =====
+--- cell 1 ---
+PAIRHGT | protocol v2_test_once | IS_KAGGLE=False ARM=PairHGT SEEDS=[101, 202, 323, 432, 543] DEBUG_ONLY=True RUN_DEBUG_FIRST=True | RUN_TAG=gps_conf_PairHGT_ep100_molpcba
+Model = PairHGT: GPS + pair channel (pair bias + write-back, value gate) [arm PairHGT], 100 epochs (FINAL regime) | pair dim 16, pair bias True, value gate True, triplet layers []
+EMA 0.9995 | checkpoint rule: best validation AP (strict improvement, first epoch on ties); raw and EMA weights each use their own validation curve | BASE_DIR=~/thesis/outputs/pairhgt | NUM_WORKERS=2
+--- cell 2 ---
+torch 2.11.0+cu128 | CUDA build 12.8 | PyG 2.8.0.post1 | OGB 1.3.6
+GPU: NVIDIA RTX A4000 | capability sm_86 | 15.6 GB
+--- cell 3 ---
+Thermal check: GPU at 38 C now | pause above 95 C, resume below 88 C
+--- cell 5 ---
+Dataset cache already present: ~/thesis/outputs/pairhgt/data/ogb/ogbg_molpcba
+RWSE loaded from cache
+graphs: total 437,929 | train 350,343 | val 43,793 | test 43,793 | ready in 1s
+steps/epoch: train 685, val 86, test 86
+--- cell 6 ---
+PairHGT: GPS + pair channel (pair bias + write-back, value gate) [arm PairHGT]: 9,751,972 parameters = baseline 9,744,860 + 7,112 (0.07%), of which the pair channel 7,112
+parameter count matches the expected 9,751,972 for arm PairHGT
+--- cell 7 ---
+--- cell 9 ---
+--- cell 10 ---
+--- cell 12 ---
+== 1. self-tests (no training) ==
+  [PASS] safe_torch_save keeps a .prev copy 
+  could not read x.pt (UnpicklingError); trying fallback
+  [PASS] corrupt checkpoint falls back to .prev 
+  [PASS] lr schedule: warm-up, peak, end 
+  [PASS] one missing target per row: loss is finite, equals the mean over the 4 observed entries and the official expression (loss 0.70846)
+  [PASS] gradient is finite and exactly zero on the missing entries 
+  [PASS] (why indexing is needed) multiplying a per-entry loss by a 0/1 mask gives NaN 
+  [PASS] a batch with no observed target gives a finite zero loss 
+  [PASS] eval_ap ignores NaN labels like the official routine 
+  [PASS] RWSE (fast batched) equals the official routine (max diff 0.00e+00)
+== 2. pair-channel unit tests (real batch) ==
+  [PASS] train / validation / test graph ids are disjoint (scaffold split of OGB) (350343/43793/43793)
+  [PASS] training graphs and evaluation graphs are different objects (no shared indices in the loaders) 
+  [PASS] every node is in exactly one chunk 
+  [PASS] every bond belongs to exactly one chunk 
+  [PASS] chunk round trip: cat(chunk values)[inv] puts each value back on its node 
+/tmp/ipykernel_1864707/1723497189.py:36: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  ok("one missing target per row: loss is finite, equals the mean over the 4 observed entries and the official expression", torch.isfinite(L1) and abs(float(L1) - float(official)) < 1e-7 and abs(float(L1) - float(manual)) < 1e-6, f"(loss {float(L1):.5f})")
+  [PASS] chunks respect the pair-cell budget (or hold a single graph) (2 chunks, largest 983,488 cells, real pair cells 353,569)
+  [PASS] shortest paths: 0-4 is 4 hops, diagonal 0, isolated node = 'far', symmetric 
+  [PASS] shortest paths: 1-3 is 2 hops 
+  [PASS] hand-written attention (no pair bias) equals nn.MultiheadAttention on real positions (max diff 7.9e-07)
+  [PASS] batch independence (float64, EVAL mode only: BatchNorm uses running statistics here; in training mode BatchNorm couples the molecules of a batch): outputs for 128 molecules equal those from two separate batches of 64 (max diff 1.8e-14)
+  [PASS] labels never enter the forward pass: replacing y does not change the output (max diff 1.2e-14; tolerance 1e-10)
+  [PASS] permuting the node order of the batch does not change the output (float64, eval) (max diff 1.4e-14, 6 chunks; float32/TF32 diff on the full batch 6.7e-03, information only)
+  [PASS] gradients reach the pair embedding, the attention bias (if present) and (if present) the triplet blocks (spd 3.7e-04, bias 1.8e-03, triplet 0.0e+00)
+  [PASS] value gate: a saturated gate (sigmoid = 1) equals the ungated attention 
+  [PASS] value gate at initialisation is sigmoid(2) = 0.88, i.e. a near-identity multiplier and NOT a no-op (it rescales the attention values from step one) 
+  [PASS] gradients reach the value-gate projections (2.4e-03)
+  parameters: 9,751,972 = baseline 9,744,860 + 7,112 (0.07%); pair channel alone 7,112
+  [PASS] EMA moves toward the live weights and BatchNorm statistics, and converges to them 
+  [PASS] EMA eval model carries the averaged state (and is a separate copy) 
+  [PASS] EMA state saves and loads exactly 
+  [PASS] plain GPS (VARIANT = 'gps' architecture) has exactly the baseline's parameter count 
+== 3. cost probe: plain GPS vs this model, on real full-size batches ==
+  train step: plain GPS 215 ms | PairHGT: GPS + pair channel (pair bias + write-back, value gate) [arm PairHGT] 368 ms | ratio 1.71x ; eval step 62 vs 151 ms
+  peak GPU memory in a training step: plain GPS 4.9 GiB | PairHGT: GPS + pair channel (pair bias + write-back, value gate) [arm PairHGT] 6.6 GiB of 15.6 GiB
+  [PASS] memory headroom (peak below 85% of VRAM) (lower PAIR_CELL_BUDGET if this fails)
+  seconds per epoch (compute only, data loading not included): plain GPS 153 | PairHGT: GPS + pair channel (pair bias + write-back, value gate) [arm PairHGT] 278
+  ESTIMATE, one seed of 100 epochs on THIS machine: 7.7 h; the plain GPS baseline by the same formula: 4.2 h
+  at 9 h per Kaggle session that is about 1 session(s) per seed (checkpoints resume across sessions); add ~5-10% for data loading
+== 4. small subset, 1 task ==
+  task 93: train positives 2217/15360, val positives 602, test positives 579
+  subset: train 15360 graphs (30 steps), val 4096, test 4096
+== 5. smoke run: 1 task, 1 epoch, then restart-and-resume ==
+[seed 0] new run | params 9,751,972 | steps/epoch 30 | PairHGT: GPS + pair channel (pair bias + write-back, value gate) [arm PairHGT], 1 epochs | protocol v2_test_once
+seed 0 epoch 1/1:   0%|          | 0/30 [00:00<?, ?it/s]
+Exception ignored in: <function _MultiProcessingDataLoaderIter.__del__ at 0x75662b52ede0>
+Traceback (most recent call last):
+  File "~/miniconda3/envs/thesis/lib/python3.11/site-packages/torch/utils/data/dataloader.py", line 1709, in __del__
+    self._shutdown_workers()
+  File "~/miniconda3/envs/thesis/lib/python3.11/site-packages/torch/utils/data/dataloader.py", line 1692, in _shutdown_workers
+    if w.is_alive():
+       ^^^^^^^^^^^^
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/process.py", line 160, in is_alive
+    assert self._parent_pid == os.getpid(), 'can only test a child process'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: can only test a child process
+Exception ignored in: <function _MultiProcessingDataLoaderIter.__del__ at 0x75662b52ede0>
+Traceback (most recent call last):
+  File "~/miniconda3/envs/thesis/lib/python3.11/site-packages/torch/utils/data/dataloader.py", line 1709, in __del__
+    self._shutdown_workers()
+  File "~/miniconda3/envs/thesis/lib/python3.11/site-packages/torch/utils/data/dataloader.py", line 1692, in _shutdown_workers
+    if w.is_alive():
+       ^^^^^^^^^^^^
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/process.py", line 160, in is_alive
+    assert self._parent_pid == os.getpid(), 'can only test a child process'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: can only test a child process
+[seed 0] epoch   1/1 | lr 5.00e-04 | train BCE 0.5895 | val AP 0.4214 | best val 0.4214 @ep1 | EMA val 0.3517 | 15s (train 12s, eval 3s) | GPU max 56C | ETA<= 0.0h
+  [PASS] 1-epoch smoke run finished (val AP 0.4214, 15s incl. model build)
+  [PASS] val AP is a number 
+  [PASS] TEST-ONCE: the test loader was NOT iterated during training (iterations: 0)
+  [PASS] TEST-ONCE: test_ap history is NaN before final_test 
+  [PASS] file written: best.pt 
+  [PASS] file written: last.pt 
+  [PASS] file written: progress.json 
+  [PASS] file written: best_preds.npz 
+  [PASS] no test logits exist before final_test 
+  [PASS] final_test refuses a different configuration 
+Exception ignored in: <function _MultiProcessingDataLoaderIter.__del__ at 0x75662b52ede0>
+Traceback (most recent call last):
+  File "~/miniconda3/envs/thesis/lib/python3.11/site-packages/torch/utils/data/dataloader.py", line 1709, in __del__
+    self._shutdown_workers()
+  File "~/miniconda3/envs/thesis/lib/python3.11/site-packages/torch/utils/data/dataloader.py", line 1692, in _shutdown_workers
+    if w.is_alive():
+       ^^^^^^^^^^^^
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/process.py", line 160, in is_alive
+    assert self._parent_pid == os.getpid(), 'can only test a child process'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: can only test a child process
+Exception ignored in: <function _MultiProcessingDataLoaderIter.__del__ at 0x75662b52ede0>
+Traceback (most recent call last):
+  File "~/miniconda3/envs/thesis/lib/python3.11/site-packages/torch/utils/data/dataloader.py", line 1709, in __del__
+    self._shutdown_workers()
+  File "~/miniconda3/envs/thesis/lib/python3.11/site-packages/torch/utils/data/dataloader.py", line 1692, in _shutdown_workers
+    if w.is_alive():
+       ^^^^^^^^^^^^
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/process.py", line 160, in is_alive
+    assert self._parent_pid == os.getpid(), 'can only test a child process'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: can only test a child process
+Exception ignored in: <function _MultiProcessingDataLoaderIter.__del__ at 0x75662b52ede0>
+Traceback (most recent call last):
+  File "~/miniconda3/envs/thesis/lib/python3.11/site-packages/torch/utils/data/dataloader.py", line 1709, in __del__
+    self._shutdown_workers()
+  File "~/miniconda3/envs/thesis/lib/python3.11/site-packages/torch/utils/data/dataloader.py", line 1692, in _shutdown_workers
+    if w.is_alive():
+       ^^^^^^^^^^^^
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/process.py", line 160, in is_alive
+    assert self._parent_pid == os.getpid(), 'can only test a child process'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: can only test a child process
+Exception ignored in: <function _MultiProcessingDataLoaderIter.__del__ at 0x75662b52ede0>
+Traceback (most recent call last):
+  File "~/miniconda3/envs/thesis/lib/python3.11/site-packages/torch/utils/data/dataloader.py", line 1709, in __del__
+    self._shutdown_workers()
+  File "~/miniconda3/envs/thesis/lib/python3.11/site-packages/torch/utils/data/dataloader.py", line 1692, in _shutdown_workers
+    if w.is_alive():
+       ^^^^^^^^^^^^
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/process.py", line 160, in is_alive
+    assert self._parent_pid == os.getpid(), 'can only test a child process'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: can only test a child process
+Exception ignored in: <function _MultiProcessingDataLoaderIter.__del__ at 0x75662b52ede0>
+Traceback (most recent call last):
+  File "~/miniconda3/envs/thesis/lib/python3.11/site-packages/torch/utils/data/dataloader.py", line 1709, in __del__
+    self._shutdown_workers()
+  File "~/miniconda3/envs/thesis/lib/python3.11/site-packages/torch/utils/data/dataloader.py", line 1692, in _shutdown_workers
+    if w.is_alive():
+       ^^^^^^^^^^^^
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/process.py", line 160, in is_alive
+    assert self._parent_pid == os.getpid(), 'can only test a child process'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: can only test a child process
+Exception ignored in: <function _MultiProcessingDataLoaderIter.__del__ at 0x75662b52ede0>
+Traceback (most recent call last):
+  File "~/miniconda3/envs/thesis/lib/python3.11/site-packages/torch/utils/data/dataloader.py", line 1709, in __del__
+    self._shutdown_workers()
+  File "~/miniconda3/envs/thesis/lib/python3.11/site-packages/torch/utils/data/dataloader.py", line 1692, in _shutdown_workers
+    if w.is_alive():
+       ^^^^^^^^^^^^
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/process.py", line 160, in is_alive
+    assert self._parent_pid == os.getpid(), 'can only test a child process'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: can only test a child process
+Exception ignored in: <function _MultiProcessingDataLoaderIter.__del__ at 0x75662b52ede0>
+Traceback (most recent call last):
+  File "~/miniconda3/envs/thesis/lib/python3.11/site-packages/torch/utils/data/dataloader.py", line 1709, in __del__
+    self._shutdown_workers()
+  File "~/miniconda3/envs/thesis/lib/python3.11/site-packages/torch/utils/data/dataloader.py", line 1692, in _shutdown_workers
+    if w.is_alive():
+       ^^^^^^^^^^^^
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/process.py", line 160, in is_alive
+    assert self._parent_pid == os.getpid(), 'can only test a child process'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: can only test a child process
+Exception ignored in: <function _MultiProcessingDataLoaderIter.__del__ at 0x75662b52ede0>
+Traceback (most recent call last):
+  File "~/miniconda3/envs/thesis/lib/python3.11/site-packages/torch/utils/data/dataloader.py", line 1709, in __del__
+    self._shutdown_workers()
+  File "~/miniconda3/envs/thesis/lib/python3.11/site-packages/torch/utils/data/dataloader.py", line 1692, in _shutdown_workers
+    if w.is_alive():
+       ^^^^^^^^^^^^
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/process.py", line 160, in is_alive
+    assert self._parent_pid == os.getpid(), 'can only test a child process'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: can only test a child process
+[seed 0] FINAL TEST (evaluated once): raw epoch 1 val 0.4214 test 0.4401 | EMA epoch 1 val 0.3517 test 0.3527
+  [PASS] TEST-ONCE: final_test iterated the test loader exactly twice (raw + EMA weights) (iterations: 2)
+[seed 0] final test result already recorded (2026-11-09 13:29:37); test is not evaluated again
+  [PASS] TEST-ONCE: a second final_test call does not evaluate test again 
+  [PASS] progress.json holds the final result; test AP is filled only at the two selected epochs 
+  [PASS] saved logits have shape (graphs, 128) (4096, 128)
+[seed 0] RESUMED from epoch 1/1 (lr 0.00e+00, best val AP so far 0.4214)
+  [PASS] restart resumes from the checkpoint 
+  [PASS] restart keeps the recorded final result, including its test AP in best and best_ema 
+  [PASS] identity check refuses a different configuration 
+
+DEBUG OK (47 checks) in 37s. Timing saved to ~/thesis/outputs/pairhgt/outputs/gps_conf_PairHGT_ep100_molpcba/debug/debug_timing.json
+=> ONE SEED of PairHGT: GPS + pair channel (pair bias + write-back, value gate) [arm PairHGT], 100 epochs, on this machine: about 7.7 h (plain GPS by the same formula: 4.2 h).
+--- cell 14 ---
+DEBUG_ONLY is True: full run skipped. Set DEBUG_ONLY = False in the settings cell for the real run.
+--- cell 16 ---
+no seeds found for this arm yet
+/tmp/ipykernel_1864707/1726116603.py:55: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  ax.set(title=f"seed {s} (circle = selected raw, square = selected EMA)", xlabel="epoch", ylabel="validation AP"); ax.grid(alpha=0.25); ax.legend(fontsize=7)
+--- cell 18 ---
+
+=== PairHGT  minus  GPS + EMA   (100 epochs, matched seeds) ===
+  no matched finished seeds with a final test result yet
+
+Planning table (80% power, alpha 0.05, two-sample t, test AP): smallest detectable true difference
+  per-seed SD 0.003: n=3: 0.0092, n=5: 0.0061, n=10: 0.0040, n=20: 0.0027
+  per-seed SD 0.0056: n=3: 0.0172, n=5: 0.0113, n=10: 0.0074, n=20: 0.0051
+--- cell 20 ---
+===== 2026-11-09 13:29:39 notebook turn ended (exit 0); executed notebook: ~/thesis/outputs/lab_runs/notebooks/measure_PairHGT_debug.ipynb =====

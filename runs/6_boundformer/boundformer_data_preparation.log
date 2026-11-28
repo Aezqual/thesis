@@ -1,0 +1,770 @@
+
+===== 2026-11-10 13:15:23 BoundFormer data preparation (CPU, alone) =====
+[1/5] ogbg-molpcba: reading the official files
+[download] 2 MB of 38 MB
+[download] 6 MB of 38 MB
+[download] 9 MB of 38 MB
+[download] 13 MB of 38 MB
+[download] 15 MB of 38 MB
+[download] 18 MB of 38 MB
+[download] 22 MB of 38 MB
+[download] 26 MB of 38 MB
+[download] 28 MB of 38 MB
+[download] 31 MB of 38 MB
+[download] 34 MB of 38 MB
+[download] 36 MB of 38 MB
+[download] https://snap.stanford.edu/ogb/data/graphproppred/csv_mol_download/pcba.zip: 37.7 MB in 244 s
+Processing...
+Loading necessary files...
+This might take a while.
+Processing graphs...
+
+  0%|          | 0/437929 [00:00<?, ?it/s]
+  6%|▌         | 24326/437929 [00:00<00:01, 243238.77it/s]
+ 11%|█         | 48650/437929 [00:00<00:01, 229687.54it/s]
+ 16%|█▋        | 71670/437929 [00:00<00:01, 226973.82it/s]
+ 22%|██▏       | 94391/437929 [00:00<00:01, 225582.59it/s]
+ 27%|██▋       | 116962/437929 [00:00<00:01, 224717.11it/s]
+ 32%|███▏      | 139441/437929 [00:00<00:01, 224206.05it/s]
+ 37%|███▋      | 161866/437929 [00:00<00:01, 223894.77it/s]
+ 42%|████▏     | 184311/437929 [00:00<00:01, 224064.29it/s]
+ 47%|████▋     | 206720/437929 [00:00<00:01, 224069.52it/s]
+ 52%|█████▏    | 229172/437929 [00:01<00:00, 224205.70it/s]
+ 57%|█████▋    | 251594/437929 [00:01<00:00, 224085.62it/s]
+ 63%|██████▎   | 274024/437929 [00:01<00:00, 224146.83it/s]
+ 68%|██████▊   | 296440/437929 [00:01<00:00, 224098.05it/s]
+ 73%|███████▎  | 318885/437929 [00:01<00:00, 224200.23it/s]
+ 78%|███████▊  | 341306/437929 [00:01<00:00, 223969.45it/s]
+ 83%|████████▎ | 363751/437929 [00:01<00:00, 224111.86it/s]
+ 88%|████████▊ | 386167/437929 [00:01<00:00, 224122.85it/s]
+ 93%|█████████▎| 408582/437929 [00:01<00:00, 224128.98it/s]
+ 98%|█████████▊| 430995/437929 [00:01<00:00, 223913.17it/s]
+100%|██████████| 437929/437929 [00:01<00:00, 224709.28it/s]
+Converting graphs into PyG objects...
+
+  0%|          | 0/437929 [00:00<?, ?it/s]
+  1%|          | 5033/437929 [00:00<00:12, 33444.44it/s]
+  3%|▎         | 13479/437929 [00:00<00:07, 58285.90it/s]
+  5%|▍         | 19824/437929 [00:00<00:09, 46270.24it/s]
+  6%|▋         | 28400/437929 [00:00<00:06, 58504.51it/s]
+  8%|▊         | 34878/437929 [00:00<00:08, 47320.88it/s]
+ 10%|▉         | 43455/437929 [00:00<00:06, 57144.79it/s]
+ 12%|█▏        | 52054/437929 [00:00<00:05, 64857.85it/s]
+ 14%|█▎        | 59213/437929 [00:01<00:07, 51995.67it/s]
+ 15%|█▌        | 67806/437929 [00:01<00:06, 59979.62it/s]
+ 17%|█▋        | 76399/437929 [00:01<00:05, 66506.99it/s]
+ 19%|█▉        | 83763/437929 [00:01<00:06, 52113.12it/s]
+ 21%|██        | 92255/437929 [00:01<00:05, 59443.02it/s]
+ 23%|██▎       | 100792/437929 [00:01<00:05, 65716.19it/s]
+ 25%|██▍       | 108158/437929 [00:01<00:06, 52416.65it/s]
+ 27%|██▋       | 116744/437929 [00:02<00:05, 59810.11it/s]
+ 29%|██▊       | 125323/437929 [00:02<00:04, 66046.29it/s]
+ 31%|███       | 133893/437929 [00:02<00:04, 71062.79it/s]
+ 33%|███▎      | 142477/437929 [00:02<00:03, 75008.67it/s]
+ 34%|███▍      | 150483/437929 [00:02<00:05, 54992.10it/s]
+ 36%|███▋      | 159007/437929 [00:02<00:04, 61683.78it/s]
+ 38%|███▊      | 167594/437929 [00:02<00:04, 67490.78it/s]
+ 40%|████      | 176183/437929 [00:02<00:03, 72188.72it/s]
+ 42%|████▏     | 184648/437929 [00:02<00:03, 75517.71it/s]
+ 44%|████▍     | 192715/437929 [00:03<00:04, 52717.69it/s]
+ 46%|████▌     | 201282/437929 [00:03<00:03, 59732.54it/s]
+ 48%|████▊     | 209833/437929 [00:03<00:03, 65743.09it/s]
+ 50%|████▉     | 218406/437929 [00:03<00:03, 70736.57it/s]
+ 52%|█████▏    | 226946/437929 [00:03<00:02, 74592.96it/s]
+ 54%|█████▍    | 235421/437929 [00:03<00:02, 77365.29it/s]
+ 56%|█████▌    | 243967/437929 [00:03<00:02, 79635.39it/s]
+ 58%|█████▊    | 252267/437929 [00:04<00:03, 51897.88it/s]
+ 60%|█████▉    | 260880/437929 [00:04<00:02, 59031.61it/s]
+ 62%|██████▏   | 269506/437929 [00:04<00:02, 65276.60it/s]
+ 64%|██████▎   | 278151/437929 [00:04<00:02, 70499.59it/s]
+ 65%|██████▌   | 286777/437929 [00:04<00:02, 74605.59it/s]
+ 67%|██████▋   | 295434/437929 [00:04<00:01, 77850.22it/s]
+ 69%|██████▉   | 304047/437929 [00:04<00:01, 80161.52it/s]
+ 71%|███████▏  | 312627/437929 [00:04<00:01, 81767.83it/s]
+ 73%|███████▎  | 321230/437929 [00:04<00:01, 82999.24it/s]
+ 75%|███████▌  | 329728/437929 [00:05<00:02, 50322.46it/s]
+ 77%|███████▋  | 338354/437929 [00:05<00:01, 57546.73it/s]
+ 79%|███████▉  | 345653/437929 [00:05<00:01, 56112.11it/s]
+ 81%|████████  | 354201/437929 [00:05<00:01, 62770.69it/s]
+ 83%|████████▎ | 362810/437929 [00:05<00:01, 68474.84it/s]
+ 85%|████████▍ | 371400/437929 [00:05<00:00, 72986.52it/s]
+ 87%|████████▋ | 379970/437929 [00:05<00:00, 76418.38it/s]
+ 89%|████████▊ | 388579/437929 [00:06<00:00, 79108.32it/s]
+ 91%|█████████ | 397180/437929 [00:06<00:00, 81071.53it/s]
+ 93%|█████████▎| 405786/437929 [00:06<00:00, 82510.91it/s]
+ 95%|█████████▍| 414361/437929 [00:06<00:00, 83455.51it/s]
+ 97%|█████████▋| 422842/437929 [00:06<00:00, 44906.62it/s]
+ 99%|█████████▊| 431365/437929 [00:06<00:00, 52320.86it/s]
+100%|██████████| 437929/437929 [00:06<00:00, 63593.89it/s]
+Saving...
+Done!
+[2/5] writing the graph store -> ~/thesis/outputs/boundformer/data/ogbg_molpcba/graphs
+  collected 100000 graphs (7s)
+
+===== 2026-11-10 13:20:01 BoundFormer data preparation (CPU, alone) =====
+[1/5] ogbg-molpcba: reading the official files
+[2/5] writing the graph store -> ~/thesis/outputs/boundformer/data/ogbg_molpcba/graphs
+  collected 200000 graphs (14s)
+  collected 100000 graphs (7s)
+  collected 300000 graphs (21s)
+  collected 400000 graphs (28s)
+  collected 200000 graphs (15s)
+[2/5] verifying the graph store against a second read of the official files (full)
+  collected 300000 graphs (22s)
+  verified 100000 graphs
+  verified 200000 graphs
+  collected 400000 graphs (29s)
+[2/5] verifying the graph store against a second read of the official files (full)
+  verified 100000 graphs
+  verified 200000 graphs
+  verified 300000 graphs
+  verified 400000 graphs
+[3/5] building the pair store with 8 worker(s) -> ~/thesis/outputs/boundformer/data/ogbg_molpcba/pairs
+  50000/437929 molecules (6s)
+  100000/437929 molecules (9s)
+  150000/437929 molecules (12s)
+  200000/437929 molecules (15s)
+  250000/437929 molecules (19s)
+  300000/437929 molecules (22s)
+  350000/437929 molecules (25s)
+  400000/437929 molecules (29s)
+[3/5] pair store check: {"checked": 2000, "bonded_pairs_not_1_bond": 0, "ring_pairs_disconnected": 0, "rwse_outside_0_1": 0, "lappe_max_residual": 0.0, "ok": true}
+[4/5] checking that every SMILES gives exactly its graph's atoms and bonds
+[13:21:36] Explicit valence for atom # 4 Al, 5, is greater than permitted
+Process ForkPoolWorker-15:
+Traceback (most recent call last):
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/pool.py", line 131, in worker
+    put((job, i, result))
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/queues.py", line 377, in put
+    self._writer.send_bytes(obj)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/pool.py", line 136, in worker
+    put((job, i, (False, wrapped)))
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/queues.py", line 377, in put
+    self._writer.send_bytes(obj)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+
+===== 2026-11-10 13:21:50 BoundFormer data preparation (CPU, alone) =====
+Process ForkPoolWorker-14:
+Traceback (most recent call last):
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/pool.py", line 131, in worker
+    put((job, i, result))
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/queues.py", line 377, in put
+    self._writer.send_bytes(obj)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/pool.py", line 136, in worker
+    put((job, i, (False, wrapped)))
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/queues.py", line 377, in put
+    self._writer.send_bytes(obj)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+Process ForkPoolWorker-9:
+Traceback (most recent call last):
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/pool.py", line 131, in worker
+    put((job, i, result))
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/queues.py", line 377, in put
+    self._writer.send_bytes(obj)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/pool.py", line 136, in worker
+    put((job, i, (False, wrapped)))
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/queues.py", line 377, in put
+    self._writer.send_bytes(obj)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+Process ForkPoolWorker-11:
+Traceback (most recent call last):
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/pool.py", line 131, in worker
+    put((job, i, result))
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/queues.py", line 377, in put
+    self._writer.send_bytes(obj)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/pool.py", line 136, in worker
+    put((job, i, (False, wrapped)))
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/queues.py", line 377, in put
+    self._writer.send_bytes(obj)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+Process ForkPoolWorker-13:
+Traceback (most recent call last):
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/pool.py", line 131, in worker
+    put((job, i, result))
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/queues.py", line 377, in put
+    self._writer.send_bytes(obj)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/pool.py", line 136, in worker
+    put((job, i, (False, wrapped)))
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/queues.py", line 377, in put
+    self._writer.send_bytes(obj)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+Process ForkPoolWorker-16:
+Traceback (most recent call last):
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/pool.py", line 131, in worker
+    put((job, i, result))
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/queues.py", line 377, in put
+    self._writer.send_bytes(obj)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/pool.py", line 136, in worker
+    put((job, i, (False, wrapped)))
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/queues.py", line 377, in put
+    self._writer.send_bytes(obj)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+Process ForkPoolWorker-12:
+Traceback (most recent call last):
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/pool.py", line 131, in worker
+    put((job, i, result))
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/queues.py", line 377, in put
+    self._writer.send_bytes(obj)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/pool.py", line 136, in worker
+    put((job, i, (False, wrapped)))
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/queues.py", line 377, in put
+    self._writer.send_bytes(obj)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+[1/5] ogbg-molpcba: reading the official files
+[2/5] verifying the graph store against a second read of the official files (full)
+  verified 100000 graphs
+  verified 200000 graphs
+  verified 300000 graphs
+  verified 400000 graphs
+[3/5] pair store check: {"checked": 2000, "bonded_pairs_not_1_bond": 0, "ring_pairs_disconnected": 0, "rwse_outside_0_1": 0, "lappe_max_residual": 0.0, "ok": true}
+[4/5] checking that every SMILES gives exactly its graph's atoms and bonds
+[13:22:47] Explicit valence for atom # 4 Al, 5, is greater than permitted
+[13:22:50] WARNING: not removing hydrogen atom without neighbors
+[13:22:51] WARNING: not removing hydrogen atom without neighbors
+[13:22:56] WARNING: not removing hydrogen atom without neighbors
+[13:22:56] Explicit valence for atom # 5 Al, 6, is greater than permitted
+[13:22:57] WARNING: not removing hydrogen atom without neighbors
+[4/5] SMILES and graphs: {"checked": 437929, "mismatches": 2, "reasons": {"SMILES not readable": 2}}
+[5/5] ready: ~/thesis/outputs/boundformer/data/ogbg_molpcba (1.1 min; data fingerprint f0c8789d230b1349)
+
+===== 2026-11-10 13:25:01 BoundFormer data preparation (CPU, alone, 8 workers) =====
+[1/5] ogbg-molpcba: reading the official files
+[download] 4 MB of 38 MB
+[download] 7 MB of 38 MB
+[download] 9 MB of 38 MB
+[download] 12 MB of 38 MB
+[download] 16 MB of 38 MB
+[download] 19 MB of 38 MB
+[download] 20 MB of 38 MB
+[download] 22 MB of 38 MB
+[download] 23 MB of 38 MB
+[download] 25 MB of 38 MB
+[download] 28 MB of 38 MB
+[download] 31 MB of 38 MB
+[download] 36 MB of 38 MB
+[download] 38 MB of 38 MB
+[download] https://snap.stanford.edu/ogb/data/graphproppred/csv_mol_download/pcba.zip: 37.7 MB in 294 s
+Processing...
+Loading necessary files...
+This might take a while.
+Processing graphs...
+
+  0%|          | 0/437929 [00:00<?, ?it/s]
+  5%|▌         | 22093/437929 [00:00<00:01, 220914.41it/s]
+ 10%|█         | 44221/437929 [00:00<00:01, 221120.90it/s]
+ 15%|█▌        | 66360/437929 [00:00<00:01, 221236.16it/s]
+ 20%|██        | 88521/437929 [00:00<00:01, 221375.91it/s]
+ 25%|██▌       | 110659/437929 [00:00<00:01, 221200.98it/s]
+ 30%|███       | 132794/437929 [00:00<00:01, 221247.21it/s]
+ 35%|███▌      | 154977/437929 [00:00<00:01, 221434.97it/s]
+ 40%|████      | 177121/437929 [00:00<00:01, 189171.66it/s]
+ 45%|████▌     | 198779/437929 [00:00<00:01, 196835.13it/s]
+ 50%|█████     | 220820/437929 [00:01<00:01, 203562.53it/s]
+ 55%|█████▌    | 242916/437929 [00:01<00:00, 208598.79it/s]
+ 61%|██████    | 265054/437929 [00:01<00:00, 212337.12it/s]
+ 66%|██████▌   | 287311/437929 [00:01<00:00, 215350.73it/s]
+ 71%|███████   | 309533/437929 [00:01<00:00, 217383.82it/s]
+ 76%|███████▌  | 331754/437929 [00:01<00:00, 218816.21it/s]
+ 81%|████████  | 353955/437929 [00:01<00:00, 219765.26it/s]
+ 86%|████████▌ | 376184/437929 [00:01<00:00, 220516.12it/s]
+ 91%|█████████ | 398404/437929 [00:01<00:00, 221017.97it/s]
+ 96%|█████████▌| 420550/437929 [00:01<00:00, 221147.68it/s]
+100%|██████████| 437929/437929 [00:02<00:00, 215480.08it/s]
+Converting graphs into PyG objects...
+
+  0%|          | 0/437929 [00:00<?, ?it/s]
+  1%|          | 5033/437929 [00:00<00:13, 32582.23it/s]
+  3%|▎         | 13307/437929 [00:00<00:07, 56679.04it/s]
+  4%|▍         | 19516/437929 [00:00<00:09, 44616.40it/s]
+  6%|▋         | 27907/437929 [00:00<00:07, 56631.35it/s]
+  8%|▊         | 34222/437929 [00:00<00:08, 45829.47it/s]
+ 10%|▉         | 42617/437929 [00:00<00:07, 55493.22it/s]
+ 12%|█▏        | 51051/437929 [00:00<00:06, 63160.84it/s]
+ 13%|█▎        | 58051/437929 [00:01<00:07, 49860.27it/s]
+ 15%|█▌        | 66479/437929 [00:01<00:06, 57831.39it/s]
+ 17%|█▋        | 74906/437929 [00:01<00:05, 64403.97it/s]
+ 19%|█▊        | 82099/437929 [00:01<00:07, 50395.25it/s]
+ 21%|██        | 90533/437929 [00:01<00:05, 57907.81it/s]
+ 23%|██▎       | 98961/437929 [00:01<00:05, 64242.34it/s]
+ 24%|██▍       | 107057/437929 [00:02<00:06, 50121.40it/s]
+ 26%|██▋       | 115372/437929 [00:02<00:05, 57076.73it/s]
+ 28%|██▊       | 123792/437929 [00:02<00:04, 63351.31it/s]
+ 30%|███       | 132236/437929 [00:02<00:04, 68588.27it/s]
+ 32%|███▏      | 140649/437929 [00:02<00:04, 72657.80it/s]
+ 34%|███▍      | 148497/437929 [00:02<00:05, 51236.34it/s]
+ 36%|███▌      | 156924/437929 [00:02<00:04, 58226.03it/s]
+ 38%|███▊      | 165348/437929 [00:02<00:04, 64263.68it/s]
+ 40%|███▉      | 173790/437929 [00:02<00:03, 69282.10it/s]
+ 42%|████▏     | 182239/437929 [00:03<00:03, 73271.29it/s]
+ 44%|████▎     | 190665/437929 [00:03<00:03, 76266.98it/s]
+ 45%|████▌     | 198755/437929 [00:03<00:04, 50593.24it/s]
+ 47%|████▋     | 207177/437929 [00:03<00:04, 57556.89it/s]
+ 49%|████▉     | 215616/437929 [00:03<00:03, 63681.58it/s]
+ 51%|█████     | 224039/437929 [00:03<00:03, 68734.49it/s]
+ 53%|█████▎    | 232471/437929 [00:03<00:02, 72785.86it/s]
+ 55%|█████▌    | 240889/437929 [00:03<00:02, 75869.79it/s]
+ 57%|█████▋    | 249324/437929 [00:04<00:02, 78233.99it/s]
+ 59%|█████▉    | 257526/437929 [00:04<00:03, 48666.63it/s]
+ 61%|██████    | 265996/437929 [00:04<00:03, 55867.99it/s]
+ 63%|██████▎   | 274414/437929 [00:04<00:02, 62155.45it/s]
+ 65%|██████▍   | 282845/437929 [00:04<00:02, 67490.45it/s]
+ 67%|██████▋   | 291255/437929 [00:04<00:02, 71742.04it/s]
+ 68%|██████▊   | 299654/437929 [00:04<00:01, 75020.71it/s]
+ 70%|███████   | 308060/437929 [00:04<00:01, 77521.47it/s]
+ 72%|███████▏  | 316481/437929 [00:05<00:01, 79414.54it/s]
+ 74%|███████▍  | 324893/437929 [00:05<00:01, 80768.89it/s]
+ 76%|███████▌  | 333197/437929 [00:05<00:02, 46262.98it/s]
+ 78%|███████▊  | 341601/437929 [00:05<00:01, 53491.03it/s]
+ 80%|███████▉  | 350043/437929 [00:05<00:01, 60129.47it/s]
+ 82%|████████▏ | 358485/437929 [00:05<00:01, 65828.75it/s]
+ 84%|████████▍ | 366864/437929 [00:05<00:01, 70338.30it/s]
+ 86%|████████▌ | 375351/437929 [00:06<00:00, 74173.36it/s]
+ 88%|████████▊ | 383785/437929 [00:06<00:00, 76955.52it/s]
+ 90%|████████▉ | 392231/437929 [00:06<00:00, 79062.65it/s]
+ 91%|█████████▏| 400682/437929 [00:06<00:00, 80621.63it/s]
+ 93%|█████████▎| 409127/437929 [00:06<00:00, 81726.57it/s]
+ 95%|█████████▌| 417585/437929 [00:06<00:00, 82562.61it/s]
+ 97%|█████████▋| 425978/437929 [00:06<00:00, 43391.72it/s]
+ 99%|█████████▉| 434388/437929 [00:07<00:00, 50748.49it/s]
+100%|██████████| 437929/437929 [00:07<00:00, 61782.18it/s]
+Saving...
+Done!
+[2/5] writing the graph store -> ~/thesis/outputs/boundformer/data/ogbg_molpcba/graphs
+  collected 100000 graphs (7s)
+  collected 200000 graphs (14s)
+  collected 300000 graphs (21s)
+  collected 400000 graphs (28s)
+[2/5] verifying the graph store against a second read of the official files (full)
+  verified 100000 graphs
+  verified 200000 graphs
+  verified 300000 graphs
+  verified 400000 graphs
+[3/5] building the pair store with 8 worker(s) -> ~/thesis/outputs/boundformer/data/ogbg_molpcba/pairs
+  50000/437929 molecules (6s)
+  100000/437929 molecules (9s)
+  150000/437929 molecules (13s)
+  200000/437929 molecules (18s)
+  250000/437929 molecules (21s)
+  300000/437929 molecules (24s)
+  350000/437929 molecules (27s)
+  400000/437929 molecules (30s)
+[3/5] pair store check: {"checked": 2000, "bonded_pairs_not_1_bond": 0, "ring_pairs_disconnected": 0, "rwse_outside_0_1": 0, "lappe_max_residual": 0.0, "ok": true}
+[4/5] checking that every SMILES gives exactly its graph's atoms and bonds
+[13:31:52] Explicit valence for atom # 4 Al, 5, is greater than permitted
+Process ForkPoolWorker-11:
+Process ForkPoolWorker-16:
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/pool.py", line 131, in worker
+    put((job, i, result))
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/pool.py", line 131, in worker
+    put((job, i, result))
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/queues.py", line 377, in put
+    self._writer.send_bytes(obj)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/queues.py", line 377, in put
+    self._writer.send_bytes(obj)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/pool.py", line 136, in worker
+    put((job, i, (False, wrapped)))
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/queues.py", line 377, in put
+    self._writer.send_bytes(obj)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/pool.py", line 136, in worker
+    put((job, i, (False, wrapped)))
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/queues.py", line 377, in put
+    self._writer.send_bytes(obj)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+Process ForkPoolWorker-14:
+Process ForkPoolWorker-10:
+Process ForkPoolWorker-15:
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/pool.py", line 131, in worker
+    put((job, i, result))
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/queues.py", line 377, in put
+    self._writer.send_bytes(obj)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/pool.py", line 131, in worker
+    put((job, i, result))
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/queues.py", line 377, in put
+    self._writer.send_bytes(obj)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+Traceback (most recent call last):
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/pool.py", line 136, in worker
+    put((job, i, (False, wrapped)))
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/queues.py", line 377, in put
+    self._writer.send_bytes(obj)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/pool.py", line 136, in worker
+    put((job, i, (False, wrapped)))
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/queues.py", line 377, in put
+    self._writer.send_bytes(obj)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/pool.py", line 131, in worker
+    put((job, i, result))
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/queues.py", line 377, in put
+    self._writer.send_bytes(obj)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+Process ForkPoolWorker-12:
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/pool.py", line 136, in worker
+    put((job, i, (False, wrapped)))
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/queues.py", line 377, in put
+    self._writer.send_bytes(obj)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+Traceback (most recent call last):
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/pool.py", line 131, in worker
+    put((job, i, result))
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/queues.py", line 377, in put
+    self._writer.send_bytes(obj)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/pool.py", line 136, in worker
+    put((job, i, (False, wrapped)))
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/queues.py", line 377, in put
+    self._writer.send_bytes(obj)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+Process ForkPoolWorker-13:
+Traceback (most recent call last):
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/pool.py", line 131, in worker
+    put((job, i, result))
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/queues.py", line 377, in put
+    self._writer.send_bytes(obj)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/pool.py", line 136, in worker
+    put((job, i, (False, wrapped)))
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/queues.py", line 377, in put
+    self._writer.send_bytes(obj)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "~/miniconda3/envs/thesis/lib/python3.11/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+
+===== 2026-11-10 13:35:01 BoundFormer data preparation (CPU, alone, 2 workers) =====
+[1/5] ogbg-molpcba: reading the official files
+[2/5] verifying the graph store against a second read of the official files (full)
+  verified 100000 graphs
+  verified 200000 graphs
+  verified 300000 graphs
+  verified 400000 graphs
+[3/5] pair store check: {"checked": 2000, "bonded_pairs_not_1_bond": 0, "ring_pairs_disconnected": 0, "rwse_outside_0_1": 0, "lappe_max_residual": 0.0, "ok": true}
+[4/5] checking that every SMILES gives exactly its graph's atoms and bonds
+[13:35:58] Explicit valence for atom # 4 Al, 5, is greater than permitted
+[13:36:06] WARNING: not removing hydrogen atom without neighbors
+[13:36:11] WARNING: not removing hydrogen atom without neighbors
+[13:36:29] WARNING: not removing hydrogen atom without neighbors
+[13:36:31] Explicit valence for atom # 5 Al, 6, is greater than permitted
+[13:36:33] WARNING: not removing hydrogen atom without neighbors
+[4/5] SMILES and graphs: {"checked": 437929, "mismatches": 2, "reasons": {"SMILES not readable": 2}}
+[5/5] ready: ~/thesis/outputs/boundformer/data/ogbg_molpcba (1.7 min; data fingerprint f0c8789d230b1349)

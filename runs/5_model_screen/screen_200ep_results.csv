@@ -1,0 +1,4 @@
+rank,model,seed,epochs,epochs_completed,best_epoch,valid_ap,test_ap,valid_rocauc,test_rocauc,parameters,epoch_seconds,train_hours,status,config_sha16,run_dir
+1,g10_recycle_triad,28,200,200,184,0.283060,0.267391,0.864360,0.862011,3011758,514.1,28.13,done,b2379942575a34cc,molbench_results/ogbg-molpcba/g10_recycle_triad/b2379942575a34cc/seed_28
+2,g09_triad_refiner,28,200,200,188,0.280027,0.269912,0.865543,0.860276,3011373,436.4,24.27,done,40d2ae95f1cc39ea,molbench_results/ogbg-molpcba/g09_triad_refiner/40d2ae95f1cc39ea/seed_28
+3,g07_bond_path_former,28,200,200,136,0.267868,0.255106,0.860393,0.854595,5300684,294.8,16.36,done,ca042d17e25e181c,molbench_results/ogbg-molpcba/g07_bond_path_former/ca042d17e25e181c/seed_28

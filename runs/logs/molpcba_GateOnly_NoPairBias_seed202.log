@@ -1,0 +1,378 @@
+
+===== 2026-11-15 10:16:20 notebook turn: arm A_gateonly_nobias, seed 202, budget 359 min =====
+--- cell 1 ---
+PAIRHGT | protocol v2_test_once | IS_KAGGLE=False ARM=A_gateonly_nobias SEEDS=[101, 202, 323, 432, 543] DEBUG_ONLY=False RUN_DEBUG_FIRST=False | RUN_TAG=gps_conf_A_gateonly_nobias_ep100_molpcba
+Model = PairHGT, gate only (no pair bias): GPS + pair channel (pair write-back (no pair bias), value gate) [arm A_gateonly_nobias], 100 epochs (FINAL regime) | pair dim 16, pair bias False, value gate True, triplet layers []
+EMA 0.9995 | checkpoint rule: best validation AP (strict improvement, first epoch on ties); raw and EMA weights each use their own validation curve | BASE_DIR=~/thesis/outputs/pairhgt | NUM_WORKERS=2
+--- cell 2 ---
+torch 2.11.0+cu128 | CUDA build 12.8 | PyG 2.8.0.post1 | OGB 1.3.6
+GPU: NVIDIA RTX A4000 | capability sm_86 | 15.6 GB
+--- cell 3 ---
+Thermal check: GPU at 68 C now | pause above 95 C, resume below 88 C
+--- cell 5 ---
+Dataset cache already present: ~/thesis/outputs/pairhgt/data/ogb/ogbg_molpcba
+RWSE loaded from cache
+graphs: total 437,929 | train 350,343 | val 43,793 | test 43,793 | ready in 2s
+steps/epoch: train 685, val 86, test 86
+--- cell 6 ---
+PairHGT, gate only (no pair bias): GPS + pair channel (pair write-back (no pair bias), value gate) [arm A_gateonly_nobias]: 9,751,632 parameters = baseline 9,744,860 + 6,772 (0.07%), of which the pair channel 6,772
+parameter count matches the expected 9,751,632 for arm A_gateonly_nobias
+--- cell 7 ---
+--- cell 9 ---
+--- cell 10 ---
+--- cell 12 ---
+RUN_DEBUG_FIRST is False: smoke test skipped.
+--- cell 14 ---
+Restored 0 seed folder(s).
+prereg.json checked: configuration identical (hash 131dbd9447481a4c); seeds [101, 202, 323, 432, 543]
+[seed 202] new run | params 9,751,632 | steps/epoch 685 | PairHGT, gate only (no pair bias): GPS + pair channel (pair write-back (no pair bias), value gate) [arm A_gateonly_nobias], 100 epochs | protocol v2_test_once
+seed 202 epoch 1/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch   1/100 | lr 5.00e-10 | train BCE 0.6959 | val AP 0.0258 | best val 0.0258 @ep1 | EMA val 0.0258 | 267s (train 239s, eval 28s) | GPU max 86C | ETA<= 7.4h
+seed 202 epoch 2/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch   2/100 | lr 1.00e-04 | train BCE 0.3337 | val AP 0.0405 | best val 0.0405 @ep2 | EMA val 0.0403 | 268s (train 240s, eval 28s) | GPU max 87C | ETA<= 7.3h
+seed 202 epoch 3/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch   3/100 | lr 2.00e-04 | train BCE 0.0692 | val AP 0.0761 | best val 0.0761 @ep3 | EMA val 0.0674 | 268s (train 240s, eval 28s) | GPU max 87C | ETA<= 7.2h
+seed 202 epoch 4/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch   4/100 | lr 3.00e-04 | train BCE 0.0489 | val AP 0.1085 | best val 0.1085 @ep4 | EMA val 0.1009 | 268s (train 240s, eval 28s) | GPU max 87C | ETA<= 7.2h
+seed 202 epoch 5/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch   5/100 | lr 4.00e-04 | train BCE 0.0452 | val AP 0.1395 | best val 0.1395 @ep5 | EMA val 0.1325 | 268s (train 240s, eval 28s) | GPU max 87C | ETA<= 7.1h
+seed 202 epoch 6/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch   6/100 | lr 5.00e-04 | train BCE 0.0433 | val AP 0.1604 | best val 0.1604 @ep6 | EMA val 0.1602 | 268s (train 240s, eval 28s) | GPU max 87C | ETA<= 7.0h
+seed 202 epoch 7/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch   7/100 | lr 5.00e-04 | train BCE 0.0414 | val AP 0.1752 | best val 0.1752 @ep7 | EMA val 0.1805 | 268s (train 240s, eval 28s) | GPU max 87C | ETA<= 6.9h
+seed 202 epoch 8/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch   8/100 | lr 4.99e-04 | train BCE 0.0402 | val AP 0.1912 | best val 0.1912 @ep8 | EMA val 0.1964 | 268s (train 240s, eval 28s) | GPU max 87C | ETA<= 6.9h
+seed 202 epoch 9/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch   9/100 | lr 4.99e-04 | train BCE 0.0391 | val AP 0.1988 | best val 0.1988 @ep9 | EMA val 0.2123 | 268s (train 240s, eval 28s) | GPU max 87C | ETA<= 6.8h
+seed 202 epoch 10/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  10/100 | lr 4.98e-04 | train BCE 0.0382 | val AP 0.2187 | best val 0.2187 @ep10 | EMA val 0.2223 | 268s (train 240s, eval 28s) | GPU max 87C | ETA<= 6.7h
+seed 202 epoch 11/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  11/100 | lr 4.97e-04 | train BCE 0.0374 | val AP 0.2178 | best val 0.2187 @ep10 | EMA val 0.2328 | 268s (train 240s, eval 28s) | GPU max 87C | ETA<= 6.6h
+seed 202 epoch 12/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  12/100 | lr 4.95e-04 | train BCE 0.0366 | val AP 0.2252 | best val 0.2252 @ep12 | EMA val 0.2408 | 269s (train 240s, eval 28s) | GPU max 87C | ETA<= 6.6h
+seed 202 epoch 13/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  13/100 | lr 4.93e-04 | train BCE 0.0359 | val AP 0.2398 | best val 0.2398 @ep13 | EMA val 0.2477 | 268s (train 240s, eval 28s) | GPU max 87C | ETA<= 6.5h
+seed 202 epoch 14/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  14/100 | lr 4.91e-04 | train BCE 0.0352 | val AP 0.2370 | best val 0.2398 @ep13 | EMA val 0.2545 | 268s (train 240s, eval 28s) | GPU max 87C | ETA<= 6.4h
+seed 202 epoch 15/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  15/100 | lr 4.89e-04 | train BCE 0.0345 | val AP 0.2449 | best val 0.2449 @ep15 | EMA val 0.2601 | 268s (train 240s, eval 28s) | GPU max 87C | ETA<= 6.3h
+seed 202 epoch 16/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  16/100 | lr 4.86e-04 | train BCE 0.0340 | val AP 0.2574 | best val 0.2574 @ep16 | EMA val 0.2670 | 268s (train 240s, eval 28s) | GPU max 88C | ETA<= 6.3h
+seed 202 epoch 17/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  17/100 | lr 4.84e-04 | train BCE 0.0335 | val AP 0.2619 | best val 0.2619 @ep17 | EMA val 0.2732 | 268s (train 240s, eval 28s) | GPU max 87C | ETA<= 6.2h
+seed 202 epoch 18/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  18/100 | lr 4.81e-04 | train BCE 0.0329 | val AP 0.2672 | best val 0.2672 @ep18 | EMA val 0.2782 | 268s (train 240s, eval 28s) | GPU max 87C | ETA<= 6.1h
+seed 202 epoch 19/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  19/100 | lr 4.77e-04 | train BCE 0.0326 | val AP 0.2666 | best val 0.2672 @ep18 | EMA val 0.2799 | 268s (train 240s, eval 28s) | GPU max 88C | ETA<= 6.0h
+seed 202 epoch 20/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  20/100 | lr 4.74e-04 | train BCE 0.0321 | val AP 0.2707 | best val 0.2707 @ep20 | EMA val 0.2822 | 268s (train 240s, eval 28s) | GPU max 88C | ETA<= 6.0h
+seed 202 epoch 21/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  21/100 | lr 4.70e-04 | train BCE 0.0316 | val AP 0.2759 | best val 0.2759 @ep21 | EMA val 0.2858 | 269s (train 240s, eval 28s) | GPU max 88C | ETA<= 5.9h
+seed 202 epoch 22/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  22/100 | lr 4.66e-04 | train BCE 0.0313 | val AP 0.2783 | best val 0.2783 @ep22 | EMA val 0.2890 | 268s (train 240s, eval 28s) | GPU max 88C | ETA<= 5.8h
+seed 202 epoch 23/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  23/100 | lr 4.62e-04 | train BCE 0.0310 | val AP 0.2790 | best val 0.2790 @ep23 | EMA val 0.2910 | 268s (train 240s, eval 28s) | GPU max 88C | ETA<= 5.7h
+seed 202 epoch 24/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  24/100 | lr 4.57e-04 | train BCE 0.0306 | val AP 0.2896 | best val 0.2896 @ep24 | EMA val 0.2935 | 268s (train 240s, eval 28s) | GPU max 88C | ETA<= 5.7h
+seed 202 epoch 25/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  25/100 | lr 4.52e-04 | train BCE 0.0301 | val AP 0.2844 | best val 0.2896 @ep24 | EMA val 0.2957 | 268s (train 240s, eval 28s) | GPU max 88C | ETA<= 5.6h
+seed 202 epoch 26/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  26/100 | lr 4.47e-04 | train BCE 0.0298 | val AP 0.2888 | best val 0.2896 @ep24 | EMA val 0.2983 | 268s (train 240s, eval 28s) | GPU max 88C | ETA<= 5.5h
+seed 202 epoch 27/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  27/100 | lr 4.42e-04 | train BCE 0.0295 | val AP 0.2816 | best val 0.2896 @ep24 | EMA val 0.3009 | 268s (train 240s, eval 28s) | GPU max 88C | ETA<= 5.4h
+seed 202 epoch 28/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  28/100 | lr 4.37e-04 | train BCE 0.0294 | val AP 0.2898 | best val 0.2898 @ep28 | EMA val 0.3008 | 268s (train 240s, eval 28s) | GPU max 88C | ETA<= 5.4h
+seed 202 epoch 29/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  29/100 | lr 4.31e-04 | train BCE 0.0292 | val AP 0.2910 | best val 0.2910 @ep29 | EMA val 0.3013 | 268s (train 240s, eval 28s) | GPU max 88C | ETA<= 5.3h
+seed 202 epoch 30/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  30/100 | lr 4.25e-04 | train BCE 0.0288 | val AP 0.2924 | best val 0.2924 @ep30 | EMA val 0.3022 | 268s (train 240s, eval 28s) | GPU max 88C | ETA<= 5.2h
+seed 202 epoch 31/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  31/100 | lr 4.19e-04 | train BCE 0.0284 | val AP 0.2925 | best val 0.2925 @ep31 | EMA val 0.3038 | 268s (train 240s, eval 28s) | GPU max 88C | ETA<= 5.1h
+seed 202 epoch 32/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  32/100 | lr 4.13e-04 | train BCE 0.0281 | val AP 0.2921 | best val 0.2925 @ep31 | EMA val 0.3038 | 269s (train 240s, eval 28s) | GPU max 88C | ETA<= 5.1h
+seed 202 epoch 33/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  33/100 | lr 4.07e-04 | train BCE 0.0279 | val AP 0.2865 | best val 0.2925 @ep31 | EMA val 0.3046 | 269s (train 240s, eval 28s) | GPU max 88C | ETA<= 5.0h
+seed 202 epoch 34/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  34/100 | lr 4.00e-04 | train BCE 0.0277 | val AP 0.2931 | best val 0.2931 @ep34 | EMA val 0.3046 | 268s (train 240s, eval 28s) | GPU max 88C | ETA<= 4.9h
+seed 202 epoch 35/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  35/100 | lr 3.94e-04 | train BCE 0.0274 | val AP 0.2976 | best val 0.2976 @ep35 | EMA val 0.3057 | 269s (train 241s, eval 28s) | GPU max 88C | ETA<= 4.8h
+seed 202 epoch 36/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  36/100 | lr 3.87e-04 | train BCE 0.0271 | val AP 0.2944 | best val 0.2976 @ep35 | EMA val 0.3058 | 269s (train 240s, eval 28s) | GPU max 88C | ETA<= 4.8h
+seed 202 epoch 37/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  37/100 | lr 3.80e-04 | train BCE 0.0269 | val AP 0.2916 | best val 0.2976 @ep35 | EMA val 0.3061 | 268s (train 240s, eval 28s) | GPU max 88C | ETA<= 4.7h
+seed 202 epoch 38/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  38/100 | lr 3.73e-04 | train BCE 0.0267 | val AP 0.2924 | best val 0.2976 @ep35 | EMA val 0.3057 | 269s (train 241s, eval 28s) | GPU max 88C | ETA<= 4.6h
+seed 202 epoch 39/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  39/100 | lr 3.65e-04 | train BCE 0.0264 | val AP 0.2951 | best val 0.2976 @ep35 | EMA val 0.3060 | 269s (train 240s, eval 28s) | GPU max 88C | ETA<= 4.6h
+seed 202 epoch 40/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  40/100 | lr 3.58e-04 | train BCE 0.0262 | val AP 0.2982 | best val 0.2982 @ep40 | EMA val 0.3068 | 268s (train 240s, eval 28s) | GPU max 88C | ETA<= 4.5h
+seed 202 epoch 41/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  41/100 | lr 3.50e-04 | train BCE 0.0260 | val AP 0.2963 | best val 0.2982 @ep40 | EMA val 0.3075 | 269s (train 241s, eval 28s) | GPU max 88C | ETA<= 4.4h
+seed 202 epoch 42/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  42/100 | lr 3.43e-04 | train BCE 0.0257 | val AP 0.3003 | best val 0.3003 @ep42 | EMA val 0.3074 | 268s (train 240s, eval 28s) | GPU max 88C | ETA<= 4.3h
+seed 202 epoch 43/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  43/100 | lr 3.35e-04 | train BCE 0.0255 | val AP 0.2983 | best val 0.3003 @ep42 | EMA val 0.3077 | 268s (train 240s, eval 28s) | GPU max 88C | ETA<= 4.2h
+seed 202 epoch 44/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  44/100 | lr 3.27e-04 | train BCE 0.0253 | val AP 0.2998 | best val 0.3003 @ep42 | EMA val 0.3087 | 269s (train 240s, eval 28s) | GPU max 88C | ETA<= 4.2h
+seed 202 epoch 45/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  45/100 | lr 3.19e-04 | train BCE 0.0250 | val AP 0.2983 | best val 0.3003 @ep42 | EMA val 0.3086 | 269s (train 240s, eval 28s) | GPU max 88C | ETA<= 4.1h
+seed 202 epoch 46/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  46/100 | lr 3.11e-04 | train BCE 0.0248 | val AP 0.3018 | best val 0.3018 @ep46 | EMA val 0.3077 | 269s (train 241s, eval 28s) | GPU max 88C | ETA<= 4.0h
+seed 202 epoch 47/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  47/100 | lr 3.03e-04 | train BCE 0.0246 | val AP 0.2946 | best val 0.3018 @ep46 | EMA val 0.3071 | 268s (train 240s, eval 28s) | GPU max 88C | ETA<= 4.0h
+seed 202 epoch 48/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  48/100 | lr 2.95e-04 | train BCE 0.0243 | val AP 0.2984 | best val 0.3018 @ep46 | EMA val 0.3067 | 269s (train 241s, eval 28s) | GPU max 88C | ETA<= 3.9h
+seed 202 epoch 49/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  49/100 | lr 2.87e-04 | train BCE 0.0241 | val AP 0.2977 | best val 0.3018 @ep46 | EMA val 0.3070 | 268s (train 240s, eval 28s) | GPU max 88C | ETA<= 3.8h
+seed 202 epoch 50/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  50/100 | lr 2.79e-04 | train BCE 0.0239 | val AP 0.2979 | best val 0.3018 @ep46 | EMA val 0.3075 | 269s (train 240s, eval 28s) | GPU max 88C | ETA<= 3.7h
+seed 202 epoch 51/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  51/100 | lr 2.71e-04 | train BCE 0.0237 | val AP 0.2982 | best val 0.3018 @ep46 | EMA val 0.3069 | 269s (train 241s, eval 28s) | GPU max 88C | ETA<= 3.7h
+seed 202 epoch 52/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  52/100 | lr 2.62e-04 | train BCE 0.0235 | val AP 0.2965 | best val 0.3018 @ep46 | EMA val 0.3069 | 268s (train 240s, eval 28s) | GPU max 88C | ETA<= 3.6h
+seed 202 epoch 53/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  53/100 | lr 2.54e-04 | train BCE 0.0233 | val AP 0.2978 | best val 0.3018 @ep46 | EMA val 0.3072 | 268s (train 240s, eval 28s) | GPU max 88C | ETA<= 3.5h
+seed 202 epoch 54/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  54/100 | lr 2.46e-04 | train BCE 0.0231 | val AP 0.2976 | best val 0.3018 @ep46 | EMA val 0.3069 | 269s (train 240s, eval 28s) | GPU max 88C | ETA<= 3.4h
+seed 202 epoch 55/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  55/100 | lr 2.38e-04 | train BCE 0.0229 | val AP 0.2954 | best val 0.3018 @ep46 | EMA val 0.3065 | 268s (train 240s, eval 28s) | GPU max 88C | ETA<= 3.4h
+seed 202 epoch 56/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  56/100 | lr 2.29e-04 | train BCE 0.0227 | val AP 0.2977 | best val 0.3018 @ep46 | EMA val 0.3066 | 269s (train 241s, eval 28s) | GPU max 88C | ETA<= 3.3h
+seed 202 epoch 57/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  57/100 | lr 2.21e-04 | train BCE 0.0225 | val AP 0.2966 | best val 0.3018 @ep46 | EMA val 0.3061 | 269s (train 241s, eval 28s) | GPU max 88C | ETA<= 3.2h
+seed 202 epoch 58/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  58/100 | lr 2.13e-04 | train BCE 0.0223 | val AP 0.2988 | best val 0.3018 @ep46 | EMA val 0.3057 | 268s (train 240s, eval 28s) | GPU max 88C | ETA<= 3.1h
+seed 202 epoch 59/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  59/100 | lr 2.05e-04 | train BCE 0.0221 | val AP 0.3008 | best val 0.3018 @ep46 | EMA val 0.3060 | 269s (train 240s, eval 28s) | GPU max 88C | ETA<= 3.1h
+seed 202 epoch 60/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  60/100 | lr 1.97e-04 | train BCE 0.0219 | val AP 0.2970 | best val 0.3018 @ep46 | EMA val 0.3059 | 268s (train 240s, eval 28s) | GPU max 88C | ETA<= 3.0h
+seed 202 epoch 61/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  61/100 | lr 1.89e-04 | train BCE 0.0217 | val AP 0.2991 | best val 0.3018 @ep46 | EMA val 0.3061 | 269s (train 240s, eval 28s) | GPU max 88C | ETA<= 2.9h
+seed 202 epoch 62/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  62/100 | lr 1.81e-04 | train BCE 0.0215 | val AP 0.2969 | best val 0.3018 @ep46 | EMA val 0.3053 | 269s (train 241s, eval 28s) | GPU max 88C | ETA<= 2.8h
+seed 202 epoch 63/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  63/100 | lr 1.73e-04 | train BCE 0.0213 | val AP 0.2981 | best val 0.3018 @ep46 | EMA val 0.3047 | 269s (train 241s, eval 28s) | GPU max 88C | ETA<= 2.8h
+seed 202 epoch 64/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  64/100 | lr 1.65e-04 | train BCE 0.0212 | val AP 0.2991 | best val 0.3018 @ep46 | EMA val 0.3038 | 269s (train 241s, eval 28s) | GPU max 88C | ETA<= 2.7h
+seed 202 epoch 65/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  65/100 | lr 1.57e-04 | train BCE 0.0210 | val AP 0.3006 | best val 0.3018 @ep46 | EMA val 0.3040 | 269s (train 240s, eval 28s) | GPU max 88C | ETA<= 2.6h
+seed 202 epoch 66/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  66/100 | lr 1.50e-04 | train BCE 0.0208 | val AP 0.2985 | best val 0.3018 @ep46 | EMA val 0.3039 | 268s (train 240s, eval 28s) | GPU max 88C | ETA<= 2.5h
+seed 202 epoch 67/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  67/100 | lr 1.42e-04 | train BCE 0.0207 | val AP 0.2981 | best val 0.3018 @ep46 | EMA val 0.3035 | 269s (train 240s, eval 28s) | GPU max 88C | ETA<= 2.5h
+seed 202 epoch 68/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  68/100 | lr 1.35e-04 | train BCE 0.0205 | val AP 0.2969 | best val 0.3018 @ep46 | EMA val 0.3026 | 270s (train 241s, eval 29s) | GPU max 88C | ETA<= 2.4h
+seed 202 epoch 69/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  69/100 | lr 1.27e-04 | train BCE 0.0204 | val AP 0.2977 | best val 0.3018 @ep46 | EMA val 0.3009 | 269s (train 240s, eval 28s) | GPU max 88C | ETA<= 2.3h
+seed 202 epoch 70/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  70/100 | lr 1.20e-04 | train BCE 0.0202 | val AP 0.2973 | best val 0.3018 @ep46 | EMA val 0.3009 | 269s (train 240s, eval 28s) | GPU max 88C | ETA<= 2.2h
+seed 202 epoch 71/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  71/100 | lr 1.13e-04 | train BCE 0.0201 | val AP 0.2950 | best val 0.3018 @ep46 | EMA val 0.3005 | 269s (train 241s, eval 28s) | GPU max 89C | ETA<= 2.2h
+seed 202 epoch 72/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  72/100 | lr 1.06e-04 | train BCE 0.0199 | val AP 0.2944 | best val 0.3018 @ep46 | EMA val 0.2993 | 269s (train 241s, eval 28s) | GPU max 89C | ETA<= 2.1h
+seed 202 epoch 73/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  73/100 | lr 9.97e-05 | train BCE 0.0198 | val AP 0.2949 | best val 0.3018 @ep46 | EMA val 0.2988 | 270s (train 242s, eval 28s) | GPU max 89C | ETA<= 2.0h
+seed 202 epoch 74/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  74/100 | lr 9.32e-05 | train BCE 0.0197 | val AP 0.2952 | best val 0.3018 @ep46 | EMA val 0.2983 | 269s (train 241s, eval 28s) | GPU max 89C | ETA<= 1.9h
+seed 202 epoch 75/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  75/100 | lr 8.69e-05 | train BCE 0.0195 | val AP 0.2967 | best val 0.3018 @ep46 | EMA val 0.2986 | 269s (train 241s, eval 28s) | GPU max 89C | ETA<= 1.9h
+seed 202 epoch 76/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  76/100 | lr 8.07e-05 | train BCE 0.0194 | val AP 0.2951 | best val 0.3018 @ep46 | EMA val 0.2985 | 270s (train 241s, eval 28s) | GPU max 89C | ETA<= 1.8h
+seed 202 epoch 77/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  77/100 | lr 7.47e-05 | train BCE 0.0193 | val AP 0.2943 | best val 0.3018 @ep46 | EMA val 0.2981 | 269s (train 241s, eval 28s) | GPU max 89C | ETA<= 1.7h
+seed 202 epoch 78/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  78/100 | lr 6.89e-05 | train BCE 0.0192 | val AP 0.2959 | best val 0.3018 @ep46 | EMA val 0.2980 | 269s (train 241s, eval 28s) | GPU max 89C | ETA<= 1.6h
+[seed 202] time budget reached after epoch 78; rerun to continue from here.
+--- cell 16 ---
+PairHGT, gate only (no pair bias): GPS + pair channel (pair write-back (no pair bias), value gate) [arm A_gateonly_nobias] | gps_conf_A_gateonly_nobias_ep100_molpcba
+ seed  epochs  raw_epoch  raw_val  raw_test  ema_epoch  ema_val  ema_test  hours  train_s_per_epoch  total_s_per_epoch
+  101 100/100         42   0.2979    0.2927         37   0.3064    0.3014  7.445           239.8475            268.021
+  202  78/100         46   0.3018       NaN         44   0.3087       NaN  5.819           240.3193            268.569
+
+mean ± sample SD (ddof=1) over 1 seed(s): raw test 0.2927 ± nan | EMA test 0.3014 ± nan
+A mean ± SD over fewer than 3 seeds is only a description; do not call it a confidence interval.
+/tmp/ipykernel_848421/1726116603.py:55: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  ax.set(title=f"seed {s} (circle = selected raw, square = selected EMA)", xlabel="epoch", ylabel="validation AP"); ax.grid(alpha=0.25); ax.legend(fontsize=7)
+run manifest: 14 row(s) -> ~/thesis/outputs/pairhgt/outputs/confirmatory/run_manifest.csv
+    model              gpu  seeds  params  train_s_per_epoch  val_eval_s_per_epoch  total_s_per_epoch  hours_per_seed  time_vs_GPS+EMA
+GPS + EMA NVIDIA RTX A4000      5 9744860             160.70                 15.83             176.55            4.90             1.00
+  PairHGT NVIDIA RTX A4000      5 9751972             275.33                 33.75             309.10            8.59             1.75
+train = training steps incl. EMA update; val_eval = validation of raw + EMA weights; no test pass inside an epoch (protocol v2). Do not compare with timings from the exploratory runs.
+--- cell 18 ---
+
+=== PairHGT  minus  GPS + EMA   (100 epochs, matched seeds) ===
+ seed  raw_val  ema_val  raw_test  ema_test
+  101   0.0013   0.0027    0.0043    0.0048
+  202   0.0017   0.0012    0.0067    0.0115
+  323   0.0021   0.0022    0.0019    0.0056
+  432   0.0017   0.0035    0.0066    0.0120
+  543  -0.0012  -0.0008    0.0101    0.0068
+  validation AP, raw    : mean +0.0011, sample SD 0.0013, per-seed [0.0013, 0.0017, 0.0021, 0.0017, -0.0012], all positive: False | 95% t-interval [-0.0006, +0.0028] (n=5, t=1.84)
+  validation AP, EMA    : mean +0.0018, sample SD 0.0017, per-seed [0.0027, 0.0012, 0.0022, 0.0035, -0.0008], all positive: False | 95% t-interval [-0.0003, +0.0038] (n=5, t=2.38)
+  test AP, raw vs raw   : mean +0.0059, sample SD 0.0031, per-seed [0.0043, 0.0067, 0.0019, 0.0066, 0.0101], all positive: True | 95% t-interval [+0.0021, +0.0097] (n=5, t=4.31)
+  test AP, EMA vs EMA   : mean +0.0082, sample SD 0.0034, per-seed [0.0048, 0.0115, 0.0056, 0.012, 0.0068], all positive: True | 95% t-interval [+0.0039, +0.0124] (n=5, t=5.35)
+  Reading: 5 matched seed(s). Interpret with the interval, not with a threshold.
+
+=== PairHGT  minus  PairHGT, gate fixed at 1 (no gate)   (100 epochs, matched seeds) ===
+ seed  raw_val  ema_val  raw_test  ema_test
+  101   0.0083   0.0161    0.0033    0.0127
+  validation AP, raw    : mean +0.0083, sample SD nan, per-seed [0.0083], all positive: True | n=1: fewer than 3 matched seeds, direction only, no interval
+  validation AP, EMA    : mean +0.0161, sample SD nan, per-seed [0.0161], all positive: True | n=1: fewer than 3 matched seeds, direction only, no interval
+  test AP, raw vs raw   : mean +0.0033, sample SD nan, per-seed [0.0033], all positive: True | n=1: fewer than 3 matched seeds, direction only, no interval
+  test AP, EMA vs EMA   : mean +0.0127, sample SD nan, per-seed [0.0127], all positive: True | n=1: fewer than 3 matched seeds, direction only, no interval
+  Reading: 1 matched seed(s). The claim is limited to whether the direction of the EMA-vs-EMA difference repeats; a significance claim needs many more seeds.
+
+ABLATION RULE (PairHGT vs PairHGT, gate fixed at 1 (no gate), validation AP, margin 0.002): raw +0.0083, EMA +0.0161 -> component RETAINED (lead on both weight types)
+  screening result on 1-3 seeds: it decides whether a full 100-epoch run is worth its cost, nothing more.
+
+=== PairHGT  minus  PairHGT, gate only (no pair bias)   (100 epochs, matched seeds) ===
+ seed  raw_val  ema_val  raw_test  ema_test
+  101   0.0077   0.0067    0.0016    0.0028
+  validation AP, raw    : mean +0.0077, sample SD nan, per-seed [0.0077], all positive: True | n=1: fewer than 3 matched seeds, direction only, no interval
+  validation AP, EMA    : mean +0.0067, sample SD nan, per-seed [0.0067], all positive: True | n=1: fewer than 3 matched seeds, direction only, no interval
+  test AP, raw vs raw   : mean +0.0016, sample SD nan, per-seed [0.0016], all positive: True | n=1: fewer than 3 matched seeds, direction only, no interval
+  test AP, EMA vs EMA   : mean +0.0028, sample SD nan, per-seed [0.0028], all positive: True | n=1: fewer than 3 matched seeds, direction only, no interval
+  Reading: 1 matched seed(s). The claim is limited to whether the direction of the EMA-vs-EMA difference repeats; a significance claim needs many more seeds.
+
+ABLATION RULE (PairHGT vs PairHGT, gate only (no pair bias), validation AP, margin 0.002): raw +0.0077, EMA +0.0067 -> component RETAINED (lead on both weight types)
+  screening result on 1-3 seeds: it decides whether a full 100-epoch run is worth its cost, nothing more.
+
+Planning table (80% power, alpha 0.05, two-sample t, test AP): smallest detectable true difference
+  per-seed SD 0.003: n=3: 0.0092, n=5: 0.0061, n=10: 0.0040, n=20: 0.0027
+  per-seed SD 0.0056: n=3: 0.0172, n=5: 0.0113, n=10: 0.0074, n=20: 0.0051
+--- cell 20 ---
+===== 2026-11-15 16:05:59 notebook turn ended (exit 0); executed notebook: ~/thesis/outputs/lab_runs/notebooks/pairhgt_A_gateonly_nobias_seed202_20261115-1016.ipynb =====
+
+===== 2026-11-15 23:34:23 notebook turn: arm A_gateonly_nobias, seed 202, budget 359 min =====
+--- cell 1 ---
+PAIRHGT | protocol v2_test_once | IS_KAGGLE=False ARM=A_gateonly_nobias SEEDS=[101, 202, 323, 432, 543] DEBUG_ONLY=False RUN_DEBUG_FIRST=False | RUN_TAG=gps_conf_A_gateonly_nobias_ep100_molpcba
+Model = PairHGT, gate only (no pair bias): GPS + pair channel (pair write-back (no pair bias), value gate) [arm A_gateonly_nobias], 100 epochs (FINAL regime) | pair dim 16, pair bias False, value gate True, triplet layers []
+EMA 0.9995 | checkpoint rule: best validation AP (strict improvement, first epoch on ties); raw and EMA weights each use their own validation curve | BASE_DIR=~/thesis/outputs/pairhgt | NUM_WORKERS=2
+--- cell 2 ---
+torch 2.11.0+cu128 | CUDA build 12.8 | PyG 2.8.0.post1 | OGB 1.3.6
+GPU: NVIDIA RTX A4000 | capability sm_86 | 15.6 GB
+--- cell 3 ---
+Thermal check: GPU at 68 C now | pause above 95 C, resume below 88 C
+--- cell 5 ---
+Dataset cache already present: ~/thesis/outputs/pairhgt/data/ogb/ogbg_molpcba
+RWSE loaded from cache
+graphs: total 437,929 | train 350,343 | val 43,793 | test 43,793 | ready in 2s
+steps/epoch: train 685, val 86, test 86
+--- cell 6 ---
+PairHGT, gate only (no pair bias): GPS + pair channel (pair write-back (no pair bias), value gate) [arm A_gateonly_nobias]: 9,751,632 parameters = baseline 9,744,860 + 6,772 (0.07%), of which the pair channel 6,772
+parameter count matches the expected 9,751,632 for arm A_gateonly_nobias
+--- cell 7 ---
+--- cell 9 ---
+--- cell 10 ---
+--- cell 12 ---
+RUN_DEBUG_FIRST is False: smoke test skipped.
+--- cell 14 ---
+Restored 0 seed folder(s).
+prereg.json checked: configuration identical (hash 131dbd9447481a4c); seeds [101, 202, 323, 432, 543]
+[seed 202] RESUMED from epoch 78/100 (lr 6.33e-05, best val AP so far 0.3018)
+seed 202 epoch 79/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  79/100 | lr 6.33e-05 | train BCE 0.0191 | val AP 0.2959 | best val 0.3018 @ep46 | EMA val 0.2977 | 269s (train 240s, eval 29s) | GPU max 89C | ETA<= 1.6h
+seed 202 epoch 80/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  80/100 | lr 5.79e-05 | train BCE 0.0190 | val AP 0.2950 | best val 0.3018 @ep46 | EMA val 0.2981 | 269s (train 241s, eval 28s) | GPU max 89C | ETA<= 1.5h
+seed 202 epoch 81/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  81/100 | lr 5.27e-05 | train BCE 0.0189 | val AP 0.2948 | best val 0.3018 @ep46 | EMA val 0.2975 | 269s (train 241s, eval 28s) | GPU max 89C | ETA<= 1.4h
+seed 202 epoch 82/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  82/100 | lr 4.77e-05 | train BCE 0.0188 | val AP 0.2952 | best val 0.3018 @ep46 | EMA val 0.2966 | 270s (train 241s, eval 28s) | GPU max 89C | ETA<= 1.3h
+seed 202 epoch 83/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  83/100 | lr 4.30e-05 | train BCE 0.0188 | val AP 0.2960 | best val 0.3018 @ep46 | EMA val 0.2961 | 269s (train 241s, eval 28s) | GPU max 89C | ETA<= 1.3h
+seed 202 epoch 84/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  84/100 | lr 3.85e-05 | train BCE 0.0187 | val AP 0.2961 | best val 0.3018 @ep46 | EMA val 0.2961 | 270s (train 241s, eval 28s) | GPU max 89C | ETA<= 1.2h
+seed 202 epoch 85/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  85/100 | lr 3.42e-05 | train BCE 0.0186 | val AP 0.2961 | best val 0.3018 @ep46 | EMA val 0.2962 | 269s (train 241s, eval 28s) | GPU max 89C | ETA<= 1.1h
+seed 202 epoch 86/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  86/100 | lr 3.01e-05 | train BCE 0.0185 | val AP 0.2962 | best val 0.3018 @ep46 | EMA val 0.2963 | 269s (train 241s, eval 28s) | GPU max 89C | ETA<= 1.0h
+seed 202 epoch 87/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  87/100 | lr 2.63e-05 | train BCE 0.0185 | val AP 0.2962 | best val 0.3018 @ep46 | EMA val 0.2966 | 269s (train 241s, eval 28s) | GPU max 89C | ETA<= 1.0h
+seed 202 epoch 88/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  88/100 | lr 2.27e-05 | train BCE 0.0184 | val AP 0.2957 | best val 0.3018 @ep46 | EMA val 0.2969 | 270s (train 241s, eval 28s) | GPU max 89C | ETA<= 0.9h
+seed 202 epoch 89/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  89/100 | lr 1.94e-05 | train BCE 0.0184 | val AP 0.2955 | best val 0.3018 @ep46 | EMA val 0.2964 | 269s (train 241s, eval 28s) | GPU max 89C | ETA<= 0.8h
+seed 202 epoch 90/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  90/100 | lr 1.64e-05 | train BCE 0.0184 | val AP 0.2947 | best val 0.3018 @ep46 | EMA val 0.2962 | 270s (train 241s, eval 28s) | GPU max 89C | ETA<= 0.7h
+seed 202 epoch 91/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  91/100 | lr 1.35e-05 | train BCE 0.0183 | val AP 0.2955 | best val 0.3018 @ep46 | EMA val 0.2961 | 269s (train 241s, eval 28s) | GPU max 89C | ETA<= 0.7h
+seed 202 epoch 92/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  92/100 | lr 1.10e-05 | train BCE 0.0182 | val AP 0.2950 | best val 0.3018 @ep46 | EMA val 0.2961 | 270s (train 241s, eval 28s) | GPU max 89C | ETA<= 0.6h
+seed 202 epoch 93/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  93/100 | lr 8.70e-06 | train BCE 0.0182 | val AP 0.2954 | best val 0.3018 @ep46 | EMA val 0.2958 | 269s (train 241s, eval 28s) | GPU max 89C | ETA<= 0.5h
+seed 202 epoch 94/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  94/100 | lr 6.67e-06 | train BCE 0.0182 | val AP 0.2954 | best val 0.3018 @ep46 | EMA val 0.2956 | 269s (train 241s, eval 28s) | GPU max 89C | ETA<= 0.4h
+seed 202 epoch 95/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  95/100 | lr 4.91e-06 | train BCE 0.0182 | val AP 0.2948 | best val 0.3018 @ep46 | EMA val 0.2955 | 270s (train 242s, eval 28s) | GPU max 89C | ETA<= 0.4h
+seed 202 epoch 96/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  96/100 | lr 3.41e-06 | train BCE 0.0182 | val AP 0.2953 | best val 0.3018 @ep46 | EMA val 0.2954 | 270s (train 241s, eval 28s) | GPU max 89C | ETA<= 0.3h
+seed 202 epoch 97/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  97/100 | lr 2.18e-06 | train BCE 0.0181 | val AP 0.2956 | best val 0.3018 @ep46 | EMA val 0.2954 | 269s (train 241s, eval 28s) | GPU max 89C | ETA<= 0.2h
+seed 202 epoch 98/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  98/100 | lr 1.23e-06 | train BCE 0.0181 | val AP 0.2950 | best val 0.3018 @ep46 | EMA val 0.2953 | 270s (train 241s, eval 28s) | GPU max 89C | ETA<= 0.1h
+seed 202 epoch 99/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch  99/100 | lr 5.47e-07 | train BCE 0.0182 | val AP 0.2950 | best val 0.3018 @ep46 | EMA val 0.2953 | 270s (train 241s, eval 28s) | GPU max 89C | ETA<= 0.1h
+seed 202 epoch 100/100:   0%|          | 0/685 [00:00<?, ?it/s]
+[seed 202] epoch 100/100 | lr 1.37e-07 | train BCE 0.0182 | val AP 0.2951 | best val 0.3018 @ep46 | EMA val 0.2954 | 269s (train 241s, eval 28s) | GPU max 89C | ETA<= 0.0h
+[seed 202] FINAL TEST (evaluated once): raw epoch 46 val 0.3018 test 0.2914 | EMA epoch 44 val 0.3087 test 0.3002
+--- cell 16 ---
+PairHGT, gate only (no pair bias): GPS + pair channel (pair write-back (no pair bias), value gate) [arm A_gateonly_nobias] | gps_conf_A_gateonly_nobias_ep100_molpcba
+ seed  epochs  raw_epoch  raw_val  raw_test  ema_epoch  ema_val  ema_test  hours  train_s_per_epoch  total_s_per_epoch
+  101 100/100         42   0.2979    0.2927         37   0.3064    0.3014 7.4450           239.8475            268.021
+  202 100/100         46   0.3018    0.2914         44   0.3087    0.3002 7.4651           240.4702            268.745
+
+mean ± sample SD (ddof=1) over 2 seed(s): raw test 0.2921 ± 0.0009 | EMA test 0.3008 ± 0.0009
+A mean ± SD over fewer than 3 seeds is only a description; do not call it a confidence interval.
+/tmp/ipykernel_951510/1726116603.py:55: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  ax.set(title=f"seed {s} (circle = selected raw, square = selected EMA)", xlabel="epoch", ylabel="validation AP"); ax.grid(alpha=0.25); ax.legend(fontsize=7)
+run manifest: 15 row(s) -> ~/thesis/outputs/pairhgt/outputs/confirmatory/run_manifest.csv
+    model              gpu  seeds  params  train_s_per_epoch  val_eval_s_per_epoch  total_s_per_epoch  hours_per_seed  time_vs_GPS+EMA
+GPS + EMA NVIDIA RTX A4000      5 9744860             160.70                 15.83             176.55            4.90             1.00
+  PairHGT NVIDIA RTX A4000      5 9751972             275.33                 33.75             309.10            8.59             1.75
+train = training steps incl. EMA update; val_eval = validation of raw + EMA weights; no test pass inside an epoch (protocol v2). Do not compare with timings from the exploratory runs.
+--- cell 18 ---
+
+=== PairHGT  minus  GPS + EMA   (100 epochs, matched seeds) ===
+ seed  raw_val  ema_val  raw_test  ema_test
+  101   0.0013   0.0027    0.0043    0.0048
+  202   0.0017   0.0012    0.0067    0.0115
+  323   0.0021   0.0022    0.0019    0.0056
+  432   0.0017   0.0035    0.0066    0.0120
+  543  -0.0012  -0.0008    0.0101    0.0068
+  validation AP, raw    : mean +0.0011, sample SD 0.0013, per-seed [0.0013, 0.0017, 0.0021, 0.0017, -0.0012], all positive: False | 95% t-interval [-0.0006, +0.0028] (n=5, t=1.84)
+  validation AP, EMA    : mean +0.0018, sample SD 0.0017, per-seed [0.0027, 0.0012, 0.0022, 0.0035, -0.0008], all positive: False | 95% t-interval [-0.0003, +0.0038] (n=5, t=2.38)
+  test AP, raw vs raw   : mean +0.0059, sample SD 0.0031, per-seed [0.0043, 0.0067, 0.0019, 0.0066, 0.0101], all positive: True | 95% t-interval [+0.0021, +0.0097] (n=5, t=4.31)
+  test AP, EMA vs EMA   : mean +0.0082, sample SD 0.0034, per-seed [0.0048, 0.0115, 0.0056, 0.012, 0.0068], all positive: True | 95% t-interval [+0.0039, +0.0124] (n=5, t=5.35)
+  Reading: 5 matched seed(s). Interpret with the interval, not with a threshold.
+
+=== PairHGT  minus  PairHGT, gate fixed at 1 (no gate)   (100 epochs, matched seeds) ===
+ seed  raw_val  ema_val  raw_test  ema_test
+  101   0.0083   0.0161    0.0033    0.0127
+  202   0.0034   0.0018    0.0027    0.0036
+  validation AP, raw    : mean +0.0058, sample SD 0.0035, per-seed [0.0083, 0.0034], all positive: True | n=2: fewer than 3 matched seeds, direction only, no interval
+  validation AP, EMA    : mean +0.0090, sample SD 0.0101, per-seed [0.0161, 0.0018], all positive: True | n=2: fewer than 3 matched seeds, direction only, no interval
+  test AP, raw vs raw   : mean +0.0030, sample SD 0.0004, per-seed [0.0033, 0.0027], all positive: True | n=2: fewer than 3 matched seeds, direction only, no interval
+  test AP, EMA vs EMA   : mean +0.0081, sample SD 0.0064, per-seed [0.0127, 0.0036], all positive: True | n=2: fewer than 3 matched seeds, direction only, no interval
+  Reading: 2 matched seed(s). The claim is limited to whether the direction of the EMA-vs-EMA difference repeats; a significance claim needs many more seeds.
+
+ABLATION RULE (PairHGT vs PairHGT, gate fixed at 1 (no gate), validation AP, margin 0.002): raw +0.0058, EMA +0.0090 -> component RETAINED (lead on both weight types)
+  screening result on 1-3 seeds: it decides whether a full 100-epoch run is worth its cost, nothing more.
+
+=== PairHGT  minus  PairHGT, gate only (no pair bias)   (100 epochs, matched seeds) ===
+ seed  raw_val  ema_val  raw_test  ema_test
+  101   0.0077   0.0067    0.0016    0.0028
+  202   0.0018   0.0010    0.0049    0.0060
+  validation AP, raw    : mean +0.0048, sample SD 0.0041, per-seed [0.0077, 0.0018], all positive: True | n=2: fewer than 3 matched seeds, direction only, no interval
+  validation AP, EMA    : mean +0.0038, sample SD 0.0040, per-seed [0.0067, 0.001], all positive: True | n=2: fewer than 3 matched seeds, direction only, no interval
+  test AP, raw vs raw   : mean +0.0032, sample SD 0.0024, per-seed [0.0016, 0.0049], all positive: True | n=2: fewer than 3 matched seeds, direction only, no interval
+  test AP, EMA vs EMA   : mean +0.0044, sample SD 0.0022, per-seed [0.0028, 0.006], all positive: True | n=2: fewer than 3 matched seeds, direction only, no interval
+  Reading: 2 matched seed(s). The claim is limited to whether the direction of the EMA-vs-EMA difference repeats; a significance claim needs many more seeds.
+
+ABLATION RULE (PairHGT vs PairHGT, gate only (no pair bias), validation AP, margin 0.002): raw +0.0048, EMA +0.0038 -> component RETAINED (lead on both weight types)
+  screening result on 1-3 seeds: it decides whether a full 100-epoch run is worth its cost, nothing more.
+
+Planning table (80% power, alpha 0.05, two-sample t, test AP): smallest detectable true difference
+  per-seed SD 0.003: n=3: 0.0092, n=5: 0.0061, n=10: 0.0040, n=20: 0.0027
+  per-seed SD 0.0056: n=3: 0.0172, n=5: 0.0113, n=10: 0.0074, n=20: 0.0051
+--- cell 20 ---
+===== 2026-11-16 01:14:21 notebook turn ended (exit 0); executed notebook: ~/thesis/outputs/lab_runs/notebooks/pairhgt_A_gateonly_nobias_seed202_20261115-2334.ipynb =====
